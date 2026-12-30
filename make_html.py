@@ -64,10 +64,23 @@ html = """<!DOCTYPE html>
 <meta property="og:type" content="article">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
-window.MathJax = {tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},
-  chtml:{matchFontHeight:false}};
+window.MathJax = {
+  tex: {inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']]},
+  svg: {fontCache: 'global'},
+  startup: {typeset: true}
+};
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('details').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open && window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetClear([d]);
+        MathJax.typesetPromise([d]).catch(function (e) { console.warn(e); });
+      }
+    });
+  });
+});
 </script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 <style>
 :root{
   --bg:#f6f8fa; --surface:#ffffff; --surface2:#eef3f7;
@@ -267,8 +280,8 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
   <div class="header-inner">
     <a class="site-title" href="#top">Bリーグ日程の恵まれ度分析<small>B.LEAGUE PREMIER 2026-27</small></a>
     <nav class="topnav" aria-label="セクションナビゲーション">
-      <a href="#adjusted" data-spy="adjusted">順位の補正</a>
       <a href="#cs-prob" data-spy="cs-prob">CS進出確率</a>
+      <a href="#adjusted" data-spy="adjusted">順位の補正</a>
       <a href="#conclusion" data-spy="conclusion">結論</a>
       <a href="#why" data-spy="why">なぜ調べたか</a>
       <a href="#methods" data-spy="methods">7つの方法</a>
@@ -289,8 +302,8 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
   <nav class="toc" aria-label="目次">
     <h2>目次</h2>
     <ol>
-      <li><a href="#adjusted" data-spy="adjusted">今の順位と推定順位</a></li>
       <li><a href="#cs-prob" data-spy="cs-prob">CS進出確率ランキング</a></li>
+      <li><a href="#adjusted" data-spy="adjusted">今の順位と推定順位</a></li>
       <li><a href="#conclusion" data-spy="conclusion">結論を先に</a></li>
       <li><a href="#why" data-spy="why">なぜ調べたか</a></li>
       <li><a href="#methods" data-spy="methods">使った7つの方法</a></li>
@@ -321,26 +334,26 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
 </div>
 
 
-<section class="block" id="adjusted">
-  <div class="sec-head">
-    <p class="sec-kicker">ADJUSTED STANDINGS</p>
-    <h2>今の順位と、日程を補正した推定順位</h2>
-  </div>
-  <p class="lead-line">対戦相手の強さとホーム／アウェーの偏りという「日程の優劣」を加味した強さ推定モデル（得失点差モデル）で、順位を補正しました。</p>
-  <p class="guide"><strong>読み方：</strong>「現在の順位」は勝率による全体順位、「推定順位」は日程の優劣を差し引いた地力の順位です。推定には、バックテストで最も勝敗予想が当たった得失点差モデル（<a href="#backtest">検証はこちら</a>）を使っています。順位差が▲（青）なら「きつい日程なのに勝っている＝実力は順位以上」、▼（橙）なら「楽な日程で順位が嵩上げされている可能性」です。緑の行は、現在の順位でチャンピオンシップ（CS）圏内に入っているチームです。</p>
-  <div class="table-wrap"><table class="data" id="adj-tbl">__ADJ_TABLE__</table></div>
-  <p class="note">日程分は「平均的な日程だった場合と比べて、実際の日程で何勝得したか」（方法4の分解）。詳しい根拠は<a href="#sec1">結果1</a>と<a href="#sec2">結果2</a>にあります。</p>
-</section>
-
 <section class="block" id="cs-prob">
   <div class="sec-head">
     <p class="sec-kicker">CHAMPIONSHIP PROBABILITY</p>
     <h2>CS進出確率ランキング</h2>
     <p class="method">残り436試合を10,000回シミュレーション（得失点差モデル。他手法の比較は<a href="#forecast">今後の予想</a>）</p>
   </div>
+  <p class="lead-line">対戦相手の強さとホーム／アウェーの偏りという「日程の優劣」を加味した強さ推定モデル（得失点差モデル）で、順位を補正しました。</p>
   <p class="guide"><strong>読み方：</strong>CS進出は各地区上位3チーム＋ワイルドカード2チームの計8枠です。バッジは<strong>現在の順位</strong>でのCS圏内（<span class="cs-badge east">東3位以内</span><span class="cs-badge west">西3位以内</span><span class="cs-badge wild">ワイルドカード</span>）を示し、太い線の上が<strong>進出確率の上位8チーム</strong>です。バッジがあるのに線の下にいるチーム（京都）は、現在の圏内から落ちる見込みが高いチームです。</p>
   <div class="table-wrap"><table class="data" id="cs-tbl">__CS_TABLE__</table></div>
   <p class="note">確率は「いま推定した地力が残りシーズンも続く」前提のシミュレーション結果です。怪我・移籍・勢いの変化は含みません。同率は等確率で処理する近似です。</p>
+</section>
+
+<section class="block" id="adjusted">
+  <div class="sec-head">
+    <p class="sec-kicker">ADJUSTED STANDINGS</p>
+    <h2>今の順位と、日程を補正した推定順位</h2>
+  </div>
+  <p class="guide"><strong>読み方：</strong>「現在の順位」は勝率による全体順位、「推定順位」は日程の優劣を差し引いた地力の順位です。推定には、バックテストで最も勝敗予想が当たった得失点差モデル（<a href="#backtest">検証はこちら</a>）を使っています。順位差が▲（青）なら「きつい日程なのに勝っている＝実力は順位以上」、▼（橙）なら「楽な日程で順位が嵩上げされている可能性」です。緑の行は、現在の順位でチャンピオンシップ（CS）圏内に入っているチームです。</p>
+  <div class="table-wrap"><table class="data" id="adj-tbl">__ADJ_TABLE__</table></div>
+  <p class="note">日程分は「平均的な日程だった場合と比べて、実際の日程で何勝得したか」（方法4の分解）。詳しい根拠は<a href="#sec1">結果1</a>と<a href="#sec2">結果2</a>にあります。</p>
 </section>
 
 <section class="block" id="conclusion">

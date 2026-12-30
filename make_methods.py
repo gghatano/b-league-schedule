@@ -513,10 +513,13 @@ def render(slug, title, tagline, body, prev_slug, next_slug):
 <title>{title}｜Bリーグ日程の恵まれ度分析</title>
 <meta name="description" content="{tagline}。B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析で使った手法の解説。">
 <script>
-window.MathJax = {{tex:{{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}},
-  chtml:{{matchFontHeight:false}}}};
+window.MathJax = {{
+  tex: {{inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']]}},
+  svg: {{fontCache: 'global'}},
+  startup: {{typeset: true}}
+}};
 </script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 <style>{CSS}</style></head><body>
 <header><div class="header-inner">
 <a class="site" href="../index.html">Bリーグ日程の恵まれ度分析</a>
