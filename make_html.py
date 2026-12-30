@@ -41,6 +41,11 @@ BT順位が低い（赤）＝日程に恵まれて順位が嵩上げされてい
 <p class="note">残り相手β平均が低いほど残り日程は楽。最終予測＝現在の勝ち星＋残り期待勝ち星（点差モデル）。</p>
 <canvas id="remain"></canvas>
 
+<h2>5. 動的スコアリング：Dynamic win-lose score と Elo の推移</h2>
+<p class="note" id="dynnote"></p>
+<canvas id="dwl"></canvas>
+<canvas id="elo"></canvas>
+
 <script>
 const D = __DATA__;
 const T = D.teams, M = D.meta;
@@ -52,6 +57,7 @@ document.getElementById('meta').textContent =
 const byWin = [...T].sort((a,b)=>a.winpct_rank-b.winpct_rank);
 let rows = `<tr><th>チーム</th><th>地区</th><th>勝-敗</th><th>勝率</th><th>勝率順位</th>
 <th>β(BT)</th><th>BT順位</th><th>順位差</th><th>mu(点)</th><th>mu順位</th>
+<th>DWL</th><th>DWL順位</th><th>Elo</th><th>Elo順位</th>
 <th>日程分(勝)</th><th>運分(勝)</th><th>残り試合</th><th>残り相手β平均</th><th>最終予測(勝)</th></tr>`;
 for (const r of byWin){
   const d = r.winpct_rank - r.beta_rank;
@@ -59,7 +65,9 @@ for (const r of byWin){
   rows += `<tr><td class="team">${r.short}</td><td>${r.conf}</td><td>${r.wins}-${r.losses}</td>
   <td>${r.winpct.toFixed(3)}</td><td>${r.winpct_rank}</td><td>${r.beta.toFixed(2)}</td>
   <td>${r.beta_rank}</td><td class="${cls}">${d>0?'+':''}${d}</td><td>${r.mu.toFixed(1)}</td>
-  <td>${r.mu_rank}</td><td>${r.sched_wins>=0?'+':''}${r.sched_wins.toFixed(2)}</td>
+  <td>${r.mu_rank}</td><td>${r.dwl.toFixed(1)}</td><td>${r.dwl_rank}</td>
+  <td>${r.elo.toFixed(0)}</td><td>${r.elo_rank}</td>
+  <td>${r.sched_wins>=0?'+':''}${r.sched_wins.toFixed(2)}</td>
   <td>${r.luck_wins>=0?'+':''}${r.luck_wins.toFixed(2)}</td><td>${r.rem_games}</td>
   <td>${r.rem_opp_beta_avg.toFixed(2)}</td><td>${r.proj_final_wins.toFixed(1)}</td></tr>`;
 }
@@ -89,6 +97,27 @@ new Chart(document.getElementById('remain'), {type:'bar', data:{
     {label:'残り相手β平均（低い=楽）', data:byRem.map(r=>r.rem_opp_beta_avg),
      backgroundColor: byRem.map(r=>r.rem_opp_beta_avg<0?'#7fb069':'#c76b7a')},
   ]}, options:{indexAxis:'y', responsive:true}});
+
+document.getElementById('dynnote').textContent =
+ `Dynamic win-lose score（Motegi & Masuda 2012）: α=${M.dwl_alpha}（間接勝利の重み）、` +
+ `減衰 β=${M.dwl_beta_decay}/日（半減期約${M.dwl_half_life_days.toFixed(0)}日）。` +
+ `Elo: K=${M.elo_k}、ホーム補正${M.elo_home_adv.toFixed(0)}点（BT推定hの換算）。` +
+ `どちらも試合ごとにオンライン更新する動的手法で、直近の勢いを拾う。` +
+ `グラフは最終スコア上位8チームの推移（試合日ごとのスナップショット）。`;
+
+const COLORS = ['#4e79a7','#f28e2b','#e15759','#76b7b2','#59a14f','#edc948','#b07aa1','#ff9da7'];
+function lineChart(id, series, rankKey, label){
+  const top = [...T].sort((a,b)=>a[rankKey]-b[rankKey]).slice(0,8);
+  new Chart(document.getElementById(id), {type:'line', data:{
+    labels: series.dates,
+    datasets: top.map((r,i)=>({label:r.short, data:series.scores[r.short],
+      borderColor:COLORS[i], backgroundColor:COLORS[i], borderWidth:2,
+      pointRadius:0, tension:0.2}))
+  }, options:{responsive:true, interaction:{mode:'index',intersect:false},
+    scales:{x:{ticks:{maxTicksLimit:12}}, y:{title:{display:true,text:label}}}}});
+}
+lineChart('dwl', D.dwl_series, 'dwl_rank', 'Dynamic win-lose score');
+lineChart('elo', D.elo_series, 'elo_rank', 'Elo rating');
 </script></body></html>
 """
 html = html.replace("__DATA__", json.dumps(data, ensure_ascii=False))

@@ -5,8 +5,10 @@
   1. 素の勝率
   2. Bradley-Terry (勝敗のみ, ホーム補正, 弱いL2正則化)
   3. BT + 得失点差 (点差を正規モデルで回帰し, 推定点差を勝率に変換)
-  4. 日程の恵まれ度の分解 (地力分 / 日程分 / 運分)  ※BT(勝敗)ベース
+  4. 日程の恵まれ度の分解 (地力分 / 日程分 / 運分)  ※点差モデルベース
   5. 残り日程の難易度と最終勝ち星の期待値
+  6. Dynamic win-lose score (Motegi & Masuda 2012, 指数減衰+オンライン更新)
+  7. Elo (ホーム補正つき, BTのオンライン近似)
 
 入力: games.csv (date,home,away,home_score,away_score) スコア空欄=未実施
 出力: results.json / results.csv / index.html
@@ -16,6 +18,7 @@ import json
 import math
 import os
 from collections import defaultdict
+from datetime import date
 
 import numpy as np
 from scipy.optimize import minimize
@@ -127,6 +130,66 @@ def sigmoid(z):
     return 1 / (1 + np.exp(-z))
 
 
+def _ordinal(s):
+    y, m, d = map(int, s.split("-"))
+    return date(y, m, d).toordinal()
+
+
+def dynamic_winlose(teams, played, alpha=0.3, beta_decay=0.02):
+    """Motegi & Masuda (2012) dynamic win-lose score.
+
+    各チームが勝ちスコア w と負けスコア l を持ち、スコア s = w - l。
+    試合 (勝者i が敗者j に勝利, 時刻t[日]) ごとに:
+      1. 全チーム減衰: w, l *= exp(-beta_decay * Δt)   Δt = 前の試合日からの日数
+      2. w_i += 1 + alpha * w_j   (強い相手を倒すほどボーナス)
+      3. l_j += 1 + alpha * l_i   (弱い相手に負けるほどペナルティ)
+    定義はユーザーの dynrank 実装 (dynamic-winlose-score) に一致。
+    返り値: (最終スコア dict, 日次スナップショット [(date, {team: s}), ...])
+    同一日の試合は日付順に逐次処理し、その日の全試合後にスナップショットを取る。
+    """
+    w = {t: 0.0 for t in teams}
+    l = {t: 0.0 for t in teams}
+    last_t = None
+    series = []
+    games = sorted(played, key=lambda g: g[0])
+    for k, (d, home, away, hs, as_) in enumerate(games):
+        t = _ordinal(d)
+        if last_t is not None and t > last_t:
+            decay = math.exp(-beta_decay * (t - last_t))
+            for tm in teams:
+                w[tm] *= decay
+                l[tm] *= decay
+        winner, loser = (home, away) if hs > as_ else (away, home)
+        w_loser, l_winner = w[loser], l[winner]  # 更新前の相手スコアを読む
+        w[winner] += 1.0 + alpha * w_loser
+        l[loser] += 1.0 + alpha * l_winner
+        last_t = t
+        if k + 1 == len(games) or games[k + 1][0] != d:
+            series.append((d, {tm: w[tm] - l[tm] for tm in teams}))
+    return {tm: w[tm] - l[tm] for tm in teams}, series
+
+
+def elo_ratings(teams, played, k_factor=20.0, home_adv=43.0, initial=1500.0):
+    """Elo (ホーム補正つき)。BTモデルのオンライン近似 (SGD)。
+
+    E_home = 1 / (1 + 10^(-(R_home + home_adv - R_away)/400))
+    R += K * (結果 - E)。home_adv はBT推定 h=0.25 logit を
+    Elo点に換算した値 (0.25 * 400 / ln10 ≈ 43) を既定とする。
+    返り値: (最終レーティング dict, 日次スナップショット)
+    """
+    r = {t: initial for t in teams}
+    series = []
+    games = sorted(played, key=lambda g: g[0])
+    for k, (d, home, away, hs, as_) in enumerate(games):
+        e_home = 1.0 / (1.0 + 10.0 ** (-(r[home] + home_adv - r[away]) / 400.0))
+        y = 1.0 if hs > as_ else 0.0
+        r[home] += k_factor * (y - e_home)
+        r[away] += k_factor * ((1.0 - y) - (1.0 - e_home))
+        if k + 1 == len(games) or games[k + 1][0] != d:
+            series.append((d, dict(r)))
+    return r, series
+
+
 def main():
     played, remaining = load()
     teams = sorted({g[1] for g in played} | {g[2] for g in played},
@@ -163,6 +226,31 @@ def main():
     for lam in (0.1, 1.0, 5.0):
         b, hh = fit_bt(teams, played, lam=lam)
         print(f"  lam={lam}: h={hh:.3f}, beta範囲 [{b.min():.2f}, {b.max():.2f}]")
+
+    # --- パターン6: Dynamic win-lose score / パターン7: Elo ---
+    # DWL: alpha=0.3 は dynrank 既定。beta_decay は日単位で 0.02/日
+    #   (半減期 ln2/0.02 ≈ 35日 ≒ 直近1か月強の試合が主に効く)。
+    #   Bリーグは週2試合ペースなので、dynrank の相撲想定既定 0.05/日
+    #   (半減期14日) では直近4〜5試合しか効かず速すぎる。
+    # Elo: K=20 (NBA系の慣行値), ホーム補正はBT推定 h をElo点に換算。
+    dwl_alpha, dwl_beta = 0.3, 0.02
+    dwl, dwl_series = dynamic_winlose(teams, played, dwl_alpha, dwl_beta)
+    elo_k = 20.0
+    elo_home = h * 400.0 / math.log(10)
+    elo, elo_series = elo_ratings(teams, played, elo_k, elo_home)
+    print(f"\nDWL alpha={dwl_alpha}, beta_decay={dwl_beta}/日 "
+          f"(半減期{math.log(2)/dwl_beta:.0f}日), Elo K={elo_k}, "
+          f"ホーム補正={elo_home:.0f}点 (BT h={h:.3f}換算)")
+    # 感度: 減衰率とKを振って順位の安定性を見る (Spearman相関)
+    from scipy.stats import spearmanr
+    for bd in (0.0, 0.01, 0.05):
+        s_alt, _ = dynamic_winlose(teams, played, dwl_alpha, bd)
+        rho = spearmanr([dwl[t] for t in teams], [s_alt[t] for t in teams]).statistic
+        print(f"  DWL beta_decay={bd}: 既定との順位相関 rho={rho:.3f}")
+    for kk in (10.0, 32.0):
+        e_alt, _ = elo_ratings(teams, played, kk, elo_home)
+        rho = spearmanr([elo[t] for t in teams], [e_alt[t] for t in teams]).statistic
+        print(f"  Elo K={kk:.0f}: 既定との順位相関 rho={rho:.3f}")
 
     # --- 分解 ---
     # 地力分: 平均相手(beta=0)・ホーム比率0.5 で同じ試合数を戦った場合の期待勝ち星
@@ -210,6 +298,7 @@ def main():
             games=g, wins=W[t], losses=L[t], winpct=W[t] / g, diff=DIFF[t],
             home_ratio=home_games[t] / g,
             beta=float(beta[i]), mu=float(mu[i]),
+            dwl=float(dwl[t]), elo=float(elo[t]),
             opp_beta_avg=opp_beta_sum[t] / g,
             base_wins=float(base), sched_wins=float(sched), luck_wins=float(luck),
             exp_wins=float(exp_actual[t]),
@@ -224,12 +313,23 @@ def main():
         for k, r in enumerate(order, 1):
             r[key + "_rank"] = k
     rank("winpct"); rank("beta"); rank("mu"); rank("proj_final_wins")
+    rank("dwl"); rank("elo")
+
+    def series_json(series):
+        return dict(dates=[d for d, _ in series],
+                    scores={SHORT[t]: [round(s[t], 3) for _, s in series]
+                            for t in teams})
 
     out = dict(meta=dict(played=len(played), remaining=len(remaining),
                          cutoff=max(g[0] for g in played),
                          home_logit=h, home_winpct=float(sigmoid(h)),
-                         home_pts=h_pts, sigma_pts=sigma),
-               teams=rows)
+                         home_pts=h_pts, sigma_pts=sigma,
+                         dwl_alpha=dwl_alpha, dwl_beta_decay=dwl_beta,
+                         dwl_half_life_days=math.log(2) / dwl_beta,
+                         elo_k=elo_k, elo_home_adv=elo_home),
+               teams=rows,
+               dwl_series=series_json(dwl_series),
+               elo_series=series_json(elo_series))
     with open(os.path.join(HERE, "results.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     with open(os.path.join(HERE, "results.csv"), "w", encoding="utf-8", newline="") as f:
@@ -252,6 +352,17 @@ def main():
                                          for r in sorted(rows, key=lambda r: r["rem_opp_beta_avg"])[:5]])
     print("残り日程がきつい順:", [(r["short"], round(r["rem_opp_beta_avg"], 2))
                               for r in sorted(rows, key=lambda r: -r["rem_opp_beta_avg"])[:5]])
+    print("\n=== Dynamic win-lose / Elo (全体26チーム) ===")
+    for r in sorted(rows, key=lambda r: r["dwl_rank"]):
+        print(f"{r['short']:>5} DWL{r['dwl']:+6.2f}(#{r['dwl_rank']:>2}) "
+              f"Elo{r['elo']:.0f}(#{r['elo_rank']:>2}) "
+              f"BT#{r['beta_rank']:>2} 勝率#{r['winpct_rank']:>2}")
+    print("DWL順位がBTより高い順(直近の勢い):",
+          [(r["short"], r["beta_rank"] - r["dwl_rank"])
+           for r in sorted(rows, key=lambda r: r["dwl_rank"] - r["beta_rank"])[:5]])
+    print("DWL順位がBTより低い順:",
+          [(r["short"], r["beta_rank"] - r["dwl_rank"])
+           for r in sorted(rows, key=lambda r: r["beta_rank"] - r["dwl_rank"])[:5]])
 
 
 if __name__ == "__main__":
