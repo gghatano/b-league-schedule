@@ -175,6 +175,12 @@ details.full-table summary{cursor:pointer;font-weight:700;color:var(--accent);pa
 .chart{position:relative;width:100%}
 .chart.bar{height:680px}.chart.bar2{height:820px}.chart.line{height:420px}
 .chart + .chart{margin-top:28px}
+.method-switch{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.method-switch button{font:inherit;font-size:14px;font-weight:700;cursor:pointer;
+  color:var(--muted);background:var(--surface2);border:1px solid var(--border);
+  border-radius:999px;padding:6px 14px}
+.method-switch button:hover{color:var(--text)}
+.method-switch button.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
 footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;line-height:1.9}
 </style></head><body>
 
@@ -186,6 +192,7 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
       <a href="#why" data-spy="why">なぜ調べたか</a>
       <a href="#methods" data-spy="methods">7つの方法</a>
       <a href="#results" data-spy="results">結果</a>
+      <a href="#forecast" data-spy="forecast">今後の予想</a>
       <a href="#limits" data-spy="limits">限界と補足</a>
     </nav>
     <a class="gh-link" href="https://github.com/gghatano/b-league-schedule">GitHub</a>
@@ -206,6 +213,7 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
       <li><a href="#sec3" data-spy="sec3" class="sub">3. 本当に強いのはどこ？</a></li>
       <li><a href="#sec4" data-spy="sec4" class="sub">4. 残り日程が楽なのは？</a></li>
       <li><a href="#sec5" data-spy="sec5" class="sub">5. いま勢いがあるのは？</a></li>
+      <li><a href="#forecast" data-spy="forecast">今後の予想</a></li>
       <li><a href="#limits" data-spy="limits">限界と注意</a></li>
     </ol>
   </nav>
@@ -447,6 +455,28 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
   </article>
 </div>
 
+<section class="block" id="forecast">
+  <div class="sec-head">
+    <p class="sec-kicker">FORECAST</p>
+    <h2>今後の予想：残り436試合を5つの方法でシミュレーション</h2>
+    <p class="method">方法2 Bradley-Terry ／ 方法3 得失点差モデル ／ 方法7 Elo ／ 方法6 Dynamic win-lose score ／ 方法1 素の勝率（参考）</p>
+  </div>
+  <p>ここまでは「これまでの順位をどう読むか」でした。今度は逆に、<strong>残りの試合がどうなるか</strong>を予想します。やり方はシンプルで、各手法が見積もった「この試合はホームが何%で勝つか」を使って、残り436試合すべてをサイコロのように振り、シーズンを最後まで進める——これを10,000回繰り返します（モンテカルロ・シミュレーションといいます）。10,000回のうち何回そのチームがプレーオフに進んだかが、そのまま「進出確率」になります。</p>
+  <p>プレーオフ進出枠は、各地区上位3チーム（計6）と、残り20チームのうち上位2チーム（ワイルドカード）の計8チームです（B.LEAGUEリーグ戦試合実施要項 第9条）。同率で並んだ場合は、公式には当該チーム間の対戦成績などで決まりますが、ここでは簡易に「同率なら等確率で上位になる」として計算しています。</p>
+  <p class="guide"><strong>読み方：</strong>下のボタンで手法を切り替えると、最終勝ち星の見込みが変わります。棒は「10,000回のうち真ん中の90%が収まる範囲」、点は平均です。手法で大きく違うチームは、それだけ「見方によって評価が割れる」チームです。たとえば東京SRは、直近の勢いを重視するDynamic win-lose scoreでは最終50.1勝と東地区優勝も狙える位置ですが、シーズン平均寄りのEloでは41.6勝まで下がります。逆に京都は、楽な日程で稼いだ勝率をそのまま使う素の勝率では34.0勝・進出確率27%ですが、日程を補正するBradley-Terry／得失点差モデルでは31〜32勝・進出確率1〜3%まで下がります。</p>
+  <div class="method-switch" id="fc-switch" role="group" aria-label="予想手法の切り替え"></div>
+  <div class="chart bar2"><canvas id="fc-wins" role="img" aria-label="手法別の最終勝ち星の見込みと90%区間"></canvas></div>
+  <p class="note" id="fc-note"></p>
+  <h3 style="margin:28px 0 6px">プレーオフ進出確率（手法別）</h3>
+  <p class="guide"><strong>読み方：</strong>上位6チーム（名古屋D・仙台・東京SR・群馬・広島・A東京）はどの手法でもほぼ確実です。争いは残り2枠で、三遠・三河・琉球・北海道あたりが中心。ただしDynamic win-lose scoreだけは、12月に勢いのあった北海道・長崎を高く、逆に三遠を低く見ています。「勢いが続くかどうか」で予想が割れる、ということです。</p>
+  <div class="chart bar"><canvas id="fc-po" role="img" aria-label="手法別のプレーオフ進出確率"></canvas></div>
+  <details class="full-table"><summary>全チーム×全手法の予想表を見る</summary>
+  <p class="note">最終勝ち星の期待値（平均）と、地区優勝確率／プレーオフ進出確率です。</p>
+  <div class="table-wrap"><table class="data" id="fc-tbl"></table></div>
+  </details>
+  <p class="note">注意：この予想は「いま推定した地力・勢いが残りシーズンもそのまま続く」前提です。怪我、移籍、戦術の変化、勢いの反動は入っていません。確率が高い＝必ずそうなる、ではなく、「いまの材料ではそのくらい」という読み方をしてください。</p>
+</section>
+
 <section class="block" id="limits">
   <div class="sec-head">
     <p class="sec-kicker">LIMITS</p>
@@ -617,5 +647,78 @@ function lineChart(id, series, rankKey, label){
 }
 lineChart('dwl', D.dwl_series, 'dwl_rank', 'Dynamic win-lose score');
 lineChart('elo', D.elo_series, 'elo_rank', 'Eloレーティング');
+
+/* ===== 今後の予想 ===== */
+const F = {"meta": {"n_sim": 10000, "seed": 42, "cutoff": "2026-12-27", "remaining": 436, "dwl_conv": {"a": 0.06013847964383724, "c": 0.1896885480042108, "n_fit": 344}, "winpct_conv": {"a": 3.1168915335445586, "c": 0.29133563495941794, "n_fit": 277}, "playoff_format": "各地区上位3クラブ＋ワイルドカード2クラブ＝8クラブ（B.LEAGUEリーグ戦試合実施要項 第9条）", "tiebreak": "同率はランダム（等確率）で処理する近似"}, "methods": [{"key": "bt", "label": "Bradley-Terry"}, {"key": "margin", "label": "得失点差モデル"}, {"key": "elo", "label": "Elo"}, {"key": "dwl", "label": "Dynamic win-lose"}, {"key": "winpct", "label": "素の勝率（参考）"}], "teams": [{"team": "仙台89ERS", "short": "仙台", "conf": "東", "wins_now": 21, "games_now": 26, "by_method": {"bt": {"exp_final": 48.9427, "p05": 45.0, "p95": 52.0, "champ_prob": 0.7121, "playoff_prob": 1.0}, "margin": {"exp_final": 48.3356, "p05": 45.0, "p95": 52.0, "champ_prob": 0.5719, "playoff_prob": 1.0}, "elo": {"exp_final": 44.2053, "p05": 40.0, "p95": 49.0, "champ_prob": 0.5414, "playoff_prob": 0.9991}, "dwl": {"exp_final": 50.0309, "p05": 47.0, "p95": 53.0, "champ_prob": 0.3764, "playoff_prob": 1.0}, "winpct": {"exp_final": 45.324, "p05": 41.0, "p95": 49.0, "champ_prob": 0.574, "playoff_prob": 0.9997}}}, {"team": "群馬クレインサンダーズ", "short": "群馬", "conf": "東", "wins_now": 20, "games_now": 26, "by_method": {"bt": {"exp_final": 45.7579, "p05": 42.0, "p95": 49.0, "champ_prob": 0.1304, "playoff_prob": 0.9997}, "margin": {"exp_final": 45.4938, "p05": 42.0, "p95": 49.0, "champ_prob": 0.1216, "playoff_prob": 0.9992}, "elo": {"exp_final": 41.8508, "p05": 37.0, "p95": 46.0, "champ_prob": 0.1898, "playoff_prob": 0.9921}, "dwl": {"exp_final": 49.3718, "p05": 46.0, "p95": 52.0, "champ_prob": 0.2465, "playoff_prob": 1.0}, "winpct": {"exp_final": 42.9606, "p05": 39.0, "p95": 47.0, "champ_prob": 0.1892, "playoff_prob": 0.9964}}}, {"team": "アルバルク東京", "short": "A東京", "conf": "東", "wins_now": 22, "games_now": 29, "by_method": {"bt": {"exp_final": 44.749, "p05": 41.0, "p95": 48.0, "champ_prob": 0.0534, "playoff_prob": 0.9977}, "margin": {"exp_final": 45.5389, "p05": 42.0, "p95": 49.0, "champ_prob": 0.1095, "playoff_prob": 0.9995}, "elo": {"exp_final": 41.2029, "p05": 37.0, "p95": 45.0, "champ_prob": 0.1181, "playoff_prob": 0.9859}, "dwl": {"exp_final": 46.1961, "p05": 43.0, "p95": 49.0, "champ_prob": 0.0142, "playoff_prob": 1.0}, "winpct": {"exp_final": 42.3241, "p05": 38.0, "p95": 46.0, "champ_prob": 0.1183, "playoff_prob": 0.9926}}}, {"team": "サンロッカーズ渋谷", "short": "東京SR", "conf": "東", "wins_now": 20, "games_now": 27, "by_method": {"bt": {"exp_final": 45.784, "p05": 42.0, "p95": 49.0, "champ_prob": 0.1041, "playoff_prob": 0.9992}, "margin": {"exp_final": 46.5562, "p05": 43.0, "p95": 50.0, "champ_prob": 0.197, "playoff_prob": 0.9997}, "elo": {"exp_final": 41.6276, "p05": 37.0, "p95": 46.0, "champ_prob": 0.1506, "playoff_prob": 0.9898}, "dwl": {"exp_final": 50.0663, "p05": 47.0, "p95": 52.0, "champ_prob": 0.3629, "playoff_prob": 1.0}, "winpct": {"exp_final": 42.3834, "p05": 38.0, "p95": 46.0, "champ_prob": 0.1184, "playoff_prob": 0.9931}}}, {"team": "富山グラウジーズ", "short": "富山", "conf": "東", "wins_now": 15, "games_now": 27, "by_method": {"bt": {"exp_final": 28.7257, "p05": 25.0, "p95": 33.0, "champ_prob": 0.0, "playoff_prob": 0.0006}, "margin": {"exp_final": 25.0591, "p05": 21.0, "p95": 29.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "elo": {"exp_final": 30.7935, "p05": 26.0, "p95": 35.0, "champ_prob": 0.0, "playoff_prob": 0.0597}, "dwl": {"exp_final": 26.9495, "p05": 24.0, "p95": 30.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "winpct": {"exp_final": 31.4307, "p05": 27.0, "p95": 36.0, "champ_prob": 0.0, "playoff_prob": 0.0626}}}, {"team": "レバンガ北海道", "short": "北海道", "conf": "東", "wins_now": 15, "games_now": 27, "by_method": {"bt": {"exp_final": 35.6914, "p05": 32.0, "p95": 40.0, "champ_prob": 0.0, "playoff_prob": 0.2302}, "margin": {"exp_final": 33.7865, "p05": 30.0, "p95": 38.0, "champ_prob": 0.0, "playoff_prob": 0.0751}, "elo": {"exp_final": 33.2123, "p05": 29.0, "p95": 38.0, "champ_prob": 0.0001, "playoff_prob": 0.2463}, "dwl": {"exp_final": 37.7132, "p05": 34.0, "p95": 41.0, "champ_prob": 0.0, "playoff_prob": 0.6134}, "winpct": {"exp_final": 33.5626, "p05": 29.0, "p95": 38.0, "champ_prob": 0.0001, "playoff_prob": 0.2092}}}, {"team": "千葉ジェッツ", "short": "千葉J", "conf": "東", "wins_now": 15, "games_now": 29, "by_method": {"bt": {"exp_final": 27.2457, "p05": 23.0, "p95": 31.0, "champ_prob": 0.0, "playoff_prob": 0.0001}, "margin": {"exp_final": 25.5592, "p05": 22.0, "p95": 30.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "elo": {"exp_final": 29.551, "p05": 25.0, "p95": 34.0, "champ_prob": 0.0, "playoff_prob": 0.0234}, "dwl": {"exp_final": 26.8794, "p05": 23.0, "p95": 31.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "winpct": {"exp_final": 29.6828, "p05": 25.0, "p95": 34.0, "champ_prob": 0.0, "playoff_prob": 0.0162}}}, {"team": "茨城ロボッツ", "short": "茨城", "conf": "東", "wins_now": 13, "games_now": 28, "by_method": {"bt": {"exp_final": 26.5247, "p05": 22.0, "p95": 31.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "margin": {"exp_final": 30.4696, "p05": 26.0, "p95": 35.0, "champ_prob": 0.0, "playoff_prob": 0.0038}, "elo": {"exp_final": 27.9249, "p05": 23.0, "p95": 32.0, "champ_prob": 0.0, "playoff_prob": 0.0056}, "dwl": {"exp_final": 26.2954, "p05": 23.0, "p95": 30.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "winpct": {"exp_final": 27.4824, "p05": 23.0, "p95": 32.0, "champ_prob": 0.0, "playoff_prob": 0.0022}}}, {"team": "宇都宮ブレックス", "short": "宇都宮", "conf": "東", "wins_now": 11, "games_now": 26, "by_method": {"bt": {"exp_final": 24.7923, "p05": 21.0, "p95": 29.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "margin": {"exp_final": 26.2825, "p05": 22.0, "p95": 31.0, "champ_prob": 0.0, "playoff_prob": 0.0001}, "elo": {"exp_final": 25.8526, "p05": 21.0, "p95": 30.0, "champ_prob": 0.0, "playoff_prob": 0.0008}, "dwl": {"exp_final": 23.476, "p05": 20.0, "p95": 27.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "winpct": {"exp_final": 25.5278, "p05": 21.0, "p95": 30.0, "champ_prob": 0.0, "playoff_prob": 0.0003}}}, {"team": "川崎ブレイブサンダース", "short": "川崎", "conf": "東", "wins_now": 9, "games_now": 26, "by_method": {"bt": {"exp_final": 17.974, "p05": 14.0, "p95": 22.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "margin": {"exp_final": 19.9015, "p05": 16.0, "p95": 24.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "elo": {"exp_final": 22.2014, "p05": 18.0, "p95": 27.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "dwl": {"exp_final": 16.7531, "p05": 13.950000000000045, "p95": 20.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "winpct": {"exp_final": 21.1069, "p05": 17.0, "p95": 25.0, "champ_prob": 0.0, "playoff_prob": 0.0}}}, {"team": "横浜ビー・コルセアーズ", "short": "横浜BC", "conf": "東", "wins_now": 9, "games_now": 28, "by_method": {"bt": {"exp_final": 16.7903, "p05": 13.0, "p95": 20.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "margin": {"exp_final": 14.3417, "p05": 11.0, "p95": 18.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "elo": {"exp_final": 20.4524, "p05": 16.0, "p95": 25.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "dwl": {"exp_final": 14.5926, "p05": 12.0, "p95": 18.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "winpct": {"exp_final": 19.8071, "p05": 16.0, "p95": 24.0, "champ_prob": 0.0, "playoff_prob": 0.0}}}, {"team": "秋田ノーザンハピネッツ", "short": "秋田", "conf": "東", "wins_now": 7, "games_now": 27, "by_method": {"bt": {"exp_final": 16.1552, "p05": 12.0, "p95": 20.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "margin": {"exp_final": 16.9256, "p05": 13.0, "p95": 21.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "elo": {"exp_final": 19.4791, "p05": 15.0, "p95": 24.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "dwl": {"exp_final": 14.0992, "p05": 11.0, "p95": 18.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "winpct": {"exp_final": 18.1954, "p05": 14.0, "p95": 23.0, "champ_prob": 0.0, "playoff_prob": 0.0}}}, {"team": "アルティーリ千葉", "short": "A千葉", "conf": "東", "wins_now": 7, "games_now": 28, "by_method": {"bt": {"exp_final": 16.6138, "p05": 13.0, "p95": 21.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "margin": {"exp_final": 17.2037, "p05": 13.0, "p95": 21.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "elo": {"exp_final": 18.9792, "p05": 15.0, "p95": 23.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "dwl": {"exp_final": 13.3157, "p05": 10.0, "p95": 17.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "winpct": {"exp_final": 17.7951, "p05": 14.0, "p95": 22.0, "champ_prob": 0.0, "playoff_prob": 0.0}}}, {"team": "シーホース三河", "short": "三河", "conf": "西", "wins_now": 14, "games_now": 24, "by_method": {"bt": {"exp_final": 37.3767, "p05": 33.0, "p95": 41.0, "champ_prob": 0.0001, "playoff_prob": 0.5064}, "margin": {"exp_final": 38.5896, "p05": 34.0, "p95": 43.0, "champ_prob": 0.0012, "playoff_prob": 0.7106}, "elo": {"exp_final": 33.7983, "p05": 29.0, "p95": 39.0, "champ_prob": 0.0008, "playoff_prob": 0.3271}, "dwl": {"exp_final": 33.5176, "p05": 30.0, "p95": 37.0, "champ_prob": 0.0, "playoff_prob": 0.0682}, "winpct": {"exp_final": 34.9198, "p05": 30.0, "p95": 39.0, "champ_prob": 0.0, "playoff_prob": 0.4141}}}, {"team": "三遠ネオフェニックス", "short": "三遠", "conf": "西", "wins_now": 14, "games_now": 23, "by_method": {"bt": {"exp_final": 39.9959, "p05": 36.0, "p95": 44.0, "champ_prob": 0.0006, "playoff_prob": 0.8629}, "margin": {"exp_final": 38.505, "p05": 34.0, "p95": 43.0, "champ_prob": 0.0006, "playoff_prob": 0.6969}, "elo": {"exp_final": 35.806, "p05": 31.0, "p95": 41.0, "champ_prob": 0.004, "playoff_prob": 0.6132}, "dwl": {"exp_final": 35.1206, "p05": 31.0, "p95": 39.0, "champ_prob": 0.0, "playoff_prob": 0.1977}, "winpct": {"exp_final": 36.4531, "p05": 32.0, "p95": 41.0, "champ_prob": 0.0008, "playoff_prob": 0.6312}}}, {"team": "京都ハンナリーズ", "short": "京都", "conf": "西", "wins_now": 16, "games_now": 26, "by_method": {"bt": {"exp_final": 31.1458, "p05": 27.0, "p95": 35.0, "champ_prob": 0.0, "playoff_prob": 0.0115}, "margin": {"exp_final": 32.1393, "p05": 28.0, "p95": 36.0, "champ_prob": 0.0, "playoff_prob": 0.0294}, "elo": {"exp_final": 32.7109, "p05": 28.0, "p95": 37.0, "champ_prob": 0.0005, "playoff_prob": 0.2012}, "dwl": {"exp_final": 30.9462, "p05": 27.0, "p95": 35.0, "champ_prob": 0.0, "playoff_prob": 0.0072}, "winpct": {"exp_final": 33.9608, "p05": 29.0, "p95": 38.0, "champ_prob": 0.0, "playoff_prob": 0.2731}}}, {"team": "佐賀バルーナーズ", "short": "佐賀", "conf": "西", "wins_now": 3, "games_now": 26, "by_method": {"bt": {"exp_final": 11.3785, "p05": 8.0, "p95": 15.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "margin": {"exp_final": 11.367, "p05": 8.0, "p95": 15.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "elo": {"exp_final": 14.985, "p05": 11.0, "p95": 20.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "dwl": {"exp_final": 11.4553, "p05": 8.0, "p95": 15.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "winpct": {"exp_final": 12.6845, "p05": 9.0, "p95": 17.0, "champ_prob": 0.0, "playoff_prob": 0.0}}}, {"team": "信州ブレイブウォリアーズ", "short": "信州", "conf": "西", "wins_now": 8, "games_now": 27, "by_method": {"bt": {"exp_final": 17.9583, "p05": 14.0, "p95": 22.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "margin": {"exp_final": 18.1156, "p05": 14.0, "p95": 22.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "elo": {"exp_final": 20.8251, "p05": 16.0, "p95": 25.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "dwl": {"exp_final": 16.3237, "p05": 13.0, "p95": 20.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "winpct": {"exp_final": 20.1023, "p05": 16.0, "p95": 24.0, "champ_prob": 0.0, "playoff_prob": 0.0}}}, {"team": "名古屋ダイヤモンドドルフィンズ", "short": "名古屋D", "conf": "西", "wins_now": 21, "games_now": 24, "by_method": {"bt": {"exp_final": 50.8726, "p05": 47.0, "p95": 54.0, "champ_prob": 0.9509, "playoff_prob": 1.0}, "margin": {"exp_final": 49.1201, "p05": 45.0, "p95": 53.0, "champ_prob": 0.9112, "playoff_prob": 1.0}, "elo": {"exp_final": 45.0468, "p05": 40.0, "p95": 49.0, "champ_prob": 0.7378, "playoff_prob": 0.9989}, "dwl": {"exp_final": 50.9088, "p05": 47.0, "p95": 54.0, "champ_prob": 0.9608, "playoff_prob": 1.0}, "winpct": {"exp_final": 47.6873, "p05": 43.0, "p95": 52.0, "champ_prob": 0.7999, "playoff_prob": 1.0}}}, {"team": "大阪エヴェッサ", "short": "大阪", "conf": "西", "wins_now": 4, "games_now": 26, "by_method": {"bt": {"exp_final": 9.9375, "p05": 7.0, "p95": 13.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "margin": {"exp_final": 8.2413, "p05": 5.0, "p95": 11.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "elo": {"exp_final": 15.755, "p05": 11.0, "p95": 20.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "dwl": {"exp_final": 12.823, "p05": 9.0, "p95": 16.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "winpct": {"exp_final": 13.5036, "p05": 9.0, "p95": 18.0, "champ_prob": 0.0, "playoff_prob": 0.0}}}, {"team": "島根スサノオマジック", "short": "島根", "conf": "西", "wins_now": 13, "games_now": 26, "by_method": {"bt": {"exp_final": 31.5453, "p05": 27.0, "p95": 36.0, "champ_prob": 0.0, "playoff_prob": 0.0154}, "margin": {"exp_final": 34.0743, "p05": 30.0, "p95": 38.0, "champ_prob": 0.0002, "playoff_prob": 0.0923}, "elo": {"exp_final": 30.3912, "p05": 26.0, "p95": 35.0, "champ_prob": 0.0, "playoff_prob": 0.0508}, "dwl": {"exp_final": 33.2635, "p05": 29.0, "p95": 37.0, "champ_prob": 0.0, "playoff_prob": 0.0494}, "winpct": {"exp_final": 30.3551, "p05": 26.0, "p95": 35.0, "champ_prob": 0.0, "playoff_prob": 0.0317}}}, {"team": "広島ドラゴンフライズ", "short": "広島", "conf": "西", "wins_now": 22, "games_now": 27, "by_method": {"bt": {"exp_final": 45.0252, "p05": 41.0, "p95": 49.0, "champ_prob": 0.0484, "playoff_prob": 0.9971}, "margin": {"exp_final": 44.1688, "p05": 40.0, "p95": 48.0, "champ_prob": 0.0868, "playoff_prob": 0.9926}, "elo": {"exp_final": 42.513, "p05": 38.0, "p95": 47.0, "champ_prob": 0.2565, "playoff_prob": 0.9947}, "dwl": {"exp_final": 44.9963, "p05": 41.0, "p95": 49.0, "champ_prob": 0.0392, "playoff_prob": 0.9987}, "winpct": {"exp_final": 44.4854, "p05": 40.0, "p95": 49.0, "champ_prob": 0.1993, "playoff_prob": 0.9994}}}, {"team": "滋賀レイクス", "short": "滋賀", "conf": "西", "wins_now": 11, "games_now": 25, "by_method": {"bt": {"exp_final": 30.3631, "p05": 26.0, "p95": 35.0, "champ_prob": 0.0, "playoff_prob": 0.0057}, "margin": {"exp_final": 30.4029, "p05": 26.0, "p95": 35.0, "champ_prob": 0.0, "playoff_prob": 0.0057}, "elo": {"exp_final": 29.0876, "p05": 24.0, "p95": 34.0, "champ_prob": 0.0, "playoff_prob": 0.0211}, "dwl": {"exp_final": 32.7883, "p05": 29.0, "p95": 37.0, "champ_prob": 0.0, "playoff_prob": 0.0341}, "winpct": {"exp_final": 28.4563, "p05": 24.0, "p95": 33.0, "champ_prob": 0.0, "playoff_prob": 0.008}}}, {"team": "琉球ゴールデンキングス", "short": "琉球", "conf": "西", "wins_now": 14, "games_now": 25, "by_method": {"bt": {"exp_final": 36.5271, "p05": 32.0, "p95": 41.0, "champ_prob": 0.0, "playoff_prob": 0.3621}, "margin": {"exp_final": 36.7115, "p05": 32.0, "p95": 41.0, "champ_prob": 0.0, "playoff_prob": 0.3879}, "elo": {"exp_final": 33.7066, "p05": 29.0, "p95": 38.0, "champ_prob": 0.0004, "playoff_prob": 0.3193}, "dwl": {"exp_final": 37.3441, "p05": 33.0, "p95": 41.0, "champ_prob": 0.0, "playoff_prob": 0.5333}, "winpct": {"exp_final": 34.1021, "p05": 30.0, "p95": 38.0, "champ_prob": 0.0, "playoff_prob": 0.2946}}}, {"team": "神戸ストークス", "short": "神戸", "conf": "西", "wins_now": 5, "games_now": 27, "by_method": {"bt": {"exp_final": 10.7055, "p05": 8.0, "p95": 14.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "margin": {"exp_final": 12.3726, "p05": 9.0, "p95": 16.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "elo": {"exp_final": 15.6439, "p05": 11.0, "p95": 20.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "dwl": {"exp_final": 7.6227, "p05": 5.0, "p95": 10.0, "champ_prob": 0.0, "playoff_prob": 0.0}, "winpct": {"exp_final": 14.0218, "p05": 10.0, "p95": 18.0, "champ_prob": 0.0, "playoff_prob": 0.0}}}, {"team": "長崎ヴェルカ", "short": "長崎", "conf": "西", "wins_now": 15, "games_now": 28, "by_method": {"bt": {"exp_final": 31.4218, "p05": 27.0, "p95": 35.0, "champ_prob": 0.0, "playoff_prob": 0.0114}, "margin": {"exp_final": 30.7381, "p05": 27.0, "p95": 35.0, "champ_prob": 0.0, "playoff_prob": 0.0072}, "elo": {"exp_final": 32.3976, "p05": 28.0, "p95": 37.0, "champ_prob": 0.0, "playoff_prob": 0.171}, "dwl": {"exp_final": 37.1507, "p05": 34.0, "p95": 41.0, "champ_prob": 0.0, "playoff_prob": 0.498}, "winpct": {"exp_final": 31.685, "p05": 27.0, "p95": 36.0, "champ_prob": 0.0, "playoff_prob": 0.0756}}}]};
+const METHOD_COLOR = {bt:'#4e79a7', margin:'#59a14f', elo:'#f28e2b', dwl:'#D55E00', winpct:'#9c9c9c'};
+const fcTeams = F.teams;
+let fcChart = null;
+function drawForecast(key){
+  const label = F.methods.find(m=>m.key===key).label;
+  const sorted = [...fcTeams].sort((a,b)=>b.by_method[key].exp_final-a.by_method[key].exp_final);
+  if (fcChart) fcChart.destroy();
+  fcChart = new Chart(document.getElementById('fc-wins'), {type:'bar', data:{
+    labels: sorted.map(r=>`${r.short}（${r.conf}・現在${r.wins_now}勝）`),
+    datasets:[
+      {label:'最終勝ち星の90%区間', data:sorted.map(r=>[r.by_method[key].p05, r.by_method[key].p95]),
+       backgroundColor:METHOD_COLOR[key]+'55', borderColor:METHOD_COLOR[key], borderWidth:1,
+       borderSkipped:false},
+      {type:'scatter', label:'平均（期待値）',
+       data:sorted.map((r,i)=>({x:r.by_method[key].exp_final, y:i})),
+       backgroundColor:METHOD_COLOR[key], pointRadius:4},
+    ]}, options:{indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    plugins:{title:{display:true,text:`最終勝ち星の見込み：${label}（残り${F.meta.remaining}試合を${F.meta.n_sim.toLocaleString()}回シミュレーション）`},
+      tooltip:{callbacks:{label:c=>{
+        const r = sorted[c.dataIndex], v = r.by_method[key];
+        return ` 平均${v.exp_final.toFixed(1)}勝 [${v.p05.toFixed(0)}–${v.p95.toFixed(0)}] 地区優勝${(v.champ_prob*100).toFixed(1)}% PO進出${(v.playoff_prob*100).toFixed(1)}%`;
+      }}}},
+    scales:{x:{title:{display:true,text:'最終勝ち星'},grid:zeroGrid},
+            y:{ticks:{autoSkip:false}}}}});
+  const top = sorted.slice(0,3).map(r=>`${r.short} ${r.by_method[key].exp_final.toFixed(1)}勝`).join('、');
+  const champ = [...fcTeams].sort((a,b)=>b.by_method[key].champ_prob-a.by_method[key].champ_prob)
+    .slice(0,4).map(r=>`${r.short}（${r.conf}）${(r.by_method[key].champ_prob*100).toFixed(1)}%`).join('、');
+  document.getElementById('fc-note').textContent =
+    `${label}での最終勝ち星トップ3は ${top}。地区優勝確率の上位は ${champ} です。`;
+}
+const sw = document.getElementById('fc-switch');
+F.methods.forEach((m,i)=>{
+  const b = document.createElement('button');
+  b.textContent = m.label;
+  b.dataset.key = m.key;
+  if (i===0) b.classList.add('active');
+  b.addEventListener('click', ()=>{
+    sw.querySelectorAll('button').forEach(x=>x.classList.toggle('active', x===b));
+    drawForecast(m.key);
+  });
+  sw.appendChild(b);
+});
+drawForecast(F.methods[0].key);
+
+/* プレーオフ進出確率: いずれかの手法で5%以上のチーム */
+const poTeams = fcTeams.filter(r=>F.methods.some(m=>r.by_method[m.key].playoff_prob>=0.05))
+  .sort((a,b)=>Math.max(...F.methods.map(m=>b.by_method[m.key].playoff_prob))
+               -Math.max(...F.methods.map(m=>a.by_method[m.key].playoff_prob)));
+new Chart(document.getElementById('fc-po'), {type:'bar', data:{
+  labels: poTeams.map(r=>`${r.short}（${r.conf}）`),
+  datasets: F.methods.map(m=>({label:m.label,
+    data:poTeams.map(r=>r.by_method[m.key].playoff_prob*100),
+    backgroundColor:METHOD_COLOR[m.key]}))
+  }, options:{indexAxis:'y', responsive:true, maintainAspectRatio:false,
+  plugins:{title:{display:true,text:'プレーオフ進出確率（%）'}},
+  scales:{x:{min:0,max:100,title:{display:true,text:'進出確率（%）'}},
+          y:{ticks:{autoSkip:false}}}}});
+
+/* 全チーム×全手法の表 */
+let fcTbl = `<caption>最終勝ち星の期待値と地区優勝／プレーオフ進出確率（手法別）</caption>
+<thead><tr><th scope="col">チーム</th><th scope="col">地区</th><th scope="col">現在</th>` +
+  F.methods.map(m=>`<th scope="col">${m.label}<br>期待勝ち星</th><th scope="col">地区優勝%</th><th scope="col">PO進出%</th>`).join('') +
+  `</tr></thead><tbody>`;
+for (const r of [...fcTeams].sort((a,b)=>b.by_method.bt.exp_final-a.by_method.bt.exp_final)){
+  fcTbl += `<tr><td class="team">${r.short}</td><td>${r.conf}</td><td>${r.wins_now}勝</td>` +
+    F.methods.map(m=>{const v=r.by_method[m.key];
+      return `<td>${v.exp_final.toFixed(1)}</td><td>${(v.champ_prob*100).toFixed(1)}</td><td>${(v.playoff_prob*100).toFixed(1)}</td>`;}).join('') +
+    `</tr>`;
+}
+document.getElementById('fc-tbl').innerHTML = fcTbl + '</tbody>';
 }
 </script></body></html>

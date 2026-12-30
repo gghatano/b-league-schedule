@@ -9,6 +9,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 data = json.load(open(os.path.join(HERE, "results.json"), encoding="utf-8"))
+forecast = json.load(open(os.path.join(HERE, "forecast.json"), encoding="utf-8"))
 
 html = """<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
@@ -187,6 +188,12 @@ details.full-table summary{cursor:pointer;font-weight:700;color:var(--accent);pa
 .chart{position:relative;width:100%}
 .chart.bar{height:680px}.chart.bar2{height:820px}.chart.line{height:420px}
 .chart + .chart{margin-top:28px}
+.method-switch{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.method-switch button{font:inherit;font-size:14px;font-weight:700;cursor:pointer;
+  color:var(--muted);background:var(--surface2);border:1px solid var(--border);
+  border-radius:999px;padding:6px 14px}
+.method-switch button:hover{color:var(--text)}
+.method-switch button.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
 footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;line-height:1.9}
 </style></head><body>
 
@@ -198,6 +205,7 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
       <a href="#why" data-spy="why">なぜ調べたか</a>
       <a href="#methods" data-spy="methods">7つの方法</a>
       <a href="#results" data-spy="results">結果</a>
+      <a href="#forecast" data-spy="forecast">今後の予想</a>
       <a href="#limits" data-spy="limits">限界と補足</a>
     </nav>
     <a class="gh-link" href="https://github.com/gghatano/b-league-schedule">GitHub</a>
@@ -218,6 +226,7 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
       <li><a href="#sec3" data-spy="sec3" class="sub">3. 本当に強いのはどこ？</a></li>
       <li><a href="#sec4" data-spy="sec4" class="sub">4. 残り日程が楽なのは？</a></li>
       <li><a href="#sec5" data-spy="sec5" class="sub">5. いま勢いがあるのは？</a></li>
+      <li><a href="#forecast" data-spy="forecast">今後の予想</a></li>
       <li><a href="#limits" data-spy="limits">限界と注意</a></li>
     </ol>
   </nav>
@@ -461,6 +470,28 @@ html += """
   </article>
 </div>
 
+<section class="block" id="forecast">
+  <div class="sec-head">
+    <p class="sec-kicker">FORECAST</p>
+    <h2>今後の予想：残り436試合を5つの方法でシミュレーション</h2>
+    <p class="method">方法2 Bradley-Terry ／ 方法3 得失点差モデル ／ 方法7 Elo ／ 方法6 Dynamic win-lose score ／ 方法1 素の勝率（参考）</p>
+  </div>
+  <p>ここまでは「これまでの順位をどう読むか」でした。今度は逆に、<strong>残りの試合がどうなるか</strong>を予想します。やり方はシンプルで、各手法が見積もった「この試合はホームが何%で勝つか」を使って、残り436試合すべてをサイコロのように振り、シーズンを最後まで進める——これを10,000回繰り返します（モンテカルロ・シミュレーションといいます）。10,000回のうち何回そのチームがプレーオフに進んだかが、そのまま「進出確率」になります。</p>
+  <p>プレーオフ進出枠は、各地区上位3チーム（計6）と、残り20チームのうち上位2チーム（ワイルドカード）の計8チームです（B.LEAGUEリーグ戦試合実施要項 第9条）。同率で並んだ場合は、公式には当該チーム間の対戦成績などで決まりますが、ここでは簡易に「同率なら等確率で上位になる」として計算しています。</p>
+  <p class="guide"><strong>読み方：</strong>下のボタンで手法を切り替えると、最終勝ち星の見込みが変わります。棒は「10,000回のうち真ん中の90%が収まる範囲」、点は平均です。手法で大きく違うチームは、それだけ「見方によって評価が割れる」チームです。たとえば東京SRは、直近の勢いを重視するDynamic win-lose scoreでは最終50.1勝と東地区優勝も狙える位置ですが、シーズン平均寄りのEloでは41.6勝まで下がります。逆に京都は、楽な日程で稼いだ勝率をそのまま使う素の勝率では34.0勝・進出確率27%ですが、日程を補正するBradley-Terry／得失点差モデルでは31〜32勝・進出確率1〜3%まで下がります。</p>
+  <div class="method-switch" id="fc-switch" role="group" aria-label="予想手法の切り替え"></div>
+  <div class="chart bar2"><canvas id="fc-wins" role="img" aria-label="手法別の最終勝ち星の見込みと90%区間"></canvas></div>
+  <p class="note" id="fc-note"></p>
+  <h3 style="margin:28px 0 6px">プレーオフ進出確率（手法別）</h3>
+  <p class="guide"><strong>読み方：</strong>上位6チーム（名古屋D・仙台・東京SR・群馬・広島・A東京）はどの手法でもほぼ確実です。争いは残り2枠で、三遠・三河・琉球・北海道あたりが中心。ただしDynamic win-lose scoreだけは、12月に勢いのあった北海道・長崎を高く、逆に三遠を低く見ています。「勢いが続くかどうか」で予想が割れる、ということです。</p>
+  <div class="chart bar"><canvas id="fc-po" role="img" aria-label="手法別のプレーオフ進出確率"></canvas></div>
+  <details class="full-table"><summary>全チーム×全手法の予想表を見る</summary>
+  <p class="note">最終勝ち星の期待値（平均）と、地区優勝確率／プレーオフ進出確率です。</p>
+  <div class="table-wrap"><table class="data" id="fc-tbl"></table></div>
+  </details>
+  <p class="note">注意：この予想は「いま推定した地力・勢いが残りシーズンもそのまま続く」前提です。怪我、移籍、戦術の変化、勢いの反動は入っていません。確率が高い＝必ずそうなる、ではなく、「いまの材料ではそのくらい」という読み方をしてください。</p>
+</section>
+
 <section class="block" id="limits">
   <div class="sec-head">
     <p class="sec-kicker">LIMITS</p>
@@ -633,10 +664,84 @@ function lineChart(id, series, rankKey, label){
 }
 lineChart('dwl', D.dwl_series, 'dwl_rank', 'Dynamic win-lose score');
 lineChart('elo', D.elo_series, 'elo_rank', 'Eloレーティング');
+
+/* ===== 今後の予想 ===== */
+const F = __FORECAST__;
+const METHOD_COLOR = {bt:'#4e79a7', margin:'#59a14f', elo:'#f28e2b', dwl:'#D55E00', winpct:'#9c9c9c'};
+const fcTeams = F.teams;
+let fcChart = null;
+function drawForecast(key){
+  const label = F.methods.find(m=>m.key===key).label;
+  const sorted = [...fcTeams].sort((a,b)=>b.by_method[key].exp_final-a.by_method[key].exp_final);
+  if (fcChart) fcChart.destroy();
+  fcChart = new Chart(document.getElementById('fc-wins'), {type:'bar', data:{
+    labels: sorted.map(r=>`${r.short}（${r.conf}・現在${r.wins_now}勝）`),
+    datasets:[
+      {label:'最終勝ち星の90%区間', data:sorted.map(r=>[r.by_method[key].p05, r.by_method[key].p95]),
+       backgroundColor:METHOD_COLOR[key]+'55', borderColor:METHOD_COLOR[key], borderWidth:1,
+       borderSkipped:false},
+      {type:'scatter', label:'平均（期待値）',
+       data:sorted.map((r,i)=>({x:r.by_method[key].exp_final, y:i})),
+       backgroundColor:METHOD_COLOR[key], pointRadius:4},
+    ]}, options:{indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    plugins:{title:{display:true,text:`最終勝ち星の見込み：${label}（残り${F.meta.remaining}試合を${F.meta.n_sim.toLocaleString()}回シミュレーション）`},
+      tooltip:{callbacks:{label:c=>{
+        const r = sorted[c.dataIndex], v = r.by_method[key];
+        return ` 平均${v.exp_final.toFixed(1)}勝 [${v.p05.toFixed(0)}–${v.p95.toFixed(0)}] 地区優勝${(v.champ_prob*100).toFixed(1)}% PO進出${(v.playoff_prob*100).toFixed(1)}%`;
+      }}}},
+    scales:{x:{title:{display:true,text:'最終勝ち星'},grid:zeroGrid},
+            y:{ticks:{autoSkip:false}}}}});
+  const top = sorted.slice(0,3).map(r=>`${r.short} ${r.by_method[key].exp_final.toFixed(1)}勝`).join('、');
+  const champ = [...fcTeams].sort((a,b)=>b.by_method[key].champ_prob-a.by_method[key].champ_prob)
+    .slice(0,4).map(r=>`${r.short}（${r.conf}）${(r.by_method[key].champ_prob*100).toFixed(1)}%`).join('、');
+  document.getElementById('fc-note').textContent =
+    `${label}での最終勝ち星トップ3は ${top}。地区優勝確率の上位は ${champ} です。`;
+}
+const sw = document.getElementById('fc-switch');
+F.methods.forEach((m,i)=>{
+  const b = document.createElement('button');
+  b.textContent = m.label;
+  b.dataset.key = m.key;
+  if (i===0) b.classList.add('active');
+  b.addEventListener('click', ()=>{
+    sw.querySelectorAll('button').forEach(x=>x.classList.toggle('active', x===b));
+    drawForecast(m.key);
+  });
+  sw.appendChild(b);
+});
+drawForecast(F.methods[0].key);
+
+/* プレーオフ進出確率: いずれかの手法で5%以上のチーム */
+const poTeams = fcTeams.filter(r=>F.methods.some(m=>r.by_method[m.key].playoff_prob>=0.05))
+  .sort((a,b)=>Math.max(...F.methods.map(m=>b.by_method[m.key].playoff_prob))
+               -Math.max(...F.methods.map(m=>a.by_method[m.key].playoff_prob)));
+new Chart(document.getElementById('fc-po'), {type:'bar', data:{
+  labels: poTeams.map(r=>`${r.short}（${r.conf}）`),
+  datasets: F.methods.map(m=>({label:m.label,
+    data:poTeams.map(r=>r.by_method[m.key].playoff_prob*100),
+    backgroundColor:METHOD_COLOR[m.key]}))
+  }, options:{indexAxis:'y', responsive:true, maintainAspectRatio:false,
+  plugins:{title:{display:true,text:'プレーオフ進出確率（%）'}},
+  scales:{x:{min:0,max:100,title:{display:true,text:'進出確率（%）'}},
+          y:{ticks:{autoSkip:false}}}}});
+
+/* 全チーム×全手法の表 */
+let fcTbl = `<caption>最終勝ち星の期待値と地区優勝／プレーオフ進出確率（手法別）</caption>
+<thead><tr><th scope="col">チーム</th><th scope="col">地区</th><th scope="col">現在</th>` +
+  F.methods.map(m=>`<th scope="col">${m.label}<br>期待勝ち星</th><th scope="col">地区優勝%</th><th scope="col">PO進出%</th>`).join('') +
+  `</tr></thead><tbody>`;
+for (const r of [...fcTeams].sort((a,b)=>b.by_method.bt.exp_final-a.by_method.bt.exp_final)){
+  fcTbl += `<tr><td class="team">${r.short}</td><td>${r.conf}</td><td>${r.wins_now}勝</td>` +
+    F.methods.map(m=>{const v=r.by_method[m.key];
+      return `<td>${v.exp_final.toFixed(1)}</td><td>${(v.champ_prob*100).toFixed(1)}</td><td>${(v.playoff_prob*100).toFixed(1)}</td>`;}).join('') +
+    `</tr>`;
+}
+document.getElementById('fc-tbl').innerHTML = fcTbl + '</tbody>';
 }
 </script></body></html>
 """
 
 html = html.replace("__DATA__", json.dumps(data, ensure_ascii=False))
+html = html.replace("__FORECAST__", json.dumps(forecast, ensure_ascii=False))
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(html)
 print("index.html written", len(html))
