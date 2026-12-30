@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""results.json から可視化HTML (index.html) を生成する。"""
+"""results.json から可視化サイト (index.html) を生成する。
+
+レポート形式ではなく、固定ヘッダー＋サイド目次（scrollspy）＋カード型の
+セクション構成を持つWebサイトとして生成する。外部依存はChart.js CDNのみ。
+"""
 import json
 import os
 
@@ -16,116 +20,501 @@ html = """<!DOCTYPE html>
 <meta property="og:type" content="article">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
+:root{
+  --bg:#f6f8fa; --surface:#ffffff; --surface2:#eef3f7;
+  --text:#1c2733; --muted:#5a6b7a; --border:#dbe4ec;
+  --accent:#0b4f7c; --accent-soft:#dbe9f6;
+  --orange:#d55e00; --orange-soft:#fde8d7;
+  --blue:#0072b2; --blue-soft:#dbe9f6;
+  --purple:#8a5a9e; --purple-soft:#efe3f4;
+  --grayblue:#8296a8; --green-soft:#dcefe0; --green-text:#1e5c2e;
+  --header-h:57px; --radius:14px;
+  --shadow:0 1px 3px rgba(16,42,67,.08),0 4px 14px rgba(16,42,67,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e141b; --surface:#16202b; --surface2:#1c2a38;
+    --text:#e6edf3; --muted:#9db0c1; --border:#2a3a4a;
+    --accent:#6db3e8; --accent-soft:#17354d;
+    --orange-soft:#4a2c12; --blue-soft:#17354d; --purple-soft:#352243;
+    --green-soft:#173d24; --green-text:#8fd6a4;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
-  font-size:16px;line-height:1.8;color:#222;max-width:960px;margin:0 auto;padding:32px 20px 80px}
-h1{font-size:clamp(24px,5vw,34px);line-height:1.35;margin-bottom:4px}
-.subtitle{font-size:16px;color:#555;margin-top:0}
-.dateline{font-size:13px;color:#555;font-weight:bold}
-h2{font-size:clamp(20px,3.5vw,24px);line-height:1.45;margin:64px 0 12px}
-h2 .method{font-size:13px;color:#666;font-weight:normal;display:block}
-.lead{font-size:17px}
-.lead,.guide,.note,.summary,.toc{max-width:720px;box-sizing:border-box}
-.summary{background:#f4f7fa;border:1px solid #d5e0ea;border-radius:8px;padding:12px 20px}
-.summary h2{margin-top:8px}
-.summary li{margin-bottom:10px}
-.tag{display:inline-block;font-size:12px;font-weight:bold;border-radius:4px;padding:0 8px;margin-left:6px;vertical-align:2px}
-.tag.real{background:#dcefe0;color:#1e5c2e}.tag.up{background:#fde8d7;color:#8a4b00}
-.tag.tough{background:#dbe9f6;color:#0b4f7c}.tag.luck{background:#efe3f4;color:#5e3570}
-.toc{background:#fafafa;border:1px solid #e3e7eb;border-radius:8px;padding:10px 20px}
-.toc ol{margin:6px 0;padding-left:22px}
-.guide{font-size:15px;color:#333;background:#fafafa;border-left:3px solid #8296A8;padding:8px 14px}
-.note{font-size:13px;color:#555;line-height:1.7}
-.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table{border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
-caption{text-align:left;font-size:13px;color:#555;padding:4px 0}
-th,td{border:0;border-bottom:1px solid #e3e7eb;padding:8px 10px;text-align:right;white-space:nowrap}
-th{background:#f0f0f0}
-th:first-child,td.team{position:sticky;left:0;background:#fff;z-index:1;text-align:left;font-weight:bold}
-th:first-child{background:#f0f0f0;z-index:2}
-td.up{background:#dbe9f6}td.down{background:#fde8d7}
-details{margin:16px 0}
-summary{cursor:pointer;font-weight:bold;color:#0b4f7c}
+  font-size:16px;line-height:1.8;color:var(--text);background:var(--bg);margin:0}
+a{color:var(--accent)}
+section[id],article[id]{scroll-margin-top:calc(var(--header-h) + 56px)}
+@media (min-width:1024px){section[id],article[id]{scroll-margin-top:calc(var(--header-h) + 16px)}}
+
+/* ===== 固定ヘッダー ===== */
+header{position:fixed;inset:0 0 auto 0;z-index:100;background:var(--surface);
+  border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.header-inner{max-width:1180px;margin:0 auto;padding:0 16px;min-height:var(--header-h);
+  display:flex;align-items:center;gap:16px}
+.site-title{font-weight:800;font-size:15px;line-height:1.3;color:var(--text);text-decoration:none;white-space:nowrap}
+.site-title small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+nav.topnav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.topnav::-webkit-scrollbar{display:none}
+nav.topnav a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;
+  padding:6px 12px;border-radius:999px;white-space:nowrap}
+nav.topnav a:hover{background:var(--surface2);color:var(--text)}
+nav.topnav a.active{background:var(--accent-soft);color:var(--accent)}
+.gh-link{flex:0 0 auto;font-size:13px;font-weight:600;text-decoration:none;color:var(--muted);
+  border:1px solid var(--border);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.gh-link:hover{color:var(--text);background:var(--surface2)}
+@media (max-width:640px){.gh-link{display:none}.site-title small{display:none}}
+
+/* ===== レイアウト ===== */
+.layout{max-width:1180px;margin:0 auto;padding:calc(var(--header-h) + 24px) 16px 80px;
+  display:grid;grid-template-columns:1fr;gap:32px}
+@media (min-width:1024px){.layout{grid-template-columns:220px minmax(0,1fr)}}
+aside{display:none}
+@media (min-width:1024px){
+  aside{display:block}
+  .toc{position:sticky;top:calc(var(--header-h) + 24px);background:var(--surface);
+    border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .toc h2{font-size:12px;letter-spacing:.08em;color:var(--muted);margin:0 0 10px;text-transform:uppercase}
+  .toc ol{list-style:none;margin:0;padding:0}
+  .toc li{margin:2px 0}
+  .toc a{display:block;text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;
+    padding:6px 10px;border-radius:8px;border-left:3px solid transparent}
+  .toc a.sub{font-size:13px;font-weight:500;padding-left:22px}
+  .toc a:hover{background:var(--surface2);color:var(--text)}
+  .toc a.active{background:var(--accent-soft);color:var(--accent);border-left-color:var(--accent)}
+}
+main{min-width:0}
+
+/* ===== ヒーロー ===== */
+.hero{background:linear-gradient(135deg,var(--surface) 0%,var(--surface2) 100%);
+  border:1px solid var(--border);border-radius:calc(var(--radius) + 4px);
+  padding:36px 32px;box-shadow:var(--shadow);margin-bottom:24px}
+.hero .kicker{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent);margin:0 0 8px}
+.hero h1{font-size:clamp(26px,4.5vw,38px);line-height:1.35;margin:0 0 10px}
+.hero .subtitle{font-size:16px;color:var(--muted);margin:0 0 16px}
+.hero .dateline{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);border-radius:999px;padding:3px 14px;margin:0}
+.hero .lead{font-size:16.5px;margin:20px 0 0;max-width:46em}
+
+/* ===== セクション共通 ===== */
+section.block{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px 32px;box-shadow:var(--shadow);margin-bottom:24px}
+@media (max-width:640px){section.block{padding:22px 18px}.hero{padding:26px 20px}}
+.sec-head{margin-bottom:18px}
+.sec-head .sec-kicker{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent);margin:0 0 4px}
+.sec-head h2{font-size:clamp(21px,3vw,26px);line-height:1.4;margin:0}
+.sec-head .method{font-size:13px;color:var(--muted);margin:6px 0 0}
+.guide{font-size:15px;background:var(--surface2);border-left:4px solid var(--grayblue);
+  border-radius:0 10px 10px 0;padding:12px 16px;margin:0 0 20px;max-width:48em}
+.note{font-size:13.5px;color:var(--muted);line-height:1.75}
+.result-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px 32px;box-shadow:var(--shadow);margin-bottom:24px}
+@media (max-width:640px){.result-card{padding:22px 18px}}
+
+/* ===== 結論カード ===== */
+.concl-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:720px){.concl-grid{grid-template-columns:1fr 1fr}
+  .concl-card.wide{grid-column:1 / -1}}
+.concl-card{border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;
+  background:var(--surface);position:relative;overflow:hidden}
+.concl-card::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--grayblue)}
+.concl-card.real::before{background:#2e9e57}
+.concl-card.up::before{background:var(--orange)}
+.concl-card.tough::before{background:var(--blue)}
+.concl-card.luck::before{background:var(--purple)}
+.concl-card h3{margin:0 0 4px;font-size:18px;line-height:1.4}
+.concl-card .record{color:var(--muted);font-size:14px;font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px}
+.tag.real{background:var(--green-soft);color:var(--green-text)}
+.tag.up{background:var(--orange-soft);color:var(--orange)}
+.tag.tough{background:var(--blue-soft);color:var(--blue)}
+.tag.luck{background:var(--purple-soft);color:var(--purple)}
+.concl-card .keynum{font-size:15px;font-weight:800;color:var(--accent);margin:10px 0 6px;
+  font-variant-numeric:tabular-nums}
+.concl-card p{margin:0 0 10px;font-size:15px}
+.concl-card .evidence{font-size:13.5px;font-weight:700;text-decoration:none}
+.concl-card .evidence:hover{text-decoration:underline}
+
+/* ===== 問いカード ===== */
+.q-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:20px 0}
+@media (min-width:720px){.q-grid{grid-template-columns:1fr 1fr}}
+.q-card{background:var(--surface2);border-radius:var(--radius);padding:18px 20px}
+.q-card .q-num{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.08em}
+.q-card p{margin:4px 0 0;font-weight:700;font-size:15.5px;line-height:1.6}
+.bias-list{margin:0;padding-left:1.3em}
+.bias-list li{margin-bottom:6px}
+
+/* ===== 手法アコーディオン ===== */
+.method-list{display:grid;gap:12px}
+details.method-card{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+details.method-card summary{cursor:pointer;list-style:none;padding:16px 20px;display:flex;
+  align-items:baseline;gap:12px;flex-wrap:wrap}
+details.method-card summary::-webkit-details-marker{display:none}
+details.method-card summary:hover{background:var(--surface2)}
+.method-num{flex:0 0 auto;font-size:12px;font-weight:800;color:#fff;background:var(--accent);
+  border-radius:999px;padding:2px 10px}
+.method-name{font-weight:800;font-size:16.5px}
+.method-tagline{color:var(--muted);font-size:14px}
+.method-toggle{margin-left:auto;color:var(--muted);font-size:13px;font-weight:700}
+details.method-card[open] .method-toggle::after{content:"閉じる ▲"}
+details.method-card:not([open]) .method-toggle::after{content:"解説を開く ▼"}
+.method-body{padding:4px 20px 20px;border-top:1px solid var(--border);font-size:15px}
+.method-body .formula{background:var(--surface2);border-radius:10px;padding:10px 16px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;overflow-x:auto;white-space:nowrap}
+.method-body ul{padding-left:1.3em}
+.know-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media (min-width:720px){.know-grid{grid-template-columns:1fr 1fr}}
+.know{background:var(--surface2);border-radius:10px;padding:12px 16px;font-size:14.5px}
+.know strong{display:block;margin-bottom:2px}
+.know p{margin:0}
+table.mini{border-collapse:collapse;font-size:14.5px;margin:12px 0;width:100%}
+table.mini th,table.mini td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left}
+table.mini th{background:var(--surface2)}
+
+/* ===== 表・グラフ ===== */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:10px}
+table.data{border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums;width:100%}
+table.data caption{text-align:left;font-size:13px;color:var(--muted);padding:10px 12px}
+table.data th,table.data td{border:0;border-bottom:1px solid var(--border);padding:8px 10px;text-align:right;white-space:nowrap}
+table.data thead th{background:var(--surface2)}
+table.data th:first-child,table.data td.team{position:sticky;left:0;background:var(--surface);z-index:1;text-align:left;font-weight:700}
+table.data thead th:first-child{background:var(--surface2);z-index:2}
+table.data td.up{background:var(--blue-soft)}table.data td.down{background:var(--orange-soft)}
+details.full-table{margin-top:16px}
+details.full-table summary{cursor:pointer;font-weight:700;color:var(--accent);padding:6px 0}
 .chart{position:relative;width:100%}
 .chart.bar{height:680px}.chart.bar2{height:820px}.chart.line{height:420px}
+.chart + .chart{margin-top:28px}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;line-height:1.9}
 </style></head><body>
-<h1>Bリーグの順位表は、本当に「強い順」なのか？</h1>
-<p class="subtitle">日程の楽さで嵩上げされていないかを、7つの方法で確かめる（B.LEAGUE PREMIER 2026-27）</p>
-<p class="dateline">2026年12月27日時点｜344／780試合</p>
 
-<p class="lead">シーズンの途中では、各チームの対戦相手がそろっていません。強い相手ばかりと当たってきたチームは実力より順位が低く見え、弱い相手ばかりと当たってきたチームは高く見えます。ホーム試合の多さや消化試合数の違いも効きます。このレポートでは、2026年12月27日時点の344試合を使って、「日程の影響を差し引いた地力の順位」「勝ち星のうち何勝分が日程のおかげか」「残り日程は誰に楽か」「いま勢いがあるのは誰か」を、統計の手法を変えながら確かめます。</p>
+<header>
+  <div class="header-inner">
+    <a class="site-title" href="#top">Bリーグ日程の恵まれ度分析<small>B.LEAGUE PREMIER 2026-27</small></a>
+    <nav class="topnav" aria-label="セクションナビゲーション">
+      <a href="#conclusion" data-spy="conclusion">結論</a>
+      <a href="#why" data-spy="why">なぜ調べたか</a>
+      <a href="#methods" data-spy="methods">7つの方法</a>
+      <a href="#results" data-spy="results">結果</a>
+      <a href="#limits" data-spy="limits">限界と補足</a>
+    </nav>
+    <a class="gh-link" href="https://github.com/gghatano/b-league-schedule">GitHub</a>
+  </div>
+</header>
 
-<div class="summary">
-<h2>結論を先に</h2>
-<ul>
-<li><strong>名古屋D（21勝3敗）</strong><span class="tag real">本物</span><br>
-勝率1位 → 地力1位／日程分 −0.29勝。相手の強さや会場の偏りを差し引いても地力1位で、日程の助けはほぼありません。<a href="#sec1">根拠を見る</a></li>
-<li><strong>京都（16勝10敗）</strong><span class="tag up">嵩上げあり</span><br>
-勝率7位 → 地力13位／日程分 +2.01勝。楽な対戦相手で約2勝分得をしています。残り日程は逆にきついので、後半に順位が下がる可能性があります。<a href="#sec2">根拠を見る</a></li>
-<li><strong>仙台（21勝5敗）と東京SR（20勝7敗）</strong><span class="tag tough">逆風の中で強い</span><br>
-地力では仙台2位、東京SR3位。日程の逆風はそれぞれ約−1.3勝、−1.6勝です。特に東京SRは12月の勢いも含めると「いま最も強い」候補です。<a href="#sec5">根拠を見る</a></li>
-<li><strong>富山（15勝12敗）</strong><span class="tag luck">接戦を拾っている</span><br>
-得失点差−72なのに勝ち越していて、「運分」が+3.49勝と突出。ただし日程も楽だった（+2.26勝）ため、後半は苦しくなる見込みです。<a href="#sec2">根拠を見る</a></li>
-<li><strong>広島（22勝5敗）</strong><span class="tag up">少し割り引きを</span><br>
-勝率2位 → 地力6位。日程と運で約+2.1勝分押し上げられています。<a href="#sec1">根拠を見る</a></li>
-</ul>
+<div class="layout" id="top">
+<aside>
+  <nav class="toc" aria-label="目次">
+    <h2>目次</h2>
+    <ol>
+      <li><a href="#conclusion" data-spy="conclusion">結論を先に</a></li>
+      <li><a href="#why" data-spy="why">なぜ調べたか</a></li>
+      <li><a href="#methods" data-spy="methods">使った7つの方法</a></li>
+      <li><a href="#results" data-spy="results">結果</a></li>
+      <li><a href="#sec1" data-spy="sec1" class="sub">1. 順位表と地力の違い</a></li>
+      <li><a href="#sec2" data-spy="sec2" class="sub">2. 日程のおかげは何勝分？</a></li>
+      <li><a href="#sec3" data-spy="sec3" class="sub">3. 本当に強いのはどこ？</a></li>
+      <li><a href="#sec4" data-spy="sec4" class="sub">4. 残り日程が楽なのは？</a></li>
+      <li><a href="#sec5" data-spy="sec5" class="sub">5. いま勢いがあるのは？</a></li>
+      <li><a href="#limits" data-spy="limits">限界と注意</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main>
+<div class="hero">
+  <p class="kicker">B.LEAGUE PREMIER 2026-27｜日程の恵まれ度分析</p>
+  <h1>Bリーグの順位表は、本当に「強い順」なのか？</h1>
+  <p class="subtitle">日程の楽さで嵩上げされていないかを、7つの方法で確かめる</p>
+  <p class="dateline">2026年12月27日時点｜344／780試合</p>
+  <p class="lead">シーズンの途中では、各チームの対戦相手がそろっていません。強い相手ばかりと当たってきたチームは実力より順位が低く見え、弱い相手ばかりと当たってきたチームは高く見えます。ホーム試合の多さや消化試合数の違いも効きます。このサイトでは、2026年12月27日時点の344試合を使って、「日程の影響を差し引いた地力の順位」「勝ち星のうち何勝分が日程のおかげか」「残り日程は誰に楽か」「いま勢いがあるのは誰か」を、統計の手法を変えながら確かめます。</p>
 </div>
 
-<nav class="toc"><strong>このレポートの流れ</strong>
-<ol>
-<li><a href="#sec1">順位表と地力はどれだけ違う？</a>（方法1・2：素の勝率／Bradley-Terry）</li>
-<li><a href="#sec2">日程のおかげは何勝分？</a>（方法4：地力・日程・運の分解）</li>
-<li><a href="#sec3">本当に強いのはどこ？</a>（方法2・3：勝敗と点差、2つの地力）</li>
-<li><a href="#sec4">残り日程が楽なのは？</a>（方法5：残り日程の難易度）</li>
-<li><a href="#sec5">いま勢いがあるのは？</a>（方法6・7：Dynamic win-lose score／Elo）</li>
-</ol></nav>
+<section class="block" id="conclusion">
+  <div class="sec-head">
+    <p class="sec-kicker">CONCLUSION</p>
+    <h2>結論を先に</h2>
+  </div>
+  <div class="concl-grid">
+    <article class="concl-card real">
+      <h3>名古屋D <span class="record">21勝3敗</span><span class="tag real">本物</span></h3>
+      <p class="keynum">勝率1位 → 地力1位／日程分 −0.29勝</p>
+      <p>相手の強さや会場の偏りを差し引いても地力1位で、日程の助けはほぼありません。</p>
+      <a class="evidence" href="#sec1">根拠を見る →</a>
+    </article>
+    <article class="concl-card up">
+      <h3>京都 <span class="record">16勝10敗</span><span class="tag up">嵩上げあり</span></h3>
+      <p class="keynum">勝率7位 → 地力13位／日程分 +2.01勝</p>
+      <p>楽な対戦相手で約2勝分得をしています。残り日程は逆にきついので、後半に順位が下がる可能性があります。</p>
+      <a class="evidence" href="#sec2">根拠を見る →</a>
+    </article>
+    <article class="concl-card tough">
+      <h3>仙台 <span class="record">21勝5敗</span>／東京SR <span class="record">20勝7敗</span><span class="tag tough">逆風の中で強い</span></h3>
+      <p class="keynum">地力 仙台2位・東京SR3位／日程の逆風 約−1.3勝・−1.6勝</p>
+      <p>特に東京SRは12月の勢いも含めると「いま最も強い」候補です。</p>
+      <a class="evidence" href="#sec5">根拠を見る →</a>
+    </article>
+    <article class="concl-card luck">
+      <h3>富山 <span class="record">15勝12敗</span><span class="tag luck">接戦を拾っている</span></h3>
+      <p class="keynum">得失点差 −72／運分 +3.49勝（突出）</p>
+      <p>得失点差がマイナスなのに勝ち越しています。ただし日程も楽だった（+2.26勝）ため、後半は苦しくなる見込みです。</p>
+      <a class="evidence" href="#sec2">根拠を見る →</a>
+    </article>
+    <article class="concl-card up wide">
+      <h3>広島 <span class="record">22勝5敗</span><span class="tag up">少し割り引きを</span></h3>
+      <p class="keynum">勝率2位 → 地力6位／日程と運で約+2.1勝</p>
+      <p>勝ち星の多さほど地力は抜けていません。順位を読むときは少し割り引いて見るのがよさそうです。</p>
+      <a class="evidence" href="#sec1">根拠を見る →</a>
+    </article>
+  </div>
+</section>
 
-<p class="note" id="meta"></p>
-<p class="note" id="chartwarn" style="display:none;color:#8a4b00;font-weight:bold">グラフを読み込めませんでした。通信環境を確認するか、下の表をご覧ください。</p>
+<section class="block" id="why">
+  <div class="sec-head">
+    <p class="sec-kicker">MOTIVATION</p>
+    <h2>なぜ調べたか</h2>
+  </div>
+  <p>順位表を見るとき、私たちはつい「上位のチームは強い」と読みます。でも、シーズンの途中では各チームの対戦相手がそろっていません。</p>
+  <ul class="bias-list">
+    <li>強いチームばかりと当たってきたチームは、実力より順位が低く見える</li>
+    <li>弱いチームばかりと当たってきたチームは、実力より順位が高く見える</li>
+    <li>ホーム試合が多いチームは有利、アウェーが多いチームは不利</li>
+    <li>消化した試合数もチームごとに違う（この時点で24〜29試合）</li>
+  </ul>
+  <p>60試合を戦い切れば対戦相手はほぼ均等になりますが、シーズン中盤の順位は日程の偏りを強く受けます。そこで、次の4つの問いを複数の統計手法で確かめました。手法ごとに「見ているもの」が違うので、比べること自体にも意味があります。</p>
+  <div class="q-grid">
+    <div class="q-card"><span class="q-num">問い 1</span><p>日程の影響を差し引いた「地力」の順位はどうなるか</p></div>
+    <div class="q-card"><span class="q-num">問い 2</span><p>各チームの勝ち星のうち、何勝分が「日程の楽さ」のおかげか</p></div>
+    <div class="q-card"><span class="q-num">問い 3</span><p>残りの日程は誰に楽で、誰にきついか</p></div>
+    <div class="q-card"><span class="q-num">問い 4</span><p>シーズンを通した平均の強さではなく、「いま」強いのは誰か</p></div>
+  </div>
+  <p class="note" id="meta"></p>
+</section>
+"""
 
-<h2 id="sec1">1. 順位表と地力はどれだけ違う？
-<span class="method">方法1 素の勝率 ／ 方法2 Bradley-Terry（強い相手に勝つほど価値が高い、として地力を推定）</span></h2>
-<p class="guide"><strong>読み方：</strong>「勝率順位」が公式の順位、「地力順位」が対戦相手の強さとホーム／アウェーの偏りを差し引いた順位です。順位差が▲（青）なら「きつい日程なのに勝っている」、▼（橙）なら「楽な日程で順位が嵩上げされている可能性」です。</p>
-<div class="table-wrap"><table id="tbl"></table></div>
-<details><summary>全指標の表を見る（点差モデル・勢い・残り日程まで含む19列）</summary>
-<p class="note">mu順位は点差まで使った地力、DWL順位・Elo順位は直近の勢いを重視する順位（第5節）です。</p>
-<div class="table-wrap"><table id="tblfull"></table></div>
-</details>
+html += """
+<section class="block" id="methods">
+  <div class="sec-head">
+    <p class="sec-kicker">METHODS</p>
+    <h2>使った7つの方法</h2>
+    <p class="method">各カードを開くと、直感的な説明と「分かること／分からないこと」が読めます。結果だけ見たい人は<a href="#results">結果へ進む</a>。</p>
+  </div>
+  <div class="method-list">
 
-<h2 id="sec2">2. 日程のおかげは何勝分？
-<span class="method">方法4 勝ち星の分解（地力分＋日程分＋運分 ＝ 実際の勝ち星）</span></h2>
-<p class="guide"><strong>読み方：</strong>まず上のグラフで「日程分」だけを見てください。右に伸びるほど日程に恵まれ（橙）、左に伸びるほど日程がきつかった（青）チームです。下の分解グラフでは、灰青の「地力分」は平均的な相手・ホーム半々で戦ったら何勝していたか、「運分」（紫）は接戦を拾えた／落とした分です。0より左の棒は勝ち星を減らした分で、右側の合計から左側を引くと実際の勝ち星（チーム名の横の数字）になります。なお「運分」には接戦の勝負強さのような実力も混ざります。</p>
-<div class="chart bar"><canvas id="sched" role="img" aria-label="チームごとの日程分（勝ち星換算）の棒グラフ"></canvas></div>
-<div class="chart bar"><canvas id="decomp" role="img" aria-label="勝ち星を地力分・日程分・運分に分解した積み上げ棒グラフ"></canvas></div>
-<p class="note">期待勝ち星は点差モデル（方法3）から変換した勝率で計算。分解グラフは勝率順に並べた。</p>
+    <details class="method-card">
+      <summary><span class="method-num">方法 1</span><span class="method-name">素の勝率</span><span class="method-tagline">公式順位そのもの</span><span class="method-toggle"></span></summary>
+      <div class="method-body">
+        <p>勝った試合の割合です。誰でも分かる反面、「誰に勝ったか」を一切見ていません。弱い相手に10勝したチームと、強い相手に10勝したチームが同じ評価になります。これが比較の出発点（ベースライン）です。</p>
+      </div>
+    </details>
 
-<h2 id="sec3">3. 本当に強いのはどこ？
-<span class="method">方法2 Bradley-Terry ／ 方法3 得失点差モデル（点差まで使う地力）</span></h2>
-<p class="guide"><strong>読み方：</strong>2つの方法で推定した「地力」のランキングです。棒が右に長いほど強く、0が平均です。2つの棒の長さが大きく違うチームは「勝ち星の割に点差が伴っていない（またはその逆）」ことを示します。たとえば富山は勝率の割に点差ベースの地力が低く、接戦を拾って勝ってきたことが分かります。</p>
-<div class="chart bar2"><canvas id="beta" role="img" aria-label="勝敗ベースと点差ベースの地力ランキング棒グラフ"></canvas></div>
+    <details class="method-card">
+      <summary><span class="method-num">方法 2</span><span class="method-name">Bradley-Terry</span><span class="method-tagline">「強い相手に勝つほど価値が高い」を数式にしたもの</span><span class="method-toggle"></span></summary>
+      <div class="method-body">
+        <p>各チームに「地力」を表す数値 β（ベータ）を持たせて、勝つ確率を次のように置きます。意味はシンプルで、<strong>地力の差が大きいほど勝ちやすく、差がゼロなら五分五分</strong>。ホームチームには少しだけ上乗せ（ホーム補正）があります。</p>
+        <p class="formula">P(AがBに勝つ) = 1 / (1 + exp(−(β_A − β_B + ホーム補正)))</p>
+        <p>β は最初から分かっているわけではないので、実際の全344試合の結果にいちばんよく合う β の組み合わせをコンピュータで探します（最尤推定といいます）。強い相手に勝った試合は「地力が高いはずだ」という証拠として強く効き、弱い相手への勝利はあまり効きません。こうして、対戦相手の偏りを自動的に差し引いた地力ランキングが得られます。</p>
+        <div class="know-grid">
+          <div class="know"><strong>分かること</strong><p>日程を補正した平均的な強さ。勝率順位との差が「日程による嵩上げ／目減り」の目安になります。</p></div>
+          <div class="know"><strong>分からないこと</strong><p>1点差の勝ちも30点差の勝ちも同じ扱いです。序盤の試合も直近の試合も同じ重みなので、「いまの勢い」は見えません。</p></div>
+        </div>
+      </div>
+    </details>
 
-<h2 id="sec4">4. 残り日程が楽なのは？
-<span class="method">方法5 残り日程の難易度と最終勝ち星の目安</span></h2>
-<p class="guide"><strong>読み方：</strong>残りの対戦相手が平均してどれくらい強いかを示します。左（橙）に伸びるほど残り日程が楽で、右（青）に伸びるほどきつい日程です。序盤に楽な日程だったチーム（富山・京都・川崎・横浜BC）は後半にきつい日程が待っていて、日程の偏りはシーズンを通せば均されていきます。最終勝ち星の目安は第1節の表の「最終予測」列にあります（いまの地力が続いた場合の計算で、怪我や移籍は含みません）。</p>
-<div class="chart bar"><canvas id="remain" role="img" aria-label="残り日程の難易度の棒グラフ"></canvas></div>
+    <details class="method-card">
+      <summary><span class="method-num">方法 3</span><span class="method-name">得失点差モデル</span><span class="method-tagline">点差まで使うと地力が早く分かる</span><span class="method-toggle"></span></summary>
+      <div class="method-body">
+        <p>「勝った／負けた」だけでなく「何点差だったか」も情報です。30点差で勝ち続けるチームと、1点差で勝ち続けるチームでは、前者の方が地力が高いはずです。そこで試合の点差を次のように置いて、μ（ミュー、「平均的な相手に何点差をつけられるか」）を推定します。μ が分かれば勝つ確率にも換算できます。</p>
+        <p class="formula">点差 = μ_ホーム − μ_アウェー + ホーム補正 + 誤差</p>
+        <div class="know-grid">
+          <div class="know"><strong>分かること</strong><p>勝敗だけより情報量が多いので、少ない試合数でも地力が安定して推定できます。「接戦を拾って勝ち星だけ嵩んでいる」チームも見つけられます。</p></div>
+          <div class="know"><strong>分からないこと</strong><p>試合終盤の消化試合（ガベージタイム）や主力温存で点差が実力を反映しない試合には弱いです。</p></div>
+        </div>
+      </div>
+    </details>
 
-<h2 id="sec5">5. いま勢いがあるのは？
-<span class="method">方法6 Dynamic win-lose score ／ 方法7 Elo（直近の勢いを追う動的スコア）</span></h2>
-<p class="guide"><strong>読み方：</strong>ここまでは「シーズンを通した平均の強さ」でしたが、この節は「いまの勢い」を見ます。Dynamic win-lose scoreは「よく勝っている相手を倒すとボーナスが大きく、古い勝利は少しずつ忘れられる」スコア、Eloは「格上を倒すと大きく上がり、格下に負けると大きく下がる」レーティングです。同じチームは2つのグラフで同じ色にしてあります。右端で上にいるチームが直近で勢いのあるチームです。東京SRがDynamic win-lose scoreで1位なのは、12月に上位・中位を倒し続けたためです。</p>
-<p class="note" id="dynnote"></p>
-<div class="chart line"><canvas id="dwl" role="img" aria-label="Dynamic win-lose scoreの推移グラフ"></canvas></div>
-<div class="chart line"><canvas id="elo" role="img" aria-label="Eloレーティングの推移グラフ"></canvas></div>
+    <details class="method-card">
+      <summary><span class="method-num">方法 4</span><span class="method-name">勝ち星の分解</span><span class="method-tagline">地力・日程・運に分ける（この分析の中心）</span><span class="method-toggle"></span></summary>
+      <div class="method-body">
+        <p>各チームの実際の勝ち星を、3つの要素に分解します。地力分 ＋ 日程分 ＋ 運分 ＝ 実際の勝ち星、になるように作ってあります。たとえば京都は「日程分 +2.01勝」なので、平均的な日程だったら勝ち星は約2つ少なかった、という読み方をします。</p>
+        <table class="mini">
+          <tr><th>要素</th><th>意味</th><th>例えると</th></tr>
+          <tr><td><strong>地力分</strong></td><td>平均的な相手と、ホーム・アウェー半々で同じ試合数を戦ったら何勝していたか</td><td>「素の実力」</td></tr>
+          <tr><td><strong>日程分</strong></td><td>実際の対戦相手・会場の偏りで、期待勝ち星が何勝増減したか</td><td>「くじ運の良さ」</td></tr>
+          <tr><td><strong>運分</strong></td><td>期待勝ち星と実際の勝ち星の差。接戦を拾えた／落とした分</td><td>「勝負強さ＋偶然」</td></tr>
+        </table>
+        <p class="note">注意：「運分」は本当に運だけではありません。接戦での戦術や勝負強さのような、モデルに入れていない実力もここに混ざります。「モデルで説明できなかった分」と読むのが正確です。</p>
+      </div>
+    </details>
 
-<h2>限界と注意</h2>
-<ul class="note">
-<li>まだシーズン中盤（消化率4割強）で、地力の推定には誤差があります。順位が数個入れ替わる程度の不確かさはあるので、数字は目安として読んでください。</li>
-<li>チームの地力は怪我・移籍・戦術の浸透でシーズン中に変わります。第1〜4節は「平均の強さ」、第5節は「直近の勢い」を見ているので、両者の差はその変化の表れでもあります。</li>
-<li>データのカットオフは2026年12月27日です（出典ページの表で12月30日の試合が未実施扱いだったため、その分は残り日程に入っています）。</li>
-<li>手法の詳しい解説と数式は <a href="https://github.com/gghatano/b-league-schedule">リポジトリのREADME</a> にあります。</li>
-</ul>
+    <details class="method-card">
+      <summary><span class="method-num">方法 5</span><span class="method-name">残り日程の難易度</span><span class="method-tagline">後半戦の見通し</span><span class="method-toggle"></span></summary>
+      <div class="method-body">
+        <p>残り436試合の対戦カードは決まっているので、「残りの相手は平均してどれくらい強いか」と「この地力のままなら最終的に何勝するか」を計算できます。序盤に楽な日程だったチームは、後半にきつい日程が待っていることが多く、順位の変動を予測する材料になります。</p>
+        <p class="note">注意：地力が後半も変わらないという仮定の計算です。怪我や移籍は織り込んでいません。「予測」ではなく「いまの地力が続いた場合の目安」です。</p>
+      </div>
+    </details>
 
+    <details class="method-card">
+      <summary><span class="method-num">方法 6</span><span class="method-name">Dynamic win-lose score</span><span class="method-tagline">「強い相手に勝つとボーナス、古い試合は忘れる」</span><span class="method-toggle"></span></summary>
+      <div class="method-body">
+        <p>Motegi &amp; Masuda (2012) が提案した、ネットワーク型のランキング手法です。各チームが「勝ちスコア」と「負けスコア」を持ち、試合ごとに更新します。</p>
+        <ul>
+          <li>勝ったチームは「1 ＋ 0.3 × 相手の勝ちスコア」をもらう。<strong>よく勝っている相手を倒すほどボーナスが大きい</strong>（間接勝利を数える、といいます）</li>
+          <li>負けたチームは「1 ＋ 0.3 × 相手の負けスコア」のペナルティ。<strong>よく負けている相手に負けるほど痛い</strong></li>
+          <li>時間が経つと全チームのスコアが少しずつ減衰する（半減期は約35日に設定）。<strong>古い勝利はだんだん忘れられる</strong></li>
+        </ul>
+        <p>Bradley-Terry が「シーズン全体を一括で見て平均的な地力を出す」のに対し、こちらは試合の順番に沿って更新するので、<strong>直近の勢い（フォーム）を拾います</strong>。スコアの推移グラフ自体が見どころです。</p>
+        <p class="note">注意：ホーム／アウェーの区別がありません。スコアの絶対値に勝率のような意味はないので、順位と推移の形で読みます。</p>
+      </div>
+    </details>
+
+    <details class="method-card">
+      <summary><span class="method-num">方法 7</span><span class="method-name">Elo</span><span class="method-tagline">格上を倒すと大きく上がるレーティング</span><span class="method-toggle"></span></summary>
+      <div class="method-body">
+        <p>チェスで使われてきた古典的なレーティングで、スポーツ分析でも広く使われます。全チーム1500点からスタートし、試合ごとに次の式で更新します。予想勝率はレーティング差から計算します。<strong>格上を倒すと大きく上がり、格下に負けると大きく下がる</strong>のが特徴です。ホームチームには43点の上乗せをして予想します（この値は方法2の推定から換算し、手法間で揃えました）。</p>
+        <p class="formula">新レーティング = 旧レーティング ＋ 20 ×（実際の結果 − 予想勝率）</p>
+        <div class="know-grid">
+          <div class="know"><strong>分かること</strong><p>Bradley-Terry と同じ確率の考え方なので解釈が一貫しつつ、試合順も少し反映します。「平均的な地力」と「直近の勢い」の中間くらいの見方です。</p></div>
+          <div class="know"><strong>分からないこと</strong><p>序盤は全チーム1500点スタートの仮定の影響が残ります。更新の大きさ（K=20）の選び方で直近重視の度合いが変わります。</p></div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <h3 style="margin:28px 0 6px">手法の使い分けまとめ</h3>
+  <table class="mini">
+    <tr><th>知りたいこと</th><th>向いている手法</th></tr>
+    <tr><td>公式の順位</td><td>1. 素の勝率</td></tr>
+    <tr><td>日程を差し引いた平均的な強さ</td><td>2. Bradley-Terry / 3. 得失点差モデル</td></tr>
+    <tr><td>勝ち星のうち日程のおかげは何勝か</td><td>4. 分解</td></tr>
+    <tr><td>後半戦の見通し</td><td>5. 残り日程</td></tr>
+    <tr><td>いまの勢い・調子の推移</td><td>6. Dynamic win-lose score / 7. Elo</td></tr>
+  </table>
+</section>
+
+<div id="results">
+  <div class="sec-head" style="margin:8px 4px 18px">
+    <p class="sec-kicker">RESULTS</p>
+    <h2 style="font-size:clamp(22px,3vw,28px);margin:0">結果</h2>
+  </div>
+  <p class="note" id="chartwarn" style="display:none;color:var(--orange);font-weight:bold">グラフを読み込めませんでした。通信環境を確認するか、表をご覧ください。</p>
+
+  <article class="result-card" id="sec1">
+    <div class="sec-head">
+      <p class="sec-kicker">結果 1</p>
+      <h2>順位表と地力はどれだけ違う？</h2>
+      <p class="method">方法1 素の勝率 ／ 方法2 Bradley-Terry（強い相手に勝つほど価値が高い、として地力を推定）</p>
+    </div>
+    <p class="guide"><strong>読み方：</strong>「勝率順位」が公式の順位、「地力順位」が対戦相手の強さとホーム／アウェーの偏りを差し引いた順位です。順位差が▲（青）なら「きつい日程なのに勝っている」、▼（橙）なら「楽な日程で順位が嵩上げされている可能性」です。</p>
+    <div class="table-wrap"><table class="data" id="tbl"></table></div>
+    <details class="full-table"><summary>全指標の表を見る（点差モデル・勢い・残り日程まで含む19列）</summary>
+    <p class="note">mu順位は点差まで使った地力、DWL順位・Elo順位は直近の勢いを重視する順位（結果5）です。</p>
+    <div class="table-wrap"><table class="data" id="tblfull"></table></div>
+    </details>
+  </article>
+
+  <article class="result-card" id="sec2">
+    <div class="sec-head">
+      <p class="sec-kicker">結果 2</p>
+      <h2>日程のおかげは何勝分？</h2>
+      <p class="method">方法4 勝ち星の分解（地力分＋日程分＋運分 ＝ 実際の勝ち星）</p>
+    </div>
+    <p class="guide"><strong>読み方：</strong>まず上のグラフで「日程分」だけを見てください。右に伸びるほど日程に恵まれ（橙）、左に伸びるほど日程がきつかった（青）チームです。下の分解グラフでは、灰青の「地力分」は平均的な相手・ホーム半々で戦ったら何勝していたか、「運分」（紫）は接戦を拾えた／落とした分です。0より左の棒は勝ち星を減らした分で、右側の合計から左側を引くと実際の勝ち星（チーム名の横の数字）になります。なお「運分」には接戦の勝負強さのような実力も混ざります。</p>
+    <div class="chart bar"><canvas id="sched" role="img" aria-label="チームごとの日程分（勝ち星換算）の棒グラフ"></canvas></div>
+    <div class="chart bar"><canvas id="decomp" role="img" aria-label="勝ち星を地力分・日程分・運分に分解した積み上げ棒グラフ"></canvas></div>
+    <p class="note">期待勝ち星は点差モデル（方法3）から変換した勝率で計算。分解グラフは勝率順に並べた。</p>
+  </article>
+
+  <article class="result-card" id="sec3">
+    <div class="sec-head">
+      <p class="sec-kicker">結果 3</p>
+      <h2>本当に強いのはどこ？</h2>
+      <p class="method">方法2 Bradley-Terry ／ 方法3 得失点差モデル（点差まで使う地力）</p>
+    </div>
+    <p class="guide"><strong>読み方：</strong>2つの方法で推定した「地力」のランキングです。棒が右に長いほど強く、0が平均です。2つの棒の長さが大きく違うチームは「勝ち星の割に点差が伴っていない（またはその逆）」ことを示します。たとえば富山は勝率の割に点差ベースの地力が低く、接戦を拾って勝ってきたことが分かります。</p>
+    <div class="chart bar2"><canvas id="beta" role="img" aria-label="勝敗ベースと点差ベースの地力ランキング棒グラフ"></canvas></div>
+  </article>
+
+  <article class="result-card" id="sec4">
+    <div class="sec-head">
+      <p class="sec-kicker">結果 4</p>
+      <h2>残り日程が楽なのは？</h2>
+      <p class="method">方法5 残り日程の難易度と最終勝ち星の目安</p>
+    </div>
+    <p class="guide"><strong>読み方：</strong>残りの対戦相手が平均してどれくらい強いかを示します。左（橙）に伸びるほど残り日程が楽で、右（青）に伸びるほどきつい日程です。序盤に楽な日程だったチーム（富山・京都・川崎・横浜BC）は後半にきつい日程が待っていて、日程の偏りはシーズンを通せば均されていきます。最終勝ち星の目安は結果1の表の「最終予測」列にあります（いまの地力が続いた場合の計算で、怪我や移籍は含みません）。</p>
+    <div class="chart bar"><canvas id="remain" role="img" aria-label="残り日程の難易度の棒グラフ"></canvas></div>
+  </article>
+
+  <article class="result-card" id="sec5">
+    <div class="sec-head">
+      <p class="sec-kicker">結果 5</p>
+      <h2>いま勢いがあるのは？</h2>
+      <p class="method">方法6 Dynamic win-lose score ／ 方法7 Elo（直近の勢いを追う動的スコア）</p>
+    </div>
+    <p class="guide"><strong>読み方：</strong>ここまでは「シーズンを通した平均の強さ」でしたが、この節は「いまの勢い」を見ます。Dynamic win-lose scoreは「よく勝っている相手を倒すとボーナスが大きく、古い勝利は少しずつ忘れられる」スコア、Eloは「格上を倒すと大きく上がり、格下に負けると大きく下がる」レーティングです。同じチームは2つのグラフで同じ色にしてあります。右端で上にいるチームが直近で勢いのあるチームです。東京SRがDynamic win-lose scoreで1位なのは、12月に上位・中位を倒し続けたためです。</p>
+    <p class="note" id="dynnote"></p>
+    <div class="chart line"><canvas id="dwl" role="img" aria-label="Dynamic win-lose scoreの推移グラフ"></canvas></div>
+    <div class="chart line"><canvas id="elo" role="img" aria-label="Eloレーティングの推移グラフ"></canvas></div>
+  </article>
+</div>
+
+<section class="block" id="limits">
+  <div class="sec-head">
+    <p class="sec-kicker">LIMITS</p>
+    <h2>限界と注意</h2>
+  </div>
+  <ul>
+    <li>まだシーズン中盤（消化率4割強）で、地力の推定には誤差があります。順位が数個入れ替わる程度の不確かさはあるので、数字は目安として読んでください。</li>
+    <li>チームの地力は怪我・移籍・戦術の浸透でシーズン中に変わります。結果1〜4は「平均の強さ」、結果5は「直近の勢い」を見ているので、両者の差はその変化の表れでもあります。</li>
+    <li>データのカットオフは2026年12月27日です（出典ページの表で12月30日の試合が未実施扱いだったため、その分は残り日程に入っています）。</li>
+    <li>手法の詳しい解説と数式、データと再現方法は <a href="https://github.com/gghatano/b-league-schedule">リポジトリのREADME</a> にあります。</li>
+  </ul>
+</section>
+
+<footer>
+  B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析｜2026年12月27日時点・344試合<br>
+  <a href="https://github.com/gghatano/b-league-schedule">github.com/gghatano/b-league-schedule</a>
+</footer>
+</main>
+</div>
+"""
+
+html += """
 <script>
 const D = __DATA__;
 const T = D.teams, M = D.meta;
+
+/* ===== scrollspy: 現在位置のハイライト ===== */
+(function(){
+  const links = document.querySelectorAll('[data-spy]');
+  const byId = {};
+  links.forEach(a=>{ (byId[a.dataset.spy] ||= []).push(a); });
+  const targets = Object.keys(byId).map(id=>document.getElementById(id)).filter(Boolean);
+  let current = null;
+  function setActive(id){
+    if (id === current) return;
+    current = id;
+    links.forEach(a=>a.classList.toggle('active', a.dataset.spy === id));
+    // 結果の子セクションにいる間はヘッダーの「結果」も点灯
+    if (/^sec[1-5]$/.test(id||'')){
+      document.querySelectorAll('nav.topnav a[data-spy="results"]')
+        .forEach(a=>a.classList.add('active'));
+    }
+  }
+  const io = new IntersectionObserver(entries=>{
+    // 画面上部1/3に入っているセクションのうち、最も下にあるものを現在位置とする
+    let best = null;
+    for (const e of entries){
+      if (e.isIntersecting) best = e.target.id;
+    }
+    if (best) setActive(best);
+  }, {rootMargin:'-20% 0px -65% 0px', threshold:0});
+  targets.forEach(t=>io.observe(t));
+})();
+
 document.getElementById('meta').textContent =
  `対象は2026-09-22〜${M.cutoff} の ${M.played}試合（残り${M.remaining}試合は2026-12-30〜2027-05-02）。
   参考までに、同格同士の対戦ではホームチームの勝率が約${(M.home_winpct*100).toFixed(1)}%、
@@ -172,7 +561,11 @@ document.getElementById('tblfull').innerHTML = full + '</tbody>';
 if (!window.Chart){
   document.getElementById('chartwarn').style.display = 'block';
 } else {
-const zeroGrid = {color:c=>c.tick.value===0?'#555':'#e8ebee'};
+const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+Chart.defaults.color = dark ? '#9db0c1' : '#5a6b7a';
+Chart.defaults.borderColor = dark ? 'rgba(157,176,193,.18)' : 'rgba(90,107,122,.15)';
+Chart.defaults.font.family = 'system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif';
+const zeroGrid = {color:c=>c.tick.value===0?(dark?'#9db0c1':'#555'):(dark?'rgba(157,176,193,.15)':'#e8ebee')};
 const barOpts = (xTitle)=>({indexAxis:'y', responsive:true, maintainAspectRatio:false,
   interaction:{mode:'index',axis:'y',intersect:false},
   scales:{x:{title:{display:true,text:xTitle},grid:zeroGrid},
@@ -231,7 +624,7 @@ function lineChart(id, series, rankKey, label){
     datasets: top.map(r=>{
       const c = TEAM_COLOR[r.short];
       return {label:r.short, data:series.scores[r.short],
-        borderColor:c||'#B8C0C8', backgroundColor:c||'#B8C0C8',
+        borderColor:c||(dark?'#5a6b7a':'#B8C0C8'), backgroundColor:c||(dark?'#5a6b7a':'#B8C0C8'),
         borderWidth:c?3:1.5, pointRadius:0, tension:0.2};
     })
   }, options:{responsive:true, maintainAspectRatio:false,
@@ -243,6 +636,7 @@ lineChart('elo', D.elo_series, 'elo_rank', 'Eloレーティング');
 }
 </script></body></html>
 """
+
 html = html.replace("__DATA__", json.dumps(data, ensure_ascii=False))
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(html)
 print("index.html written", len(html))
