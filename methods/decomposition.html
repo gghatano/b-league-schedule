@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方法4: 勝ち星の分解（地力・日程・運）｜Bリーグ日程の恵まれ度分析</title>
+<meta name="description" content="この分析の中心。「日程のおかげは何勝分？」に答える。B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析で使った手法の解説。">
+<style>
+:root{--bg:#f6f8fa;--surface:#fff;--surface2:#eef3f7;--text:#1c2733;
+--muted:#5a6b7a;--border:#dbe4ec;--accent:#0b4f7c;--accent-soft:#dbe9f6;
+--orange:#d55e00;--radius:14px;--shadow:0 1px 3px rgba(16,42,67,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e141b;--surface:#16202b;
+--surface2:#1c2a38;--text:#e6edf3;--muted:#9db0c1;--border:#2a3a4a;
+--accent:#6db3e8;--accent-soft:#17354d}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",
+"Yu Gothic UI",Meiryo,sans-serif;font-size:16px;line-height:1.85;
+color:var(--text);background:var(--bg);margin:0}
+header{position:sticky;top:0;background:var(--surface);
+border-bottom:1px solid var(--border);z-index:10}
+.header-inner{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;
+gap:14px;align-items:center;flex-wrap:wrap}
+.header-inner a{color:var(--muted);text-decoration:none;font-size:14px;
+font-weight:600}
+.header-inner a:hover{color:var(--accent)}
+.header-inner .site{color:var(--text);font-weight:800}
+main{max-width:860px;margin:0 auto;padding:28px 16px 80px}
+article{background:var(--surface);border:1px solid var(--border);
+border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+@media (max-width:640px){article{padding:22px 18px}}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent);
+margin:0 0 6px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.4;margin:0 0 8px}
+.tagline{color:var(--muted);font-size:16px;margin:0 0 8px}
+h2{font-size:20px;margin:34px 0 10px;border-bottom:2px solid var(--accent-soft);
+padding-bottom:6px}
+h3{font-size:16.5px;margin:22px 0 6px}
+.formula{background:var(--surface2);border-radius:10px;padding:12px 18px;
+font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;
+overflow-x:auto;white-space:nowrap}
+.callout{background:var(--surface2);border-left:4px solid var(--accent);
+border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
+.note{font-size:14px;color:var(--muted)}
+table{border-collapse:collapse;font-size:14.5px;margin:12px 0;width:100%}
+th,td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left}
+th{background:var(--surface2)}
+ul{padding-left:1.3em}
+.refs{font-size:14px;color:var(--muted)}
+nav.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px;
+flex-wrap:wrap}
+nav.pager a{background:var(--surface);border:1px solid var(--border);
+border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:700;
+font-size:14px;color:var(--accent)}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:20px}
+a{color:var(--accent)}
+</style></head><body>
+<header><div class="header-inner">
+<a class="site" href="../index.html">Bリーグ日程の恵まれ度分析</a>
+<a href="index.html">手法一覧</a> <a href="winpct.html">1. 素の勝率</a> <a href="bradley-terry.html">2. Bradley-Terry</a> <a href="margin.html">3. 得失点差</a> <a href="decomposition.html">4. 分解</a> <a href="remaining.html">5. 残り日程</a> <a href="dynamic-winlose.html">6. DWL</a> <a href="elo.html">7. Elo</a>
+</div></header>
+<main><article>
+<p class="kicker">METHODS｜手法解説</p>
+<h1>方法4: 勝ち星の分解（地力・日程・運）</h1>
+<p class="tagline">この分析の中心。「日程のおかげは何勝分？」に答える</p>
+
+<h2>直感的な説明</h2>
+<p>各チームの実際の勝ち星を3つの要素に分解します。
+たとえば「日程分 +2.0勝」なら、平均的な日程だったら勝ち星は
+約2つ少なかった、という読み方をします。</p>
+<table>
+<tr><th>要素</th><th>意味</th><th>例えると</th></tr>
+<tr><td><strong>地力分</strong></td>
+<td>平均的な相手とホーム・アウェー半々で同じ試合数を戦ったら何勝していたか</td>
+<td>素の実力</td></tr>
+<tr><td><strong>日程分</strong></td>
+<td>実際の対戦相手・会場の偏りで期待勝ち星が何勝増減したか</td>
+<td>くじ運の良さ</td></tr>
+<tr><td><strong>運分</strong></td>
+<td>期待勝ち星と実際の勝ち星の差。接戦を拾えた/落とした分</td>
+<td>勝負強さ＋偶然</td></tr>
+</table>
+
+<h2>数式と意味</h2>
+<p class="formula">地力分 = 試合数 × ½[Φ((μ+h)/σ) + Φ((μ−h)/σ)]</p>
+<p class="formula">日程分 = 実際の対戦カードでの期待勝ち星 − 地力分</p>
+<p class="formula">運分 = 実際の勝ち星 − 実際の対戦カードでの期待勝ち星</p>
+<p>期待勝ち星は得失点差モデル（方法3）から変換した勝率の合計です。
+地力分＋日程分＋運分＝実際の勝ち星、が恒等的に成り立つように
+作ってあります。</p>
+
+<h2>パラメータの決め方</h2>
+<p>「平均的な相手」は全26チーム平均（μ=0）、ホーム比率は0.5とします。
+東西で戦力差がある場合、地区内順位の評価には地区平均版も
+検討の余地があります。</p>
+
+<h2>読み方の注意</h2>
+<ul>
+<li>μ 自体が同じ試合結果から推定されているため、この分解は
+「推定された地力を真とみなした場合」の条件付き分解です。
+μ の推定誤差は日程分・運分に混入します。</li>
+<li>「運分」には接戦の勝負強さのような、モデルに入れていない実力も
+混ざります。「モデルで説明できなかった分」と読むのが正確です。</li>
+<li>Bradley-Terryの期待勝ち星で分解すると運分が退化するため
+（<a href="bradley-terry.html">方法2の解説</a>参照）、点差モデルを
+使っています。</li>
+</ul>
+
+<h2>長所・短所</h2>
+<ul>
+<li><strong>長所</strong>: 「日程のおかげは何勝分」という問いに
+直接の数字で答えられる。順位の嵩上げ/目減りを勝ち星換算で示せる。</li>
+<li><strong>短所</strong>: 地力推定の誤差に依存する。シーズン序盤ほど
+分解の数字自体が不安定になる。</li>
+</ul>
+
+</article><nav class="pager"><a href="margin.html">← 前の手法</a><a href="remaining.html">次の手法 →</a></nav></main>
+<footer>B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析｜
+<a href="../index.html">トップに戻る</a>｜
+<a href="https://github.com/gghatano/b-league-schedule">GitHub</a></footer>
+</body></html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方法7: Eloレーティング｜Bリーグ日程の恵まれ度分析</title>
+<meta name="description" content="格上を倒すと大きく上がるレーティング。B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析で使った手法の解説。">
+<style>
+:root{--bg:#f6f8fa;--surface:#fff;--surface2:#eef3f7;--text:#1c2733;
+--muted:#5a6b7a;--border:#dbe4ec;--accent:#0b4f7c;--accent-soft:#dbe9f6;
+--orange:#d55e00;--radius:14px;--shadow:0 1px 3px rgba(16,42,67,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e141b;--surface:#16202b;
+--surface2:#1c2a38;--text:#e6edf3;--muted:#9db0c1;--border:#2a3a4a;
+--accent:#6db3e8;--accent-soft:#17354d}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",
+"Yu Gothic UI",Meiryo,sans-serif;font-size:16px;line-height:1.85;
+color:var(--text);background:var(--bg);margin:0}
+header{position:sticky;top:0;background:var(--surface);
+border-bottom:1px solid var(--border);z-index:10}
+.header-inner{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;
+gap:14px;align-items:center;flex-wrap:wrap}
+.header-inner a{color:var(--muted);text-decoration:none;font-size:14px;
+font-weight:600}
+.header-inner a:hover{color:var(--accent)}
+.header-inner .site{color:var(--text);font-weight:800}
+main{max-width:860px;margin:0 auto;padding:28px 16px 80px}
+article{background:var(--surface);border:1px solid var(--border);
+border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+@media (max-width:640px){article{padding:22px 18px}}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent);
+margin:0 0 6px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.4;margin:0 0 8px}
+.tagline{color:var(--muted);font-size:16px;margin:0 0 8px}
+h2{font-size:20px;margin:34px 0 10px;border-bottom:2px solid var(--accent-soft);
+padding-bottom:6px}
+h3{font-size:16.5px;margin:22px 0 6px}
+.formula{background:var(--surface2);border-radius:10px;padding:12px 18px;
+font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;
+overflow-x:auto;white-space:nowrap}
+.callout{background:var(--surface2);border-left:4px solid var(--accent);
+border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
+.note{font-size:14px;color:var(--muted)}
+table{border-collapse:collapse;font-size:14.5px;margin:12px 0;width:100%}
+th,td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left}
+th{background:var(--surface2)}
+ul{padding-left:1.3em}
+.refs{font-size:14px;color:var(--muted)}
+nav.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px;
+flex-wrap:wrap}
+nav.pager a{background:var(--surface);border:1px solid var(--border);
+border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:700;
+font-size:14px;color:var(--accent)}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:20px}
+a{color:var(--accent)}
+</style></head><body>
+<header><div class="header-inner">
+<a class="site" href="../index.html">Bリーグ日程の恵まれ度分析</a>
+<a href="index.html">手法一覧</a> <a href="winpct.html">1. 素の勝率</a> <a href="bradley-terry.html">2. Bradley-Terry</a> <a href="margin.html">3. 得失点差</a> <a href="decomposition.html">4. 分解</a> <a href="remaining.html">5. 残り日程</a> <a href="dynamic-winlose.html">6. DWL</a> <a href="elo.html">7. Elo</a>
+</div></header>
+<main><article>
+<p class="kicker">METHODS｜手法解説</p>
+<h1>方法7: Eloレーティング</h1>
+<p class="tagline">格上を倒すと大きく上がるレーティング</p>
+
+<h2>直感的な説明</h2>
+<p>チェスで使われてきた古典的なレーティングで、スポーツ分析でも
+広く使われます。全チーム1500点からスタートし、試合ごとに更新します。
+<strong>格上を倒すと大きく上がり、格下に負けると大きく下がる</strong>のが
+特徴です。</p>
+
+<h2>数式と意味</h2>
+<p class="formula">予想勝率 E = 1 / (1 + 10^(−(R_ホーム + H − R_アウェー)/400))</p>
+<p class="formula">新レーティング = 旧レーティング + K ×（実際の結果 − E）</p>
+<p>レーティング差100点で勝率は約64%、200点で約76%です。
+この更新式は、Bradley-Terryモデルの対数尤度に対するオンライン
+勾配降下（SGD）に相当します。つまりEloは「BTを試合ごとに少しずつ
+推定し直す」方法とみなせます。</p>
+
+<h2>パラメータの決め方</h2>
+<ul>
+<li>K = 20（バスケットボール系Eloの慣行値）。
+Kが大きいほど直近重視になります。K=10 / 32に振っても順位相関は
+0.985 / 0.995でした。</li>
+<li>ホーム補正 H = 43点は、Bradley-Terryで推定した
+ホーム補正 h=0.25 logit の換算値
+（h × 400 / ln10）で、手法間で揃えています。</li>
+<li>初期値は全チーム1500点。序盤はこの仮定の影響が残ります。</li>
+</ul>
+<h2>バックテストでの成績</h2><p>未来の情報を使わずに勝敗を予測する検証（<a href="../index.html#backtest">バックテストの節</a>）では、逐次評価237試合で正解率71.7%、log loss 0.608、Brier score 0.209。ホールドアウト（後半64試合）では正解率73.4%、log loss 0.576でした。</p>
+
+<h2>長所・短所</h2>
+<ul>
+<li><strong>長所</strong>: Bradley-Terryと同じ確率の考え方なので解釈が
+一貫しつつ、試合順も反映する。「平均的な地力」と「直近の勢い」の
+中間くらいの見方。計算が単純で、試合ごとの更新が自然。</li>
+<li><strong>短所</strong>: 初期値1500の仮定と K の選び方に結果が依存する。
+点差の情報は使わない（大勝も辛勝も同じ）。</li>
+</ul>
+
+<h2>他の手法との違い</h2>
+<p>BT（方法2）との違いは「一括推定か逐次更新か」です。地力が安定して
+いるなら全データを使うBTが、変動しているなら逐次更新のEloが
+有利になります。DWL（方法6）も逐次更新ですが、Eloは確率モデルに
+基づく分、勝率予想としての較正が素直です。</p>
+
+<h2>参考文献</h2>
+<p class="refs">Elo, A. E. (1978). <em>The Rating of Chessplayers,
+Past and Present</em>. Arco.<br>
+Glickman, M. E. (1999). Parameter estimation in large dynamic paired
+comparison experiments. <em>Applied Statistics</em>, 48(3), 377–394.
+（不確かさまで扱う Glicko の提案）</p>
+
+</article><nav class="pager"><a href="dynamic-winlose.html">← 前の手法</a><span></span></nav></main>
+<footer>B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析｜
+<a href="../index.html">トップに戻る</a>｜
+<a href="https://github.com/gghatano/b-league-schedule">GitHub</a></footer>
+</body></html>

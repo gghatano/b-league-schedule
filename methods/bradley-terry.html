@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方法2: Bradley-Terryモデル｜Bリーグ日程の恵まれ度分析</title>
+<meta name="description" content="「強い相手に勝つほど価値が高い」を数式にしたもの。B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析で使った手法の解説。">
+<style>
+:root{--bg:#f6f8fa;--surface:#fff;--surface2:#eef3f7;--text:#1c2733;
+--muted:#5a6b7a;--border:#dbe4ec;--accent:#0b4f7c;--accent-soft:#dbe9f6;
+--orange:#d55e00;--radius:14px;--shadow:0 1px 3px rgba(16,42,67,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e141b;--surface:#16202b;
+--surface2:#1c2a38;--text:#e6edf3;--muted:#9db0c1;--border:#2a3a4a;
+--accent:#6db3e8;--accent-soft:#17354d}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",
+"Yu Gothic UI",Meiryo,sans-serif;font-size:16px;line-height:1.85;
+color:var(--text);background:var(--bg);margin:0}
+header{position:sticky;top:0;background:var(--surface);
+border-bottom:1px solid var(--border);z-index:10}
+.header-inner{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;
+gap:14px;align-items:center;flex-wrap:wrap}
+.header-inner a{color:var(--muted);text-decoration:none;font-size:14px;
+font-weight:600}
+.header-inner a:hover{color:var(--accent)}
+.header-inner .site{color:var(--text);font-weight:800}
+main{max-width:860px;margin:0 auto;padding:28px 16px 80px}
+article{background:var(--surface);border:1px solid var(--border);
+border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+@media (max-width:640px){article{padding:22px 18px}}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent);
+margin:0 0 6px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.4;margin:0 0 8px}
+.tagline{color:var(--muted);font-size:16px;margin:0 0 8px}
+h2{font-size:20px;margin:34px 0 10px;border-bottom:2px solid var(--accent-soft);
+padding-bottom:6px}
+h3{font-size:16.5px;margin:22px 0 6px}
+.formula{background:var(--surface2);border-radius:10px;padding:12px 18px;
+font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;
+overflow-x:auto;white-space:nowrap}
+.callout{background:var(--surface2);border-left:4px solid var(--accent);
+border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
+.note{font-size:14px;color:var(--muted)}
+table{border-collapse:collapse;font-size:14.5px;margin:12px 0;width:100%}
+th,td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left}
+th{background:var(--surface2)}
+ul{padding-left:1.3em}
+.refs{font-size:14px;color:var(--muted)}
+nav.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px;
+flex-wrap:wrap}
+nav.pager a{background:var(--surface);border:1px solid var(--border);
+border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:700;
+font-size:14px;color:var(--accent)}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:20px}
+a{color:var(--accent)}
+</style></head><body>
+<header><div class="header-inner">
+<a class="site" href="../index.html">Bリーグ日程の恵まれ度分析</a>
+<a href="index.html">手法一覧</a> <a href="winpct.html">1. 素の勝率</a> <a href="bradley-terry.html">2. Bradley-Terry</a> <a href="margin.html">3. 得失点差</a> <a href="decomposition.html">4. 分解</a> <a href="remaining.html">5. 残り日程</a> <a href="dynamic-winlose.html">6. DWL</a> <a href="elo.html">7. Elo</a>
+</div></header>
+<main><article>
+<p class="kicker">METHODS｜手法解説</p>
+<h1>方法2: Bradley-Terryモデル</h1>
+<p class="tagline">「強い相手に勝つほど価値が高い」を数式にしたもの</p>
+
+<h2>直感的な説明</h2>
+<p>各チームに「地力」を表す数値 β（ベータ）を持たせます。
+地力の差が大きいほど勝ちやすく、差がゼロなら五分五分。
+β は最初から分かっているわけではないので、実際の全試合の結果に
+いちばんよく合う β の組み合わせをコンピュータで探します
+（最尤推定）。強い相手に勝った試合は「地力が高いはずだ」という証拠として
+強く効き、弱い相手への勝利はあまり効きません。こうして対戦相手の偏りを
+自動的に差し引いた地力ランキングが得られます。</p>
+
+<h2>数式と意味</h2>
+<p class="formula">P(AがBに勝つ) = 1 / (1 + exp(−(β_A − β_B + ホーム補正)))</p>
+<p>右辺はロジスティック関数（シグモイド）です。β の差が1.0なら
+勝率は約73%、差が2.0なら約88%になります。β の絶対値には意味がなく
+（全チームに同じ数を足しても確率は不変）、差だけが意味を持ちます。
+ここでは平均が0になるよう中心化しています。</p>
+<p>推定は、全試合の結果が起きる確率（尤度）を最大化する β と
+ホーム補正 h を求める問題で、ロジスティック回帰と等価です。
+試合数が少ないチームの β が極端に振れないよう、β に弱い正則化
+（λ=0.25、事前分布の標準偏差2 logit相当）を入れています。</p>
+
+<h2>パラメータの決め方</h2>
+<ul>
+<li>ホーム補正 h はデータから推定します（全チーム共通）。</li>
+<li>正則化 λ=0.25 は「β が ±4 を超えるような極端な値は疑う」程度の
+弱さです。λ を0.1〜5で振っても順位はほぼ変わりませんでした（感度確認済み）。
+β のスケール（差の大きさ）は λ で少し変わります。</li>
+</ul>
+
+<h2>このデータでの推定値</h2>
+<p>ホーム補正 h = 0.25 logit、同格同士の対戦では
+ホームチームの勝率が約56.2%でした。
+バスケットボールとしては控えめなホーム優位で、
+「ホーム試合の多さ」より「誰と当たったか」の方が日程の偏りとして
+効いていることが分かります。</p>
+<h2>バックテストでの成績</h2><p>未来の情報を使わずに勝敗を予測する検証（<a href="../index.html#backtest">バックテストの節</a>）では、逐次評価237試合で正解率70.9%、log loss 0.574、Brier score 0.194。ホールドアウト（後半64試合）では正解率76.6%、log loss 0.518でした。</p>
+
+<h2>長所・短所</h2>
+<ul>
+<li><strong>長所</strong>: 相手の強さとホーム優位を同時に補正した地力が得られる。
+勝率順位との差が「日程による嵩上げ/目減り」の直接の目安になる。
+確率として解釈できるので、残りシーズンのシミュレーションにも使える。</li>
+<li><strong>短所</strong>: 1点差の勝ちも30点差の勝ちも同じ扱い。
+序盤の試合も直近の試合も同じ重みで、「いまの勢い」は見えない。
+地力がシーズン中に変わる場合、その平均を推定していることになる。</li>
+</ul>
+
+<h2>他の手法との違い</h2>
+<p>Elo（方法7）は、同じロジスティック確率の考え方を「試合ごとに少しずつ
+更新する」オンライン版です。BTが全試合を一括で見るのに対し、Eloは
+順序を情報として使います。得失点差モデル（方法3）は勝敗ではなく点差を
+使うことで、同じ試合数でも地力推定が安定します。</p>
+<div class="callout"><strong>分解でBTを使わなかった理由</strong>:
+BTの最尤推定では「実際の勝ち星 − 期待勝ち星 = λ·β」が恒等的に成り立ち、
+期待勝ち星との差で「運分」を定義すると地力に比例するだけの量に
+退化します。そのため勝ち星の分解（方法4）は点差モデル側の勝率変換で
+行っています。</div>
+
+<h2>参考文献</h2>
+<p class="refs">Bradley, R. A., &amp; Terry, M. E. (1952). Rank analysis of
+incomplete block designs: I. The method of paired comparisons.
+<em>Biometrika</em>, 39(3/4), 324–345.<br>
+Zermelo, E. (1929). Die Berechnung der Turnier-Ergebnisse als ein
+Maximumproblem der Wahrscheinlichkeitsrechnung. <em>Mathematische
+Zeitschrift</em>, 29, 436–460.（同型のモデルの先行提案）</p>
+
+</article><nav class="pager"><a href="winpct.html">← 前の手法</a><a href="margin.html">次の手法 →</a></nav></main>
+<footer>B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析｜
+<a href="../index.html">トップに戻る</a>｜
+<a href="https://github.com/gghatano/b-league-schedule">GitHub</a></footer>
+</body></html>

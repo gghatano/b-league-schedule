@@ -1,0 +1,2202 @@
+{
+ "meta": {
+  "played": 344,
+  "cutoff": "2026-12-27",
+  "edge_definition": "勝敗エッジは敗者→勝者（重み=勝利数）。対戦ネットワークは無向（重み=対戦回数）",
+  "prestige_damping": 0.85
+ },
+ "centrality": {
+  "prestige_vs_beta": 0.8933333333333332,
+  "prestige_vs_winpct": 0.8770730167509527,
+  "betweenness_vs_beta": -0.20205128205128203,
+  "betweenness_vs_winpct": -0.25713797606109806,
+  "net_degree_vs_beta": 0.9326286823099724,
+  "net_degree_vs_winpct": 0.9561078505785201
+ },
+ "community": {
+  "n_communities": 3,
+  "modularity": 0.12440423877771756,
+  "conf_modularity": 0.08678677663601947,
+  "ari_vs_conf": 0.21289355322338832,
+  "members": {
+   "0": [
+    "仙台",
+    "群馬",
+    "A東京",
+    "北海道",
+    "A千葉",
+    "三河",
+    "三遠",
+    "佐賀",
+    "島根"
+   ],
+   "1": [
+    "東京SR",
+    "富山",
+    "千葉J",
+    "茨城",
+    "宇都宮",
+    "川崎",
+    "横浜BC",
+    "秋田",
+    "名古屋D",
+    "大阪"
+   ],
+   "2": [
+    "京都",
+    "信州",
+    "広島",
+    "滋賀",
+    "琉球",
+    "神戸",
+    "長崎"
+   ]
+  }
+ },
+ "cycles": {
+  "triples_total": 2600,
+  "decisive": 517,
+  "cyclic": 63,
+  "cyclic_rate": 0.1218568665377176,
+  "bt_sim_rate_mean": 0.11035302285968804,
+  "bt_sim_rate_sd": 0.021870600595091154,
+  "examples": [
+   [
+    "仙台",
+    "北海道",
+    "宇都宮"
+   ],
+   [
+    "仙台",
+    "北海道",
+    "三遠"
+   ],
+   [
+    "仙台",
+    "北海道",
+    "島根"
+   ],
+   [
+    "仙台",
+    "北海道",
+    "長崎"
+   ],
+   [
+    "群馬",
+    "A東京",
+    "茨城"
+   ],
+   [
+    "群馬",
+    "宇都宮",
+    "三河"
+   ],
+   [
+    "群馬",
+    "宇都宮",
+    "三遠"
+   ],
+   [
+    "群馬",
+    "宇都宮",
+    "名古屋D"
+   ]
+  ],
+  "met_pairs": 221,
+  "total_pairs": 325,
+  "decisive_pairs": 191,
+  "upset_pairs": 39,
+  "upset_rate": 0.20418848167539266,
+  "upset_examples": [
+   [
+    "名古屋D",
+    "長崎",
+    1,
+    0,
+    1.8
+   ],
+   [
+    "群馬",
+    "宇都宮",
+    1,
+    0,
+    1.76
+   ],
+   [
+    "琉球",
+    "横浜BC",
+    1,
+    0,
+    1.54
+   ],
+   [
+    "A東京",
+    "茨城",
+    1,
+    0,
+    1.53
+   ],
+   [
+    "東京SR",
+    "富山",
+    1,
+    0,
+    1.48
+   ],
+   [
+    "千葉J",
+    "神戸",
+    1,
+    0,
+    1.46
+   ],
+   [
+    "仙台",
+    "北海道",
+    2,
+    1,
+    1.24
+   ],
+   [
+    "群馬",
+    "長崎",
+    1,
+    0,
+    1.24
+   ]
+  ]
+ },
+ "meetings": {
+  "histogram": {
+   "0": 104,
+   "1": 122,
+   "2": 75,
+   "3": 24
+  },
+  "histogram_all": {
+   "1": 26,
+   "2": 143,
+   "3": 156
+  },
+  "unmet": 104,
+  "unmet_examples": [
+   [
+    "仙台",
+    "群馬"
+   ],
+   [
+    "仙台",
+    "富山"
+   ],
+   [
+    "仙台",
+    "千葉J"
+   ],
+   [
+    "仙台",
+    "茨城"
+   ],
+   [
+    "仙台",
+    "京都"
+   ],
+   [
+    "仙台",
+    "佐賀"
+   ],
+   [
+    "仙台",
+    "信州"
+   ],
+   [
+    "仙台",
+    "名古屋D"
+   ],
+   [
+    "仙台",
+    "大阪"
+   ],
+   [
+    "仙台",
+    "滋賀"
+   ],
+   [
+    "仙台",
+    "琉球"
+   ],
+   [
+    "群馬",
+    "富山"
+   ]
+  ],
+  "intra_mean": 1.294871794871795,
+  "inter_mean": 0.8402366863905325
+ },
+ "nodes": [
+  {
+   "team": "仙台89ERS",
+   "short": "仙台",
+   "conf": "東",
+   "beta": 1.689451118831941,
+   "winpct": 0.8076923076923077,
+   "prestige": 0.07627409045075259,
+   "prestige_rank": 2,
+   "betweenness": 13.483333333333334,
+   "net_degree": 10,
+   "beat_n": 14,
+   "lost_n": 4,
+   "community": 0,
+   "x": 0.7353187134349006,
+   "y": 0.10472626631703591
+  },
+  {
+   "team": "群馬クレインサンダーズ",
+   "short": "群馬",
+   "conf": "東",
+   "beta": 1.3635675568643082,
+   "winpct": 0.7692307692307693,
+   "prestige": 0.06378705461726833,
+   "prestige_rank": 5,
+   "betweenness": 7.166666666666666,
+   "net_degree": 8,
+   "beat_n": 14,
+   "lost_n": 6,
+   "community": 0,
+   "x": 0.6814556338528102,
+   "y": 0.5076639239039041
+  },
+  {
+   "team": "アルバルク東京",
+   "short": "A東京",
+   "conf": "東",
+   "beta": 1.2789589250485849,
+   "winpct": 0.7586206896551724,
+   "prestige": 0.0690534611874689,
+   "prestige_rank": 4,
+   "betweenness": 9.45,
+   "net_degree": 11,
+   "beat_n": 17,
+   "lost_n": 6,
+   "community": 0,
+   "x": 0.43410332221004033,
+   "y": 0.38582893273380026
+  },
+  {
+   "team": "サンロッカーズ渋谷",
+   "short": "東京SR",
+   "conf": "東",
+   "beta": 1.387344656840756,
+   "winpct": 0.7407407407407407,
+   "prestige": 0.07836845597527044,
+   "prestige_rank": 1,
+   "betweenness": 6.283333333333333,
+   "net_degree": 10,
+   "beat_n": 16,
+   "lost_n": 6,
+   "community": 1,
+   "x": 0.3820379030275855,
+   "y": -0.3788348980015499
+  },
+  {
+   "team": "富山グラウジーズ",
+   "short": "富山",
+   "conf": "東",
+   "beta": -0.0941073706075478,
+   "winpct": 0.5555555555555556,
+   "prestige": 0.03822400948924031,
+   "prestige_rank": 11,
+   "betweenness": 3.9166666666666665,
+   "net_degree": 2,
+   "beat_n": 13,
+   "lost_n": 11,
+   "community": 1,
+   "x": -0.5537635180613193,
+   "y": -0.4340957643733873
+  },
+  {
+   "team": "レバンガ北海道",
+   "short": "北海道",
+   "conf": "東",
+   "beta": 0.44708159501958017,
+   "winpct": 0.5555555555555556,
+   "prestige": 0.06908667283303463,
+   "prestige_rank": 3,
+   "betweenness": 5.116666666666666,
+   "net_degree": 1,
+   "beat_n": 12,
+   "lost_n": 11,
+   "community": 0,
+   "x": 0.1437751162150763,
+   "y": 0.5138920514826896
+  },
+  {
+   "team": "千葉ジェッツ",
+   "short": "千葉J",
+   "conf": "東",
+   "beta": -0.24645290569883596,
+   "winpct": 0.5172413793103449,
+   "prestige": 0.0362497969239305,
+   "prestige_rank": 13,
+   "betweenness": 6.416666666666667,
+   "net_degree": 3,
+   "beat_n": 13,
+   "lost_n": 10,
+   "community": 1,
+   "x": -0.05420208370930205,
+   "y": -0.8500030856504712
+  },
+  {
+   "team": "茨城ロボッツ",
+   "short": "茨城",
+   "conf": "東",
+   "beta": -0.24772754820801773,
+   "winpct": 0.4642857142857143,
+   "prestige": 0.033030890061493436,
+   "prestige_rank": 17,
+   "betweenness": 6.666666666666667,
+   "net_degree": -3,
+   "beat_n": 9,
+   "lost_n": 12,
+   "community": 1,
+   "x": 0.8366423025690902,
+   "y": -0.2045691321915739
+  },
+  {
+   "team": "宇都宮ブレックス",
+   "short": "宇都宮",
+   "conf": "東",
+   "beta": -0.3939449195398094,
+   "winpct": 0.4230769230769231,
+   "prestige": 0.03483491743111898,
+   "prestige_rank": 15,
+   "betweenness": 2.666666666666666,
+   "net_degree": -3,
+   "beat_n": 10,
+   "lost_n": 13,
+   "community": 1,
+   "x": 0.07474223701425872,
+   "y": -0.17615302035281527
+  },
+  {
+   "team": "川崎ブレイブサンダース",
+   "short": "川崎",
+   "conf": "東",
+   "beta": -0.9968788020776216,
+   "winpct": 0.34615384615384615,
+   "prestige": 0.015863637901721187,
+   "prestige_rank": 22,
+   "betweenness": 9.866666666666665,
+   "net_degree": -2,
+   "beat_n": 9,
+   "lost_n": 11,
+   "community": 1,
+   "x": 0.1782639695400189,
+   "y": -0.6333820651432065
+  },
+  {
+   "team": "横浜ビー・コルセアーズ",
+   "short": "横浜BC",
+   "conf": "東",
+   "beta": -1.0678627754632148,
+   "winpct": 0.32142857142857145,
+   "prestige": 0.019629467093412126,
+   "prestige_rank": 21,
+   "betweenness": 13.733333333333333,
+   "net_degree": -7,
+   "beat_n": 7,
+   "lost_n": 14,
+   "community": 1,
+   "x": -0.44940828032698843,
+   "y": -0.775854740883948
+  },
+  {
+   "team": "秋田ノーザンハピネッツ",
+   "short": "秋田",
+   "conf": "東",
+   "beta": -1.186934344011994,
+   "winpct": 0.25925925925925924,
+   "prestige": 0.02783764020985089,
+   "prestige_rank": 19,
+   "betweenness": 8.033333333333333,
+   "net_degree": -7,
+   "beat_n": 7,
+   "lost_n": 14,
+   "community": 1,
+   "x": 0.4957801886190812,
+   "y": -0.8493307564276218
+  },
+  {
+   "team": "アルティーリ千葉",
+   "short": "A千葉",
+   "conf": "東",
+   "beta": -1.0926795767530797,
+   "winpct": 0.25,
+   "prestige": 0.014450024668237308,
+   "prestige_rank": 23,
+   "betweenness": 18.083333333333332,
+   "net_degree": -8,
+   "beat_n": 5,
+   "lost_n": 13,
+   "community": 0,
+   "x": 0.42574402206381734,
+   "y": -0.09284604551365132
+  },
+  {
+   "team": "シーホース三河",
+   "short": "三河",
+   "conf": "西",
+   "beta": 0.601226317652595,
+   "winpct": 0.5833333333333334,
+   "prestige": 0.03954060069620971,
+   "prestige_rank": 9,
+   "betweenness": 3.7333333333333325,
+   "net_degree": 2,
+   "beat_n": 11,
+   "lost_n": 9,
+   "community": 0,
+   "x": -0.056058783269335076,
+   "y": 0.8922245878811395
+  },
+  {
+   "team": "三遠ネオフェニックス",
+   "short": "三遠",
+   "conf": "西",
+   "beta": 0.8433760197011639,
+   "winpct": 0.6086956521739131,
+   "prestige": 0.03498810372073224,
+   "prestige_rank": 14,
+   "betweenness": 2.4166666666666665,
+   "net_degree": 4,
+   "beat_n": 11,
+   "lost_n": 7,
+   "community": 0,
+   "x": 0.5287371129282415,
+   "y": 0.8807803274572544
+  },
+  {
+   "team": "京都ハンナリーズ",
+   "short": "京都",
+   "conf": "西",
+   "beta": 0.10243083062548294,
+   "winpct": 0.6153846153846154,
+   "prestige": 0.037461599725746364,
+   "prestige_rank": 12,
+   "betweenness": 5.833333333333333,
+   "net_degree": 3,
+   "beat_n": 12,
+   "lost_n": 9,
+   "community": 2,
+   "x": -0.92,
+   "y": -0.19578501437195053
+  },
+  {
+   "team": "佐賀バルーナーズ",
+   "short": "佐賀",
+   "conf": "西",
+   "beta": -1.6811579378159598,
+   "winpct": 0.11538461538461539,
+   "prestige": 0.011654143893740487,
+   "prestige_rank": 26,
+   "betweenness": 10.116666666666665,
+   "net_degree": -12,
+   "beat_n": 3,
+   "lost_n": 15,
+   "community": 0,
+   "x": -0.5229637611107122,
+   "y": 0.7810759816750119
+  },
+  {
+   "team": "信州ブレイブウォリアーズ",
+   "short": "信州",
+   "conf": "西",
+   "beta": -1.0416732895468204,
+   "winpct": 0.2962962962962963,
+   "prestige": 0.01974920610564236,
+   "prestige_rank": 20,
+   "betweenness": 9.116666666666667,
+   "net_degree": -8,
+   "beat_n": 7,
+   "lost_n": 15,
+   "community": 2,
+   "x": -0.21471437504900304,
+   "y": -0.48626613546382724
+  },
+  {
+   "team": "名古屋ダイヤモンドドルフィンズ",
+   "short": "名古屋D",
+   "conf": "西",
+   "beta": 1.9180617425922608,
+   "winpct": 0.875,
+   "prestige": 0.048571299121259945,
+   "prestige_rank": 8,
+   "betweenness": 6.583333333333333,
+   "net_degree": 11,
+   "beat_n": 14,
+   "lost_n": 3,
+   "community": 1,
+   "x": 0.13134172100756641,
+   "y": 0.15743937531630414
+  },
+  {
+   "team": "大阪エヴェッサ",
+   "short": "大阪",
+   "conf": "西",
+   "beta": -1.8375081667627808,
+   "winpct": 0.15384615384615385,
+   "prestige": 0.011847476014738243,
+   "prestige_rank": 25,
+   "betweenness": 11.75,
+   "net_degree": -12,
+   "beat_n": 4,
+   "lost_n": 16,
+   "community": 1,
+   "x": 0.6759692410887618,
+   "y": -0.5386554747573465
+  },
+  {
+   "team": "島根スサノオマジック",
+   "short": "島根",
+   "conf": "西",
+   "beta": 0.14807161184838658,
+   "winpct": 0.5,
+   "prestige": 0.03345529624350027,
+   "prestige_rank": 16,
+   "betweenness": 8.866666666666665,
+   "net_degree": 1,
+   "beat_n": 10,
+   "lost_n": 9,
+   "community": 0,
+   "x": -0.6968009390603938,
+   "y": 0.48406918560821555
+  },
+  {
+   "team": "広島ドラゴンフライズ",
+   "short": "広島",
+   "conf": "西",
+   "beta": 1.2364068759050075,
+   "winpct": 0.8148148148148148,
+   "prestige": 0.03837363944714702,
+   "prestige_rank": 10,
+   "betweenness": 8.833333333333332,
+   "net_degree": 8,
+   "beat_n": 13,
+   "lost_n": 5,
+   "community": 2,
+   "x": -0.23812643618748822,
+   "y": 0.23547216992013684
+  },
+  {
+   "team": "滋賀レイクス",
+   "short": "滋賀",
+   "conf": "西",
+   "beta": -0.013275280650758538,
+   "winpct": 0.44,
+   "prestige": 0.029105077266284328,
+   "prestige_rank": 18,
+   "betweenness": 8.666666666666666,
+   "net_degree": 0,
+   "beat_n": 10,
+   "lost_n": 10,
+   "community": 2,
+   "x": -0.6115263281425305,
+   "y": -0.0336168614138061
+  },
+  {
+   "team": "琉球ゴールデンキングス",
+   "short": "琉球",
+   "conf": "西",
+   "beta": 0.47100132741037737,
+   "winpct": 0.56,
+   "prestige": 0.053397567826699965,
+   "prestige_rank": 6,
+   "betweenness": 10.866666666666665,
+   "net_degree": 0,
+   "beat_n": 11,
+   "lost_n": 11,
+   "community": 2,
+   "x": -0.26680187650831055,
+   "y": 0.6037153449116314
+  },
+  {
+   "team": "神戸ストークス",
+   "short": "神戸",
+   "conf": "西",
+   "beta": -1.7076428209079961,
+   "winpct": 0.18518518518518517,
+   "prestige": 0.013283223938539512,
+   "prestige_rank": 24,
+   "betweenness": 2.833333333333333,
+   "net_degree": -12,
+   "beat_n": 5,
+   "lost_n": 17,
+   "community": 2,
+   "x": -0.30696131103435337,
+   "y": -0.10429586992070058
+  },
+  {
+   "team": "長崎ヴェルカ",
+   "short": "長崎",
+   "conf": "西",
+   "beta": 0.12086715970399248,
+   "winpct": 0.5357142857142857,
+   "prestige": 0.05188264715695995,
+   "prestige_rank": 7,
+   "betweenness": 9.083333333333332,
+   "net_degree": 0,
+   "beat_n": 11,
+   "lost_n": 11,
+   "community": 2,
+   "x": -0.832583791111512,
+   "y": 0.20680071725873342
+  }
+ ],
+ "edges": [
+  {
+   "a": "A千葉",
+   "b": "A東京",
+   "meetings": 3,
+   "a_wins": 0,
+   "b_wins": 3
+  },
+  {
+   "a": "A千葉",
+   "b": "三遠",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "A千葉",
+   "b": "仙台",
+   "meetings": 3,
+   "a_wins": 0,
+   "b_wins": 3
+  },
+  {
+   "a": "A千葉",
+   "b": "千葉J",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "A千葉",
+   "b": "大阪",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "A千葉",
+   "b": "富山",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "A千葉",
+   "b": "川崎",
+   "meetings": 3,
+   "a_wins": 2,
+   "b_wins": 1
+  },
+  {
+   "a": "A千葉",
+   "b": "広島",
+   "meetings": 2,
+   "a_wins": 0,
+   "b_wins": 2
+  },
+  {
+   "a": "A千葉",
+   "b": "横浜BC",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "A千葉",
+   "b": "滋賀",
+   "meetings": 2,
+   "a_wins": 0,
+   "b_wins": 2
+  },
+  {
+   "a": "A千葉",
+   "b": "琉球",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "A千葉",
+   "b": "神戸",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "A千葉",
+   "b": "秋田",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "A千葉",
+   "b": "群馬",
+   "meetings": 3,
+   "a_wins": 0,
+   "b_wins": 3
+  },
+  {
+   "a": "A千葉",
+   "b": "茨城",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "A千葉",
+   "b": "長崎",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "A東京",
+   "b": "東京SR",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "A東京",
+   "b": "三河",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "A東京",
+   "b": "北海道",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "A東京",
+   "b": "三遠",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "A東京",
+   "b": "仙台",
+   "meetings": 3,
+   "a_wins": 1,
+   "b_wins": 2
+  },
+  {
+   "a": "A東京",
+   "b": "佐賀",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "A東京",
+   "b": "千葉J",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "A東京",
+   "b": "大阪",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "A東京",
+   "b": "宇都宮",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "A東京",
+   "b": "川崎",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "A東京",
+   "b": "広島",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "A東京",
+   "b": "滋賀",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "A東京",
+   "b": "琉球",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "A東京",
+   "b": "神戸",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "A東京",
+   "b": "秋田",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "A東京",
+   "b": "群馬",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "A東京",
+   "b": "茨城",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "A東京",
+   "b": "長崎",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "東京SR",
+   "b": "三河",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "東京SR",
+   "b": "京都",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "東京SR",
+   "b": "仙台",
+   "meetings": 3,
+   "a_wins": 1,
+   "b_wins": 2
+  },
+  {
+   "a": "東京SR",
+   "b": "佐賀",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "東京SR",
+   "b": "信州",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "東京SR",
+   "b": "千葉J",
+   "meetings": 3,
+   "a_wins": 2,
+   "b_wins": 1
+  },
+  {
+   "a": "東京SR",
+   "b": "名古屋D",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "東京SR",
+   "b": "大阪",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "東京SR",
+   "b": "宇都宮",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "東京SR",
+   "b": "富山",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "東京SR",
+   "b": "滋賀",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "東京SR",
+   "b": "琉球",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "東京SR",
+   "b": "神戸",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "東京SR",
+   "b": "秋田",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "東京SR",
+   "b": "群馬",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "東京SR",
+   "b": "茨城",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "東京SR",
+   "b": "長崎",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "三河",
+   "b": "北海道",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "三河",
+   "b": "三遠",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "三河",
+   "b": "京都",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "三河",
+   "b": "仙台",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "三河",
+   "b": "佐賀",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "三河",
+   "b": "信州",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "三河",
+   "b": "大阪",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "三河",
+   "b": "宇都宮",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "三河",
+   "b": "富山",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "三河",
+   "b": "島根",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "三河",
+   "b": "広島",
+   "meetings": 2,
+   "a_wins": 0,
+   "b_wins": 2
+  },
+  {
+   "a": "三河",
+   "b": "滋賀",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "三河",
+   "b": "群馬",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "三河",
+   "b": "長崎",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "北海道",
+   "b": "三遠",
+   "meetings": 2,
+   "a_wins": 0,
+   "b_wins": 2
+  },
+  {
+   "a": "北海道",
+   "b": "京都",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "北海道",
+   "b": "仙台",
+   "meetings": 3,
+   "a_wins": 2,
+   "b_wins": 1
+  },
+  {
+   "a": "北海道",
+   "b": "佐賀",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "北海道",
+   "b": "千葉J",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "北海道",
+   "b": "宇都宮",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "北海道",
+   "b": "富山",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "北海道",
+   "b": "島根",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "北海道",
+   "b": "川崎",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "北海道",
+   "b": "広島",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "北海道",
+   "b": "横浜BC",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "北海道",
+   "b": "神戸",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "北海道",
+   "b": "秋田",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "北海道",
+   "b": "群馬",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "北海道",
+   "b": "茨城",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "北海道",
+   "b": "長崎",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "三遠",
+   "b": "仙台",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "三遠",
+   "b": "佐賀",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "三遠",
+   "b": "信州",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "三遠",
+   "b": "千葉J",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "三遠",
+   "b": "名古屋D",
+   "meetings": 2,
+   "a_wins": 0,
+   "b_wins": 2
+  },
+  {
+   "a": "三遠",
+   "b": "宇都宮",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "三遠",
+   "b": "広島",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "三遠",
+   "b": "琉球",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "三遠",
+   "b": "神戸",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "三遠",
+   "b": "秋田",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "三遠",
+   "b": "群馬",
+   "meetings": 2,
+   "a_wins": 0,
+   "b_wins": 2
+  },
+  {
+   "a": "三遠",
+   "b": "茨城",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "京都",
+   "b": "佐賀",
+   "meetings": 3,
+   "a_wins": 2,
+   "b_wins": 1
+  },
+  {
+   "a": "京都",
+   "b": "信州",
+   "meetings": 3,
+   "a_wins": 1,
+   "b_wins": 2
+  },
+  {
+   "a": "京都",
+   "b": "千葉J",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "京都",
+   "b": "宇都宮",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "京都",
+   "b": "富山",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "京都",
+   "b": "広島",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "京都",
+   "b": "横浜BC",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "京都",
+   "b": "滋賀",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "京都",
+   "b": "琉球",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "京都",
+   "b": "神戸",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "京都",
+   "b": "秋田",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "京都",
+   "b": "群馬",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "京都",
+   "b": "茨城",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "京都",
+   "b": "長崎",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "仙台",
+   "b": "宇都宮",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "仙台",
+   "b": "島根",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "仙台",
+   "b": "川崎",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "仙台",
+   "b": "広島",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "仙台",
+   "b": "横浜BC",
+   "meetings": 3,
+   "a_wins": 3,
+   "b_wins": 0
+  },
+  {
+   "a": "仙台",
+   "b": "神戸",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "仙台",
+   "b": "秋田",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "仙台",
+   "b": "長崎",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "佐賀",
+   "b": "千葉J",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "佐賀",
+   "b": "名古屋D",
+   "meetings": 2,
+   "a_wins": 0,
+   "b_wins": 2
+  },
+  {
+   "a": "佐賀",
+   "b": "富山",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "佐賀",
+   "b": "島根",
+   "meetings": 3,
+   "a_wins": 1,
+   "b_wins": 2
+  },
+  {
+   "a": "佐賀",
+   "b": "川崎",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "佐賀",
+   "b": "広島",
+   "meetings": 2,
+   "a_wins": 0,
+   "b_wins": 2
+  },
+  {
+   "a": "佐賀",
+   "b": "横浜BC",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "佐賀",
+   "b": "神戸",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "佐賀",
+   "b": "群馬",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "佐賀",
+   "b": "長崎",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "信州",
+   "b": "千葉J",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "信州",
+   "b": "名古屋D",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "信州",
+   "b": "大阪",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "信州",
+   "b": "宇都宮",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "信州",
+   "b": "富山",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "信州",
+   "b": "広島",
+   "meetings": 2,
+   "a_wins": 0,
+   "b_wins": 2
+  },
+  {
+   "a": "信州",
+   "b": "横浜BC",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "信州",
+   "b": "滋賀",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "信州",
+   "b": "神戸",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "信州",
+   "b": "秋田",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "信州",
+   "b": "群馬",
+   "meetings": 2,
+   "a_wins": 0,
+   "b_wins": 2
+  },
+  {
+   "a": "信州",
+   "b": "茨城",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "信州",
+   "b": "長崎",
+   "meetings": 3,
+   "a_wins": 0,
+   "b_wins": 3
+  },
+  {
+   "a": "千葉J",
+   "b": "名古屋D",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "千葉J",
+   "b": "大阪",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "千葉J",
+   "b": "富山",
+   "meetings": 2,
+   "a_wins": 0,
+   "b_wins": 2
+  },
+  {
+   "a": "千葉J",
+   "b": "島根",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "千葉J",
+   "b": "川崎",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "千葉J",
+   "b": "横浜BC",
+   "meetings": 3,
+   "a_wins": 1,
+   "b_wins": 2
+  },
+  {
+   "a": "千葉J",
+   "b": "滋賀",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "千葉J",
+   "b": "神戸",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "千葉J",
+   "b": "秋田",
+   "meetings": 3,
+   "a_wins": 2,
+   "b_wins": 1
+  },
+  {
+   "a": "千葉J",
+   "b": "茨城",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "千葉J",
+   "b": "長崎",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "名古屋D",
+   "b": "大阪",
+   "meetings": 3,
+   "a_wins": 3,
+   "b_wins": 0
+  },
+  {
+   "a": "名古屋D",
+   "b": "宇都宮",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "名古屋D",
+   "b": "富山",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "名古屋D",
+   "b": "島根",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "名古屋D",
+   "b": "川崎",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "名古屋D",
+   "b": "滋賀",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "名古屋D",
+   "b": "琉球",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "名古屋D",
+   "b": "秋田",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "名古屋D",
+   "b": "群馬",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "名古屋D",
+   "b": "茨城",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "名古屋D",
+   "b": "長崎",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "大阪",
+   "b": "宇都宮",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "大阪",
+   "b": "富山",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "大阪",
+   "b": "川崎",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "大阪",
+   "b": "広島",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "大阪",
+   "b": "横浜BC",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "大阪",
+   "b": "神戸",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "大阪",
+   "b": "秋田",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "大阪",
+   "b": "群馬",
+   "meetings": 2,
+   "a_wins": 0,
+   "b_wins": 2
+  },
+  {
+   "a": "大阪",
+   "b": "茨城",
+   "meetings": 2,
+   "a_wins": 0,
+   "b_wins": 2
+  },
+  {
+   "a": "宇都宮",
+   "b": "富山",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "宇都宮",
+   "b": "島根",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "宇都宮",
+   "b": "川崎",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "宇都宮",
+   "b": "横浜BC",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "宇都宮",
+   "b": "琉球",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "宇都宮",
+   "b": "神戸",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "宇都宮",
+   "b": "秋田",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "宇都宮",
+   "b": "群馬",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "宇都宮",
+   "b": "茨城",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "富山",
+   "b": "島根",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "富山",
+   "b": "川崎",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "富山",
+   "b": "横浜BC",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "富山",
+   "b": "琉球",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "富山",
+   "b": "秋田",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "富山",
+   "b": "茨城",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "富山",
+   "b": "長崎",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "島根",
+   "b": "川崎",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "島根",
+   "b": "広島",
+   "meetings": 2,
+   "a_wins": 0,
+   "b_wins": 2
+  },
+  {
+   "a": "島根",
+   "b": "横浜BC",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "島根",
+   "b": "琉球",
+   "meetings": 3,
+   "a_wins": 1,
+   "b_wins": 2
+  },
+  {
+   "a": "島根",
+   "b": "神戸",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "島根",
+   "b": "群馬",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "島根",
+   "b": "長崎",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "川崎",
+   "b": "横浜BC",
+   "meetings": 3,
+   "a_wins": 1,
+   "b_wins": 2
+  },
+  {
+   "a": "川崎",
+   "b": "滋賀",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "川崎",
+   "b": "神戸",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "川崎",
+   "b": "秋田",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "川崎",
+   "b": "茨城",
+   "meetings": 3,
+   "a_wins": 1,
+   "b_wins": 2
+  },
+  {
+   "a": "広島",
+   "b": "横浜BC",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "広島",
+   "b": "滋賀",
+   "meetings": 3,
+   "a_wins": 2,
+   "b_wins": 1
+  },
+  {
+   "a": "広島",
+   "b": "神戸",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "広島",
+   "b": "秋田",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "広島",
+   "b": "茨城",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "広島",
+   "b": "長崎",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "横浜BC",
+   "b": "滋賀",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "横浜BC",
+   "b": "琉球",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "横浜BC",
+   "b": "神戸",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "横浜BC",
+   "b": "秋田",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "滋賀",
+   "b": "琉球",
+   "meetings": 3,
+   "a_wins": 1,
+   "b_wins": 2
+  },
+  {
+   "a": "滋賀",
+   "b": "神戸",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "滋賀",
+   "b": "群馬",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "滋賀",
+   "b": "茨城",
+   "meetings": 1,
+   "a_wins": 1,
+   "b_wins": 0
+  },
+  {
+   "a": "滋賀",
+   "b": "長崎",
+   "meetings": 3,
+   "a_wins": 1,
+   "b_wins": 2
+  },
+  {
+   "a": "琉球",
+   "b": "神戸",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "琉球",
+   "b": "群馬",
+   "meetings": 2,
+   "a_wins": 1,
+   "b_wins": 1
+  },
+  {
+   "a": "琉球",
+   "b": "茨城",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "琉球",
+   "b": "長崎",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "神戸",
+   "b": "茨城",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  },
+  {
+   "a": "神戸",
+   "b": "長崎",
+   "meetings": 3,
+   "a_wins": 1,
+   "b_wins": 2
+  },
+  {
+   "a": "秋田",
+   "b": "茨城",
+   "meetings": 3,
+   "a_wins": 0,
+   "b_wins": 3
+  },
+  {
+   "a": "群馬",
+   "b": "茨城",
+   "meetings": 2,
+   "a_wins": 2,
+   "b_wins": 0
+  },
+  {
+   "a": "群馬",
+   "b": "長崎",
+   "meetings": 1,
+   "a_wins": 0,
+   "b_wins": 1
+  }
+ ]
+}

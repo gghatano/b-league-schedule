@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方法6: Dynamic win-lose score｜Bリーグ日程の恵まれ度分析</title>
+<meta name="description" content="「強い相手に勝つとボーナス、古い試合は忘れる」。B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析で使った手法の解説。">
+<style>
+:root{--bg:#f6f8fa;--surface:#fff;--surface2:#eef3f7;--text:#1c2733;
+--muted:#5a6b7a;--border:#dbe4ec;--accent:#0b4f7c;--accent-soft:#dbe9f6;
+--orange:#d55e00;--radius:14px;--shadow:0 1px 3px rgba(16,42,67,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e141b;--surface:#16202b;
+--surface2:#1c2a38;--text:#e6edf3;--muted:#9db0c1;--border:#2a3a4a;
+--accent:#6db3e8;--accent-soft:#17354d}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",
+"Yu Gothic UI",Meiryo,sans-serif;font-size:16px;line-height:1.85;
+color:var(--text);background:var(--bg);margin:0}
+header{position:sticky;top:0;background:var(--surface);
+border-bottom:1px solid var(--border);z-index:10}
+.header-inner{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;
+gap:14px;align-items:center;flex-wrap:wrap}
+.header-inner a{color:var(--muted);text-decoration:none;font-size:14px;
+font-weight:600}
+.header-inner a:hover{color:var(--accent)}
+.header-inner .site{color:var(--text);font-weight:800}
+main{max-width:860px;margin:0 auto;padding:28px 16px 80px}
+article{background:var(--surface);border:1px solid var(--border);
+border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+@media (max-width:640px){article{padding:22px 18px}}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent);
+margin:0 0 6px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.4;margin:0 0 8px}
+.tagline{color:var(--muted);font-size:16px;margin:0 0 8px}
+h2{font-size:20px;margin:34px 0 10px;border-bottom:2px solid var(--accent-soft);
+padding-bottom:6px}
+h3{font-size:16.5px;margin:22px 0 6px}
+.formula{background:var(--surface2);border-radius:10px;padding:12px 18px;
+font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;
+overflow-x:auto;white-space:nowrap}
+.callout{background:var(--surface2);border-left:4px solid var(--accent);
+border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
+.note{font-size:14px;color:var(--muted)}
+table{border-collapse:collapse;font-size:14.5px;margin:12px 0;width:100%}
+th,td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left}
+th{background:var(--surface2)}
+ul{padding-left:1.3em}
+.refs{font-size:14px;color:var(--muted)}
+nav.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px;
+flex-wrap:wrap}
+nav.pager a{background:var(--surface);border:1px solid var(--border);
+border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:700;
+font-size:14px;color:var(--accent)}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:20px}
+a{color:var(--accent)}
+</style></head><body>
+<header><div class="header-inner">
+<a class="site" href="../index.html">Bリーグ日程の恵まれ度分析</a>
+<a href="index.html">手法一覧</a> <a href="winpct.html">1. 素の勝率</a> <a href="bradley-terry.html">2. Bradley-Terry</a> <a href="margin.html">3. 得失点差</a> <a href="decomposition.html">4. 分解</a> <a href="remaining.html">5. 残り日程</a> <a href="dynamic-winlose.html">6. DWL</a> <a href="elo.html">7. Elo</a>
+</div></header>
+<main><article>
+<p class="kicker">METHODS｜手法解説</p>
+<h1>方法6: Dynamic win-lose score</h1>
+<p class="tagline">「強い相手に勝つとボーナス、古い試合は忘れる」</p>
+
+<h2>直感的な説明</h2>
+<p>Motegi &amp; Masuda (2012) が提案したネットワーク型のランキング手法です。
+各チームが「勝ちスコア w」と「負けスコア l」を持ち、
+スコア s = w − l で順位付けします。試合ごとに更新するので、
+直近の勢い（フォーム）を拾います。</p>
+<ul>
+<li>勝ったチームは「1 + 0.3 × 相手の勝ちスコア」をもらう。
+<strong>よく勝っている相手を倒すほどボーナスが大きい</strong>
+（間接勝利を数える、といいます）</li>
+<li>負けたチームは「1 + 0.3 × 相手の負けスコア」のペナルティ。
+<strong>よく負けている相手に負けるほど痛い</strong></li>
+<li>時間が経つと全チームのスコアが少しずつ減衰する。
+<strong>古い勝利はだんだん忘れられる</strong></li>
+</ul>
+
+<h2>数式と意味</h2>
+<p>勝者 i が敗者 j に勝つと（Δt は前の試合日からの日数）:</p>
+<p class="formula">全チーム: w, l ← w, l × exp(−β·Δt)</p>
+<p class="formula">w_i ← w_i + 1 + α·w_j ／ l_j ← l_j + 1 + α·l_i</p>
+<p>α は間接勝利・間接敗北の重み、β は忘れる速さです。
+スコアの絶対値に勝率のような意味はないので、順位と推移の形で読みます。
+予想に使う場合は、スコア差から勝率への変換式を実施済み試合の
+「試合直前のスコア差」から推定します。</p>
+
+<h2>パラメータの決め方</h2>
+<ul>
+<li>α = 0.3（元の実装 dynrank の既定値）</li>
+<li>β = 0.02/日（半減期約35日）。
+Bリーグは週2試合ペースのため、相撲想定の既定 β=0.05/日
+（半減期14日 ≒ 直近4〜5試合のみ）では減衰が速すぎると判断し、
+直近1か月強が主に効く水準に置きました。β を0 / 0.01 / 0.05に
+振っても順位相関は0.975〜0.998で、結論は大きく変わりません。</li>
+</ul>
+<h2>バックテストでの成績</h2><p>未来の情報を使わずに勝敗を予測する検証（<a href="../index.html#backtest">バックテストの節</a>）では、逐次評価237試合で正解率70.9%、log loss 0.732、Brier score 0.220。ホールドアウト（後半64試合）では正解率73.4%、log loss 0.584でした。</p>
+
+<h2>長所・短所</h2>
+<ul>
+<li><strong>長所</strong>: 試合の順番と相手の強さの両方を反映し、
+「いまの勢い」の推移が見える。ネットワークの間接効果
+（強い相手を倒した相手を倒す、など）を自然に数える。</li>
+<li><strong>短所</strong>: ホーム/アウェーの区別がない。
+スコアの散らばりはシーズンが進むほど大きくなるため、勝率への変換は
+外挿になりやすく、予想が極端になりやすい（バックテストでも
+log loss が悪化する傾向が見られました）。消化試合数の差にも弱い。</li>
+</ul>
+
+<h2>他の手法との違い</h2>
+<p>Bradley-Terry（方法2）がシーズン全体を一括で見て平均的な地力を
+出すのに対し、こちらは逐次更新で直近を重視します。Elo（方法7）も
+逐次更新ですが、確率モデルに基づくため勝率への換算が一貫しています。
+DWLは「勢いの可視化」に向いた手法で、勝敗予想の確率としては
+較正（確率の当たり具合）に課題が残ります。</p>
+
+<h2>参考文献</h2>
+<p class="refs">Motegi, S., &amp; Masuda, N. (2012). A network-based
+dynamical ranking system for competitive sports. <em>Scientific
+Reports</em>, 2, 904.<br>
+Park, J., &amp; Newman, M. E. J. (2005). A network-based ranking system
+for US college football. <em>Journal of Statistical Mechanics</em>,
+P10014.（静的な win-lose score の提案）</p>
+
+</article><nav class="pager"><a href="remaining.html">← 前の手法</a><a href="elo.html">次の手法 →</a></nav></main>
+<footer>B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析｜
+<a href="../index.html">トップに戻る</a>｜
+<a href="https://github.com/gghatano/b-league-schedule">GitHub</a></footer>
+</body></html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手法解説｜Bリーグ日程の恵まれ度分析</title>
+<meta name="description" content="使った7つの方法の解説。B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析で使った手法の解説。">
+<style>
+:root{--bg:#f6f8fa;--surface:#fff;--surface2:#eef3f7;--text:#1c2733;
+--muted:#5a6b7a;--border:#dbe4ec;--accent:#0b4f7c;--accent-soft:#dbe9f6;
+--orange:#d55e00;--radius:14px;--shadow:0 1px 3px rgba(16,42,67,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e141b;--surface:#16202b;
+--surface2:#1c2a38;--text:#e6edf3;--muted:#9db0c1;--border:#2a3a4a;
+--accent:#6db3e8;--accent-soft:#17354d}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",
+"Yu Gothic UI",Meiryo,sans-serif;font-size:16px;line-height:1.85;
+color:var(--text);background:var(--bg);margin:0}
+header{position:sticky;top:0;background:var(--surface);
+border-bottom:1px solid var(--border);z-index:10}
+.header-inner{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;
+gap:14px;align-items:center;flex-wrap:wrap}
+.header-inner a{color:var(--muted);text-decoration:none;font-size:14px;
+font-weight:600}
+.header-inner a:hover{color:var(--accent)}
+.header-inner .site{color:var(--text);font-weight:800}
+main{max-width:860px;margin:0 auto;padding:28px 16px 80px}
+article{background:var(--surface);border:1px solid var(--border);
+border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+@media (max-width:640px){article{padding:22px 18px}}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent);
+margin:0 0 6px}
+h1{font-size:clamp(24px,4vw,32px);line-height:1.4;margin:0 0 8px}
+.tagline{color:var(--muted);font-size:16px;margin:0 0 8px}
+h2{font-size:20px;margin:34px 0 10px;border-bottom:2px solid var(--accent-soft);
+padding-bottom:6px}
+h3{font-size:16.5px;margin:22px 0 6px}
+.formula{background:var(--surface2);border-radius:10px;padding:12px 18px;
+font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;
+overflow-x:auto;white-space:nowrap}
+.callout{background:var(--surface2);border-left:4px solid var(--accent);
+border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
+.note{font-size:14px;color:var(--muted)}
+table{border-collapse:collapse;font-size:14.5px;margin:12px 0;width:100%}
+th,td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left}
+th{background:var(--surface2)}
+ul{padding-left:1.3em}
+.refs{font-size:14px;color:var(--muted)}
+nav.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px;
+flex-wrap:wrap}
+nav.pager a{background:var(--surface);border:1px solid var(--border);
+border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:700;
+font-size:14px;color:var(--accent)}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:20px}
+a{color:var(--accent)}
+</style></head><body>
+<header><div class="header-inner">
+<a class="site" href="../index.html">Bリーグ日程の恵まれ度分析</a>
+<a href="index.html">手法一覧</a> <a href="winpct.html">1. 素の勝率</a> <a href="bradley-terry.html">2. Bradley-Terry</a> <a href="margin.html">3. 得失点差</a> <a href="decomposition.html">4. 分解</a> <a href="remaining.html">5. 残り日程</a> <a href="dynamic-winlose.html">6. DWL</a> <a href="elo.html">7. Elo</a>
+</div></header>
+<main><article>
+<p class="kicker">METHODS｜手法解説</p>
+<h1>手法解説</h1>
+<p class="tagline">使った7つの方法の解説</p>
+
+<h2>手法一覧</h2>
+<p>このサイトで使った7つの方法の解説ページです。
+各ページは「直感的な説明 → 数式と意味 → パラメータの決め方 →
+このデータでの推定値 → 長所・短所 → 他の手法との違い」の順で、
+段階的に深くなる構成になっています。</p>
+<table>
+<tr><th>手法</th><th>一言で</th><th>向いている問い</th></tr>
+<tr><td><a href="winpct.html">1. 素の勝率</a></td>
+<td>公式順位そのもの</td><td>出発点（ベースライン）</td></tr>
+<tr><td><a href="bradley-terry.html">2. Bradley-Terry</a></td>
+<td>強い相手に勝つほど価値が高い</td><td>日程を差し引いた平均的な強さ</td></tr>
+<tr><td><a href="margin.html">3. 得失点差モデル</a></td>
+<td>点差まで使う地力推定</td><td>同上（安定版）・分解の土台</td></tr>
+<tr><td><a href="decomposition.html">4. 勝ち星の分解</a></td>
+<td>地力・日程・運に分ける</td><td>日程のおかげは何勝か</td></tr>
+<tr><td><a href="remaining.html">5. 残り日程の難易度</a></td>
+<td>後半戦の見通し</td><td>残りは誰に楽か</td></tr>
+<tr><td><a href="dynamic-winlose.html">6. Dynamic win-lose score</a></td>
+<td>ボーナスと忘却で勢いを追う</td><td>いま強いのは誰か</td></tr>
+<tr><td><a href="elo.html">7. Elo</a></td>
+<td>格上を倒すと大きく上がる</td><td>地力と勢いの中間</td></tr>
+</table>
+<p>手法ごとの勝敗予想の当たり具合は
+<a href="../index.html#backtest">バックテストの節</a>で比べています。
+勝敗関係のネットワーク分析は
+<a href="../index.html#network">ネットワークの節</a>にあります。</p>
+
+</article><nav class="pager"><span></span><a href="winpct.html">次の手法 →</a></nav></main>
+<footer>B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析｜
+<a href="../index.html">トップに戻る</a>｜
+<a href="https://github.com/gghatano/b-league-schedule">GitHub</a></footer>
+</body></html>

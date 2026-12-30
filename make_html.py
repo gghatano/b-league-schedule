@@ -10,6 +10,48 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 data = json.load(open(os.path.join(HERE, "results.json"), encoding="utf-8"))
 forecast = json.load(open(os.path.join(HERE, "forecast.json"), encoding="utf-8"))
+backtest = json.load(open(os.path.join(HERE, "backtest.json"), encoding="utf-8"))
+network = json.load(open(os.path.join(HERE, "network.json"), encoding="utf-8"))
+
+
+def network_svg(net, size=720):
+    """勝敗ネットワークのノード配置図（SVG、サーバ側生成）。
+
+    ノード: 色=地区（東=青、西=橙）、大きさ=prestige。
+    辺: 太さ・濃さ=対戦回数。座標は network.py の力学配置。
+    """
+    nodes = {nd["short"]: nd for nd in net["nodes"]}
+    half = size / 2
+    scale = half - 46
+    parts = [f'<svg viewBox="0 0 {size} {size}" role="img" '
+             f'aria-label="勝敗ネットワーク図。ノードはチーム、'
+             f'色は地区、大きさはprestige、線の太さは対戦回数" '
+             f'style="width:100%;height:auto;display:block">']
+    for e in net["edges"]:
+        a, b = nodes[e["a"]], nodes[e["b"]]
+        x1, y1 = half + a["x"] * scale, half + a["y"] * scale
+        x2, y2 = half + b["x"] * scale, half + b["y"] * scale
+        w = 0.5 + 0.7 * e["meetings"]
+        op = 0.08 + 0.09 * e["meetings"]
+        parts.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" '
+                     f'y2="{y2:.1f}" stroke="#8296a8" stroke-width="{w:.1f}" '
+                     f'opacity="{op:.2f}"/>')
+    pmax = max(nd["prestige"] for nd in net["nodes"])
+    for nd in net["nodes"]:
+        x, y = half + nd["x"] * scale, half + nd["y"] * scale
+        r = 7 + 15 * (nd["prestige"] / pmax)
+        color = "#0072B2" if nd["conf"] == "東" else "#D55E00"
+        parts.append(
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{color}" '
+            f'fill-opacity="0.75" stroke="var(--surface)" stroke-width="1.5">'
+            f'<title>{nd["short"]}（{nd["conf"]}）prestige順位'
+            f'{nd["prestige_rank"]}位</title></circle>')
+        parts.append(
+            f'<text x="{x:.1f}" y="{y - r - 3:.1f}" text-anchor="middle" '
+            f'font-size="12" font-weight="700" fill="var(--text)">'
+            f'{nd["short"]}</text>')
+    parts.append("</svg>")
+    return "".join(parts)
 
 html = """<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
@@ -206,6 +248,8 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
       <a href="#methods" data-spy="methods">7つの方法</a>
       <a href="#results" data-spy="results">結果</a>
       <a href="#forecast" data-spy="forecast">今後の予想</a>
+      <a href="#backtest" data-spy="backtest">バックテスト</a>
+      <a href="#network" data-spy="network">ネットワーク</a>
       <a href="#limits" data-spy="limits">限界と補足</a>
     </nav>
     <a class="gh-link" href="https://github.com/gghatano/b-league-schedule">GitHub</a>
@@ -227,7 +271,10 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
       <li><a href="#sec4" data-spy="sec4" class="sub">4. 残り日程が楽なのは？</a></li>
       <li><a href="#sec5" data-spy="sec5" class="sub">5. いま勢いがあるのは？</a></li>
       <li><a href="#forecast" data-spy="forecast">今後の予想</a></li>
+      <li><a href="#backtest" data-spy="backtest">どの手法が一番当たるか</a></li>
+      <li><a href="#network" data-spy="network">勝敗ネットワーク</a></li>
       <li><a href="#limits" data-spy="limits">限界と注意</a></li>
+      <li><a href="methods/index.html">手法解説ページ</a></li>
     </ol>
   </nav>
 </aside>
@@ -308,7 +355,7 @@ html += """
   <div class="sec-head">
     <p class="sec-kicker">METHODS</p>
     <h2>使った7つの方法</h2>
-    <p class="method">各カードを開くと、直感的な説明と「分かること／分からないこと」が読めます。結果だけ見たい人は<a href="#results">結果へ進む</a>。</p>
+    <p class="method">各カードを開くと、直感的な説明と「分かること／分からないこと」が読めます。結果だけ見たい人は<a href="#results">結果へ進む</a>。各手法の詳しい解説は<a href="methods/index.html">手法解説ページ</a>にあります。</p>
   </div>
   <div class="method-list">
 
@@ -316,6 +363,7 @@ html += """
       <summary><span class="method-num">方法 1</span><span class="method-name">素の勝率</span><span class="method-tagline">公式順位そのもの</span><span class="method-toggle"></span></summary>
       <div class="method-body">
         <p>勝った試合の割合です。誰でも分かる反面、「誰に勝ったか」を一切見ていません。弱い相手に10勝したチームと、強い相手に10勝したチームが同じ評価になります。これが比較の出発点（ベースライン）です。</p>
+      <p class="note"><a href="methods/winpct.html">▶ 素の勝率の詳しい解説ページ</a></p>
       </div>
     </details>
 
@@ -329,6 +377,7 @@ html += """
           <div class="know"><strong>分かること</strong><p>日程を補正した平均的な強さ。勝率順位との差が「日程による嵩上げ／目減り」の目安になります。</p></div>
           <div class="know"><strong>分からないこと</strong><p>1点差の勝ちも30点差の勝ちも同じ扱いです。序盤の試合も直近の試合も同じ重みなので、「いまの勢い」は見えません。</p></div>
         </div>
+      <p class="note"><a href="methods/bradley-terry.html">▶ Bradley-Terryの詳しい解説ページ</a></p>
       </div>
     </details>
 
@@ -341,6 +390,7 @@ html += """
           <div class="know"><strong>分かること</strong><p>勝敗だけより情報量が多いので、少ない試合数でも地力が安定して推定できます。「接戦を拾って勝ち星だけ嵩んでいる」チームも見つけられます。</p></div>
           <div class="know"><strong>分からないこと</strong><p>試合終盤の消化試合（ガベージタイム）や主力温存で点差が実力を反映しない試合には弱いです。</p></div>
         </div>
+      <p class="note"><a href="methods/margin.html">▶ 得失点差モデルの詳しい解説ページ</a></p>
       </div>
     </details>
 
@@ -355,6 +405,7 @@ html += """
           <tr><td><strong>運分</strong></td><td>期待勝ち星と実際の勝ち星の差。接戦を拾えた／落とした分</td><td>「勝負強さ＋偶然」</td></tr>
         </table>
         <p class="note">注意：「運分」は本当に運だけではありません。接戦での戦術や勝負強さのような、モデルに入れていない実力もここに混ざります。「モデルで説明できなかった分」と読むのが正確です。</p>
+      <p class="note"><a href="methods/decomposition.html">▶ 勝ち星の分解の詳しい解説ページ</a></p>
       </div>
     </details>
 
@@ -363,6 +414,7 @@ html += """
       <div class="method-body">
         <p>残り436試合の対戦カードは決まっているので、「残りの相手は平均してどれくらい強いか」と「この地力のままなら最終的に何勝するか」を計算できます。序盤に楽な日程だったチームは、後半にきつい日程が待っていることが多く、順位の変動を予測する材料になります。</p>
         <p class="note">注意：地力が後半も変わらないという仮定の計算です。怪我や移籍は織り込んでいません。「予測」ではなく「いまの地力が続いた場合の目安」です。</p>
+      <p class="note"><a href="methods/remaining.html">▶ 残り日程の難易度の詳しい解説ページ</a></p>
       </div>
     </details>
 
@@ -377,6 +429,7 @@ html += """
         </ul>
         <p>Bradley-Terry が「シーズン全体を一括で見て平均的な地力を出す」のに対し、こちらは試合の順番に沿って更新するので、<strong>直近の勢い（フォーム）を拾います</strong>。スコアの推移グラフ自体が見どころです。</p>
         <p class="note">注意：ホーム／アウェーの区別がありません。スコアの絶対値に勝率のような意味はないので、順位と推移の形で読みます。</p>
+      <p class="note"><a href="methods/dynamic-winlose.html">▶ Dynamic win-lose scoreの詳しい解説ページ</a></p>
       </div>
     </details>
 
@@ -389,6 +442,7 @@ html += """
           <div class="know"><strong>分かること</strong><p>Bradley-Terry と同じ確率の考え方なので解釈が一貫しつつ、試合順も少し反映します。「平均的な地力」と「直近の勢い」の中間くらいの見方です。</p></div>
           <div class="know"><strong>分からないこと</strong><p>序盤は全チーム1500点スタートの仮定の影響が残ります。更新の大きさ（K=20）の選び方で直近重視の度合いが変わります。</p></div>
         </div>
+      <p class="note"><a href="methods/elo.html">▶ Eloの詳しい解説ページ</a></p>
       </div>
     </details>
   </div>
@@ -492,6 +546,39 @@ html += """
   <p class="note">注意：この予想は「いま推定した地力・勢いが残りシーズンもそのまま続く」前提です。怪我、移籍、戦術の変化、勢いの反動は入っていません。確率が高い＝必ずそうなる、ではなく、「いまの材料ではそのくらい」という読み方をしてください。</p>
 </section>
 
+<section class="block" id="backtest">
+  <div class="sec-head">
+    <p class="sec-kicker">BACKTEST</p>
+    <h2>どの手法が一番当たるか（バックテスト）</h2>
+    <p class="method">未来の情報を使わずに、過去の試合で勝敗予想の当たり具合を検証</p>
+  </div>
+  <p>手法が7つもあると、「結局どれが一番当たるの？」が気になります。そこで、実施済み試合を使って<strong>バックテスト</strong>をしました。やり方は2通りです。</p>
+  <ul>
+    <li><strong>ホールドアウト</strong>: 試合を時系列順に並べ、前半8割で各手法を学習し、後半2割の勝敗を予測します。全手法とも学習期間の推定値で固定します。</li>
+    <li><strong>逐次評価</strong>: 最初の約100試合を初期学習として、それ以降の各試合を「直前までの情報だけ」で予測します。静的手法（Bradley-Terry・得失点差）は20試合ごとに再推定し、動的手法（Elo・Dynamic win-lose・素の勝率）は試合ごとに更新します。</li>
+  </ul>
+  <p>同一日の試合はその日の開始時点の情報で予測し、同日内の結果は使いません（未来情報の混入＝リークの防止）。評価指標は<strong>正解率</strong>（勝つと予想した側が実際に勝った割合）に加え、確率の質を見る<strong>log loss</strong>と<strong>Brier score</strong>（どちらも小さいほど良い）を使います。「70%で勝つ」と言って本当に7割勝つか、という確率の正直さも評価するためです。</p>
+  <p class="guide"><strong>読み方：</strong>下の表とグラフで手法を比べます。結論を先に言うと、<strong>得失点差モデルが両方の評価で最も良く</strong>、Bradley-Terryが僅差で続きます。点差という追加情報が効いている形です。Eloと素の勝率はその次で、Dynamic win-lose scoreは正解率こそ悪くないものの、確率が極端になりすぎてlog lossでは最下位（コインフリップより悪い）でした。「勢いの可視化」には向いても、「勝率の数字」としては較正に課題がある、という結果です。</p>
+  <div class="table-wrap"><table class="data" id="bt-tbl"></table></div>
+  <p class="note" id="bt-note"></p>
+  <div class="chart line"><canvas id="bt-chart" role="img" aria-label="手法別のバックテスト成績（正解率とlog loss）"></canvas></div>
+  <p class="note">注意：ホールドアウトの評価は64試合しかなく、正解率の標準誤差は±6ポイント程度あります。手法間の数ポイントの差は誤差の範囲で、順位を断定できるものではありません。逐次評価（237試合）の方が安定した比較になりますが、それでも「得失点差モデルとBradley-Terryが上位グループ」という大枠の読み方が適切です。</p>
+</section>
+
+<section class="block" id="network">
+  <div class="sec-head">
+    <p class="sec-kicker">NETWORK</p>
+    <h2>勝敗をネットワークで見る</h2>
+    <p class="method">チーム＝ノード、試合結果＝エッジ（敗者→勝者）。中心性・コミュニティ・三つ巴</p>
+  </div>
+  <p>チームを点（ノード）、試合結果を線（エッジ）としてつなぐと、リーグ全体が1つのネットワークになります。ここでは勝敗エッジを「敗者→勝者」の向きとし（負けた相手が勝者に「投票」するイメージ）、対戦カードのネットワークは向きなし・重み＝対戦回数とします。</p>
+  <p class="guide"><strong>読み方：</strong>下の図で、丸の色は地区（青＝東、橙＝西）、大きさはprestige（強い相手を倒すほど大きくなる中心性。PageRankと同じ考え方）、線の太さは対戦回数です。近くに描かれているチーム同士は対戦が多い関係にあります。</p>
+  __NETWORK_SVG__
+  <p class="note" id="net-note"></p>
+  <div class="table-wrap"><table class="data" id="net-tbl"></table></div>
+  <p class="note">正直な結論として、ネットワークで見ても新しい構造はあまり出てきませんでした。中心性は地力の順位とほぼ同じ情報を返し、コミュニティは地区構造を弱く反映する程度、三つ巴の頻度も「地力の全順序＋偶然」で説明できる範囲でした。つまりこのリーグでは、相性のような循環構造よりも、地力の序列と日程の偏りの方が支配的だ、ということです。それ自体が、Bradley-Terryのような「1次元の地力」で順位を語る分析の前提を支える結果でもあります。</p>
+</section>
+
 <section class="block" id="limits">
   <div class="sec-head">
     <p class="sec-kicker">LIMITS</p>
@@ -589,6 +676,55 @@ for (const r of byWin){
 }
 document.getElementById('tblfull').innerHTML = full + '</tbody>';
 
+/* ===== バックテスト ===== */
+const BT = __BACKTEST__;
+(function(){
+  const order = ['margin','bt','elo','winpct','dwl','home','coin'];
+  let t = `<caption>手法別の勝敗予想の成績（ホールドアウト＝前半8割で学習し後半2割を予測／逐次評価＝直前までの情報で1試合ずつ予測）</caption>
+<thead><tr><th scope="col">手法</th><th scope="col">ホールドアウト正解率</th><th scope="col">log loss</th><th scope="col">Brier</th>
+<th scope="col">逐次評価正解率</th><th scope="col">log loss</th><th scope="col">Brier</th></tr></thead><tbody>`;
+  for (const k of order){
+    const h = BT.holdout[k], r = BT.rolling[k];
+    t += `<tr><td class="team">${h.label}</td>
+    <td>${(h.accuracy*100).toFixed(1)}%</td><td>${h.log_loss.toFixed(3)}</td><td>${h.brier.toFixed(3)}</td>
+    <td>${(r.accuracy*100).toFixed(1)}%</td><td>${r.log_loss.toFixed(3)}</td><td>${r.brier.toFixed(3)}</td></tr>`;
+  }
+  document.getElementById('bt-tbl').innerHTML = t + '</tbody>';
+  const hm = BT.meta.holdout, rm = BT.meta.rolling;
+  document.getElementById('bt-note').textContent =
+   `ホールドアウト: 学習${hm.train_n}試合（〜${hm.train_until}）、評価${hm.test_n}試合（${hm.test_from}〜${hm.test_until}）。` +
+   `逐次評価: 初期学習${rm.initial_train_n}試合、評価${rm.test_n}試合。` +
+   `動的手法を評価期間中も更新した場合（ホールドアウト）: ` +
+   Object.values(BT.holdout_dynamic).map(r=>`${r.label} 正解率${(r.accuracy*100).toFixed(1)}%・log loss ${r.log_loss.toFixed(3)}`).join('、') + '。';
+})();
+
+/* ===== ネットワーク ===== */
+const NET = __NETWORK__;
+(function(){
+  const c = NET.centrality, com = NET.community, cy = NET.cycles, mt = NET.meetings;
+  document.getElementById('net-note').textContent =
+   `prestige（中心性）と地力βの順位相関は ρ=${c.prestige_vs_beta.toFixed(2)}、勝率とは ρ=${c.prestige_vs_winpct.toFixed(2)} で、` +
+   `中心性は地力順位とほぼ同じ情報を返します。媒介中心性（ネットワークの橋渡し役）は地力とほぼ無相関（ρ=${c.betweenness_vs_beta.toFixed(2)}）で、` +
+   `対戦カードの偏り（誰と多く当たったか）を反映する指標になっています。` +
+   `対戦回数のコミュニティ検出では${com.n_communities}つの塊が見つかりましたが、モジュラリティ Q=${com.modularity.toFixed(2)} と弱く、` +
+   `地区分割との一致度（ARI）も ${com.ari_vs_conf.toFixed(2)} にとどまります。地区内平均${mt.intra_mean.toFixed(2)}回・地区間平均${mt.inter_mean.toFixed(2)}回と` +
+   `対戦自体は地区内に偏っていますが、まだ未対戦の組み合わせが${mt.unmet}組（全${cy.total_pairs}組中）あり、構造はまだらです。` +
+   `三つ巴（AがBに勝ち越し、BがCに勝ち越し、CがAに勝ち越す循環）は、勝ち越しが決まった${cy.decisive}組中${cy.cyclic}組（${(cy.cyclic_rate*100).toFixed(1)}%）。` +
+   `地力βだけで結果を生成した場合の循環率は約${(cy.bt_sim_rate_mean*100).toFixed(1)}%で、実測とほぼ同じでした。` +
+   `つまり「相性」のような循環構造が特別に強い証拠はなく、偶然の範囲です。`;
+  const nodes = [...NET.nodes].sort((a,b)=>a.prestige_rank-b.prestige_rank);
+  let t = `<caption>チーム別のネットワーク指標（prestige順）</caption>
+<thead><tr><th scope="col">チーム</th><th scope="col">地区</th><th scope="col">prestige順位</th>
+<th scope="col">地力β</th><th scope="col">勝った相手</th><th scope="col">負けた相手</th>
+<th scope="col">媒介中心性</th><th scope="col">コミュニティ</th></tr></thead><tbody>`;
+  for (const nd of nodes){
+    t += `<tr><td class="team">${nd.short}</td><td>${nd.conf}</td><td>${nd.prestige_rank}</td>
+    <td>${nd.beta.toFixed(2)}</td><td>${nd.beat_n}</td><td>${nd.lost_n}</td>
+    <td>${nd.betweenness.toFixed(1)}</td><td>C${nd.community}</td></tr>`;
+  }
+  document.getElementById('net-tbl').innerHTML = t + '</tbody>';
+})();
+
 if (!window.Chart){
   document.getElementById('chartwarn').style.display = 'block';
 } else {
@@ -664,6 +800,27 @@ function lineChart(id, series, rankKey, label){
 }
 lineChart('dwl', D.dwl_series, 'dwl_rank', 'Dynamic win-lose score');
 lineChart('elo', D.elo_series, 'elo_rank', 'Eloレーティング');
+
+/* ===== バックテストのグラフ ===== */
+(function(){
+  const order = ['margin','bt','elo','winpct','dwl','home','coin'];
+  const labels = order.map(k=>BT.rolling[k].label);
+  new Chart(document.getElementById('bt-chart'), {type:'bar', data:{
+    labels,
+    datasets:[
+      {label:'逐次評価 正解率（%）', data:order.map(k=>BT.rolling[k].accuracy*100),
+       backgroundColor:'#4e79a7', yAxisID:'y'},
+      {label:'ホールドアウト 正解率（%）', data:order.map(k=>BT.holdout[k].accuracy*100),
+       backgroundColor:'#9db8d2', yAxisID:'y'},
+      {type:'line', label:'逐次評価 log loss（小さいほど良い）',
+       data:order.map(k=>BT.rolling[k].log_loss),
+       borderColor:'#D55E00', backgroundColor:'#D55E00', yAxisID:'y1', tension:0.2},
+    ]}, options:{responsive:true, maintainAspectRatio:false,
+    plugins:{title:{display:true,text:'手法別の勝敗予想の成績'}},
+    scales:{y:{min:40,max:85,title:{display:true,text:'正解率（%）'}},
+            y1:{position:'right',min:0.4,max:0.8,grid:{drawOnChartArea:false},
+                title:{display:true,text:'log loss'}}}}});
+})();
 
 /* ===== 今後の予想 ===== */
 const F = __FORECAST__;
@@ -741,7 +898,10 @@ document.getElementById('fc-tbl').innerHTML = fcTbl + '</tbody>';
 </script></body></html>
 """
 
+html = html.replace("__NETWORK_SVG__", network_svg(network))
 html = html.replace("__DATA__", json.dumps(data, ensure_ascii=False))
 html = html.replace("__FORECAST__", json.dumps(forecast, ensure_ascii=False))
+html = html.replace("__BACKTEST__", json.dumps(backtest, ensure_ascii=False))
+html = html.replace("__NETWORK__", json.dumps(network, ensure_ascii=False))
 open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(html)
 print("index.html written", len(html))

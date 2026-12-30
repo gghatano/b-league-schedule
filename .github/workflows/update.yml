@@ -1,0 +1,73 @@
+name: 試合結果の更新（PR作成）
+
+# DAZNまとめページから新しい試合結果を取り込み、再生成してPRを作る。
+# マージは人が行う（README/サイト考察文の日付・数字の見直しが必要なため）。
+# まずは手動トリガーのみ。運用が安定したら schedule を有効化する。
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   # 毎週月曜 09:00 JST（= 日曜 24:00 UTC）
+  #   - cron: "0 0 * * 1"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 依存関係のインストール
+        run: pip install -r requirements.txt
+
+      - name: 試合結果の取得と検証
+        run: python3 update.py
+
+      - name: 差分があるか確認
+        id: diff
+        run: |
+          if git diff --quiet -- games.csv; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "新しい試合結果はありませんでした。"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 再生成
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          python3 analyze.py
+          python3 forecast.py
+          python3 backtest.py
+          python3 network.py
+          python3 make_html.py
+          python3 make_methods.py
+
+      - name: PRを作成
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="update/$(date -u +%Y%m%d-%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add -A
+          git commit -m "試合結果の更新と再生成（自動）"
+          git push origin "$BRANCH"
+          gh pr create \
+            --title "試合結果の更新（自動）" \
+            --body "DAZNまとめページから新しい試合結果を取り込み、再生成しました。
+
+          マージ前に確認してください:
+          - [ ] games.csv の差分（新規試合のみ・既存スコア改変なし）
+          - [ ] README とサイト考察文の日付・試合数・数字の見直し
+          - [ ] サイト表示の確認" \
+            --base main --head "$BRANCH"
