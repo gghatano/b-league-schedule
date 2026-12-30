@@ -17,6 +17,7 @@ python3 analyze.py
 python3 forecast.py
 python3 backtest.py
 python3 network.py
+python3 past_seasons.py
 python3 make_html.py
 python3 make_methods.py
 echo

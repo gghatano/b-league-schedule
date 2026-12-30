@@ -3,6 +3,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>方法1: 素の勝率｜Bリーグ日程の恵まれ度分析</title>
 <meta name="description" content="公式順位そのもの。「誰に勝ったか」を見ない出発点。B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析で使った手法の解説。">
+<script>
+window.MathJax = {tex:{inlineMath:[['\(','\)']],displayMath:[['\[','\]']]},
+  chtml:{matchFontHeight:false}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <style>
 :root{--bg:#f6f8fa;--surface:#fff;--surface2:#eef3f7;--text:#1c2733;
 --muted:#5a6b7a;--border:#dbe4ec;--accent:#0b4f7c;--accent-soft:#dbe9f6;
@@ -34,8 +39,8 @@ h2{font-size:20px;margin:34px 0 10px;border-bottom:2px solid var(--accent-soft);
 padding-bottom:6px}
 h3{font-size:16.5px;margin:22px 0 6px}
 .formula{background:var(--surface2);border-radius:10px;padding:12px 18px;
-font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;
-overflow-x:auto;white-space:nowrap}
+overflow-x:auto}
+mjx-container{color:var(--text);overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .callout{background:var(--surface2);border-left:4px solid var(--accent);
 border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
 .note{font-size:14px;color:var(--muted)}
@@ -70,12 +75,12 @@ a{color:var(--accent)}
 「日程の偏りが順位をどれだけ動かしているか」の目安になるからです。</p>
 
 <h2>数式と意味</h2>
-<p class="formula">勝率 = 勝ち星 ÷ 消化試合数</p>
+<p class="formula">\[\text{勝率}=\frac{\text{勝ち星}}{\text{消化試合数}}\]</p>
 <p>勝率を「次の試合の勝つ確率」の予想に使う場合は、勝率差を
 ロジスティック関数で変換します。変換の傾きは、実施済み試合の
 「試合直前までの累積勝率差」と実際の勝敗から推定しました
 （予想セクションで使用）。</p>
-<p class="formula">P(ホーム勝ち) = sigmoid(a × (勝率_ホーム − 勝率_アウェー) + c)</p>
+<p class="formula">\[P(\text{ホーム勝ち})=\sigma\bigl(a\,(\text{勝率}_{\text{ホーム}}-\text{勝率}_{\text{アウェー}})+c\bigr)\]</p>
 
 <h2>パラメータの決め方</h2>
 <p>勝率そのものにパラメータはありません。予想用の変換係数 a, c は

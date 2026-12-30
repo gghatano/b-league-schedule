@@ -3,6 +3,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>方法4: 勝ち星の分解（地力・日程・運）｜Bリーグ日程の恵まれ度分析</title>
 <meta name="description" content="この分析の中心。「日程のおかげは何勝分？」に答える。B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析で使った手法の解説。">
+<script>
+window.MathJax = {tex:{inlineMath:[['\(','\)']],displayMath:[['\[','\]']]},
+  chtml:{matchFontHeight:false}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <style>
 :root{--bg:#f6f8fa;--surface:#fff;--surface2:#eef3f7;--text:#1c2733;
 --muted:#5a6b7a;--border:#dbe4ec;--accent:#0b4f7c;--accent-soft:#dbe9f6;
@@ -34,8 +39,8 @@ h2{font-size:20px;margin:34px 0 10px;border-bottom:2px solid var(--accent-soft);
 padding-bottom:6px}
 h3{font-size:16.5px;margin:22px 0 6px}
 .formula{background:var(--surface2);border-radius:10px;padding:12px 18px;
-font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;
-overflow-x:auto;white-space:nowrap}
+overflow-x:auto}
+mjx-container{color:var(--text);overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .callout{background:var(--surface2);border-left:4px solid var(--accent);
 border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
 .note{font-size:14px;color:var(--muted)}
@@ -79,9 +84,9 @@ a{color:var(--accent)}
 </table>
 
 <h2>数式と意味</h2>
-<p class="formula">地力分 = 試合数 × ½[Φ((μ+h)/σ) + Φ((μ−h)/σ)]</p>
-<p class="formula">日程分 = 実際の対戦カードでの期待勝ち星 − 地力分</p>
-<p class="formula">運分 = 実際の勝ち星 − 実際の対戦カードでの期待勝ち星</p>
+<p class="formula">\[\text{地力分}=\text{試合数}\times\tfrac12\left[\Phi\!\left(\frac{\mu+h}{\sigma}\right)+\Phi\!\left(\frac{\mu-h}{\sigma}\right)\right]\]</p>
+<p class="formula">\[\text{日程分}=\text{実際の対戦カードでの期待勝ち星}-\text{地力分}\]</p>
+<p class="formula">\[\text{運分}=\text{実際の勝ち星}-\text{実際の対戦カードでの期待勝ち星}\]</p>
 <p>期待勝ち星は得失点差モデル（方法3）から変換した勝率の合計です。
 地力分＋日程分＋運分＝実際の勝ち星、が恒等的に成り立つように
 作ってあります。</p>

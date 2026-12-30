@@ -217,6 +217,15 @@ Bradley-Terry が「シーズン全体を一括で見て平均的な地力を出
 
 ---
 
+
+## 過去シーズン（2025-26 / 2024-25）でも同じ分析
+
+公式 bleague.jp の日程・結果ページから過去2シーズンの全試合を取得し（2025-26: 780試合、2024-25: 719試合。公式最終順位表と全チーム完全一致を検証済み）、同じ得失点差モデルで最終順位と推定順位の違い・日程分を計算しました（詳細は `past_seasons_memo.md` とサイトの「過去シーズン」節）。
+
+- **2025-26は最終順位でも日程分が平均0.86勝・最大2.22勝残りました。**「追加対戦相手」を任意に選ぶ方式だったため、対戦相手の当たり外れが最後まで順位に残る構造です。宇都宮は全体2位（東地区1位）でしたが推定7位・日程分−1.72勝（きつい日程の中で勝っていた側）、越谷は日程分+1.63勝の追い風がありました。
+- **2024-25（24チーム・3地区）は平均0.71勝・最大1.31勝**で、順位の乖離も最大3つ程度と小さめでした。
+- チーム構成はシーズンで異なるため、シーズンをまたいだ地力の直接比較はしていません。
+
 ## データと再現方法
 
 - 出典: DAZN「B.LEAGUE PREMIER 2026-27｜日程・放送予定・出場チーム・開始時間・試合結果・順位表」
@@ -226,10 +235,11 @@ Bradley-Terry が「シーズン全体を一括で見て平均的な地力を出
 ```bash
 pip install -r requirements.txt
 python3 analyze.py && python3 forecast.py && python3 backtest.py \
-    && python3 network.py && python3 make_html.py && python3 make_methods.py
+    && python3 network.py && python3 past_seasons.py \
+    && python3 make_html.py && python3 make_methods.py
 ```
 
-`analyze.py` が推定と分解を行って `results.json` / `results.csv` を出力し、`forecast.py` が残りシーズンのシミュレーション、`backtest.py` が手法のバックテスト、`network.py` が勝敗ネットワーク分析を行い、`make_html.py` が可視化 `index.html`、`make_methods.py` が手法解説ページ `methods/*.html` を生成します（グラフ描画に Chart.js をCDN参照）。
+`analyze.py` が推定と分解を行って `results.json` / `results.csv` を出力し、`forecast.py` が残りシーズンのシミュレーション、`backtest.py` が手法のバックテスト、`network.py` が勝敗ネットワーク分析を行い、`make_html.py` が可視化 `index.html`、`past_seasons.py` が過去シーズン分析、`make_html.py` が可視化 `index.html`（数式は MathJax、グラフは Chart.js をCDN参照）、`make_methods.py` が手法解説ページ `methods/*.html` を生成します。
 
 ### 試合結果の更新方法
 
@@ -343,3 +353,14 @@ BT・点差モデルは全試合を同時に見て「シーズンを通した平
 - ノード配置図は力学モデル（Fruchterman-Reingold風、自前実装・決定的）で座標を計算し、SVGとして静的生成。配置自体に統計的意味はなく、対戦の多さによる近さの目安。
 
 </details>
+
+## 参考文献
+
+1. Bradley, R. A. & Terry, M. E. (1952). Rank analysis of incomplete block designs: I. The method of paired comparisons. *Biometrika*, 39(3/4), 324–345.
+2. Elo, A. E. (1978). *The Rating of Chessplayers, Past and Present*. Arco.
+3. Motegi, S. & Masuda, N. (2012). A network-based dynamical ranking system for competitive sports. *Scientific Reports*, 2, 904. doi:10.1038/srep00904
+4. Park, J. & Newman, M. E. J. (2005). A network-based ranking system for US college football. *Journal of Statistical Mechanics*, 2005(10), P10014.
+5. Page, L., Brin, S., Motwani, R. & Winograd, T. (1999). The PageRank citation ranking: Bringing order to the web. Stanford InfoLab Technical Report.
+6. Blondel, V. D., Guillaume, J.-L., Lambiotte, R. & Lefebvre, E. (2008). Fast unfolding of communities in large networks. *Journal of Statistical Mechanics*, 2008(10), P10008.（Louvain法）
+7. B.LEAGUE「リーグ戦試合実施要項」第9条（チャンピオンシップ進出枠）。
+8. データ出典: DAZN「B.LEAGUE PREMIER 2026-27｜日程・放送予定・出場チーム・開始時間・試合結果・順位表」。

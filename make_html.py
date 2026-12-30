@@ -12,6 +12,7 @@ data = json.load(open(os.path.join(HERE, "results.json"), encoding="utf-8"))
 forecast = json.load(open(os.path.join(HERE, "forecast.json"), encoding="utf-8"))
 backtest = json.load(open(os.path.join(HERE, "backtest.json"), encoding="utf-8"))
 network = json.load(open(os.path.join(HERE, "network.json"), encoding="utf-8"))
+past = json.load(open(os.path.join(HERE, "past_seasons.json"), encoding="utf-8"))
 
 
 def network_svg(net, size=720):
@@ -62,6 +63,11 @@ html = """<!DOCTYPE html>
 <meta property="og:description" content="日程の楽さで順位が嵩上げされていないかを7つの方法で確かめる。2026年12月27日時点、344試合。">
 <meta property="og:type" content="article">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+window.MathJax = {tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},
+  chtml:{matchFontHeight:false}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <style>
 :root{
   --bg:#f6f8fa; --surface:#ffffff; --surface2:#eef3f7;
@@ -236,6 +242,24 @@ details.full-table summary{cursor:pointer;font-weight:700;color:var(--accent);pa
   border-radius:999px;padding:6px 14px}
 .method-switch button:hover{color:var(--text)}
 .method-switch button.active{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+
+/* ===== 冒頭: 順位補正・CS ===== */
+mjx-container{color:var(--text);overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.lead-line{font-size:17px;font-weight:700;line-height:1.7;margin:0 0 18px;max-width:48em}
+table.data td.rankdiff{font-weight:800}
+table.data tr.cs-now td{background:var(--green-soft)}
+table.data tr.cs-now td.team{box-shadow:inset 4px 0 0 #2e9e57}
+table.data tr.cs-line td{border-bottom:3px solid var(--accent)}
+.cs-badge{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;
+  padding:1px 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.cs-badge.east{background:var(--blue-soft);color:var(--blue)}
+.cs-badge.west{background:var(--orange-soft);color:var(--orange)}
+.cs-badge.wild{background:var(--purple-soft);color:var(--purple)}
+.prob-bar{display:inline-block;vertical-align:middle;width:110px;height:10px;border-radius:5px;
+  background:var(--surface2);overflow:hidden;margin-right:8px}
+.prob-bar i{display:block;height:100%;background:var(--accent)}
+.refs{margin:0;padding-left:1.4em;font-size:14.5px}
+.refs li{margin-bottom:8px}
 footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;line-height:1.9}
 </style></head><body>
 
@@ -243,6 +267,8 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
   <div class="header-inner">
     <a class="site-title" href="#top">Bリーグ日程の恵まれ度分析<small>B.LEAGUE PREMIER 2026-27</small></a>
     <nav class="topnav" aria-label="セクションナビゲーション">
+      <a href="#adjusted" data-spy="adjusted">順位の補正</a>
+      <a href="#cs-prob" data-spy="cs-prob">CS進出確率</a>
       <a href="#conclusion" data-spy="conclusion">結論</a>
       <a href="#why" data-spy="why">なぜ調べたか</a>
       <a href="#methods" data-spy="methods">7つの方法</a>
@@ -250,7 +276,9 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
       <a href="#forecast" data-spy="forecast">今後の予想</a>
       <a href="#backtest" data-spy="backtest">バックテスト</a>
       <a href="#network" data-spy="network">ネットワーク</a>
+      <a href="#past" data-spy="past">過去シーズン</a>
       <a href="#limits" data-spy="limits">限界と補足</a>
+      <a href="#references" data-spy="references">参考文献</a>
     </nav>
     <a class="gh-link" href="https://github.com/gghatano/b-league-schedule">GitHub</a>
   </div>
@@ -261,6 +289,8 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
   <nav class="toc" aria-label="目次">
     <h2>目次</h2>
     <ol>
+      <li><a href="#adjusted" data-spy="adjusted">今の順位と推定順位</a></li>
+      <li><a href="#cs-prob" data-spy="cs-prob">CS進出確率ランキング</a></li>
       <li><a href="#conclusion" data-spy="conclusion">結論を先に</a></li>
       <li><a href="#why" data-spy="why">なぜ調べたか</a></li>
       <li><a href="#methods" data-spy="methods">使った7つの方法</a></li>
@@ -273,7 +303,9 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
       <li><a href="#forecast" data-spy="forecast">今後の予想</a></li>
       <li><a href="#backtest" data-spy="backtest">どの手法が一番当たるか</a></li>
       <li><a href="#network" data-spy="network">勝敗ネットワーク</a></li>
+      <li><a href="#past" data-spy="past">過去シーズンでも</a></li>
       <li><a href="#limits" data-spy="limits">限界と注意</a></li>
+      <li><a href="#references" data-spy="references">参考文献</a></li>
       <li><a href="methods/index.html">手法解説ページ</a></li>
     </ol>
   </nav>
@@ -287,6 +319,29 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
   <p class="dateline">2026年12月27日時点｜344／780試合</p>
   <p class="lead">シーズンの途中では、各チームの対戦相手がそろっていません。強い相手ばかりと当たってきたチームは実力より順位が低く見え、弱い相手ばかりと当たってきたチームは高く見えます。ホーム試合の多さや消化試合数の違いも効きます。このサイトでは、2026年12月27日時点の344試合を使って、「日程の影響を差し引いた地力の順位」「勝ち星のうち何勝分が日程のおかげか」「残り日程は誰に楽か」「いま勢いがあるのは誰か」を、統計の手法を変えながら確かめます。</p>
 </div>
+
+
+<section class="block" id="adjusted">
+  <div class="sec-head">
+    <p class="sec-kicker">ADJUSTED STANDINGS</p>
+    <h2>今の順位と、日程を補正した推定順位</h2>
+  </div>
+  <p class="lead-line">対戦相手の強さとホーム／アウェーの偏りという「日程の優劣」を加味した強さ推定モデル（得失点差モデル）で、順位を補正しました。</p>
+  <p class="guide"><strong>読み方：</strong>「現在の順位」は勝率による全体順位、「推定順位」は日程の優劣を差し引いた地力の順位です。推定には、バックテストで最も勝敗予想が当たった得失点差モデル（<a href="#backtest">検証はこちら</a>）を使っています。順位差が▲（青）なら「きつい日程なのに勝っている＝実力は順位以上」、▼（橙）なら「楽な日程で順位が嵩上げされている可能性」です。緑の行は、現在の順位でチャンピオンシップ（CS）圏内に入っているチームです。</p>
+  <div class="table-wrap"><table class="data" id="adj-tbl">__ADJ_TABLE__</table></div>
+  <p class="note">日程分は「平均的な日程だった場合と比べて、実際の日程で何勝得したか」（方法4の分解）。詳しい根拠は<a href="#sec1">結果1</a>と<a href="#sec2">結果2</a>にあります。</p>
+</section>
+
+<section class="block" id="cs-prob">
+  <div class="sec-head">
+    <p class="sec-kicker">CHAMPIONSHIP PROBABILITY</p>
+    <h2>CS進出確率ランキング</h2>
+    <p class="method">残り436試合を10,000回シミュレーション（得失点差モデル。他手法の比較は<a href="#forecast">今後の予想</a>）</p>
+  </div>
+  <p class="guide"><strong>読み方：</strong>CS進出は各地区上位3チーム＋ワイルドカード2チームの計8枠です。バッジは<strong>現在の順位</strong>でのCS圏内（<span class="cs-badge east">東3位以内</span><span class="cs-badge west">西3位以内</span><span class="cs-badge wild">ワイルドカード</span>）を示し、太い線の上が<strong>進出確率の上位8チーム</strong>です。バッジがあるのに線の下にいるチーム（京都）は、現在の圏内から落ちる見込みが高いチームです。</p>
+  <div class="table-wrap"><table class="data" id="cs-tbl">__CS_TABLE__</table></div>
+  <p class="note">確率は「いま推定した地力が残りシーズンも続く」前提のシミュレーション結果です。怪我・移籍・勢いの変化は含みません。同率は等確率で処理する近似です。</p>
+</section>
 
 <section class="block" id="conclusion">
   <div class="sec-head">
@@ -371,7 +426,7 @@ html += """
       <summary><span class="method-num">方法 2</span><span class="method-name">Bradley-Terry</span><span class="method-tagline">「強い相手に勝つほど価値が高い」を数式にしたもの</span><span class="method-toggle"></span></summary>
       <div class="method-body">
         <p>各チームに「地力」を表す数値 β（ベータ）を持たせて、勝つ確率を次のように置きます。意味はシンプルで、<strong>地力の差が大きいほど勝ちやすく、差がゼロなら五分五分</strong>。ホームチームには少しだけ上乗せ（ホーム補正）があります。</p>
-        <p class="formula">P(AがBに勝つ) = 1 / (1 + exp(−(β_A − β_B + ホーム補正)))</p>
+        <p class="formula">\\[P(A\\text{が}B\\text{に勝つ})=\\frac{1}{1+\\exp\\{-(\\beta_A-\\beta_B+h)\\}}\\]</p>
         <p>β は最初から分かっているわけではないので、実際の全344試合の結果にいちばんよく合う β の組み合わせをコンピュータで探します（最尤推定といいます）。強い相手に勝った試合は「地力が高いはずだ」という証拠として強く効き、弱い相手への勝利はあまり効きません。こうして、対戦相手の偏りを自動的に差し引いた地力ランキングが得られます。</p>
         <div class="know-grid">
           <div class="know"><strong>分かること</strong><p>日程を補正した平均的な強さ。勝率順位との差が「日程による嵩上げ／目減り」の目安になります。</p></div>
@@ -385,7 +440,7 @@ html += """
       <summary><span class="method-num">方法 3</span><span class="method-name">得失点差モデル</span><span class="method-tagline">点差まで使うと地力が早く分かる</span><span class="method-toggle"></span></summary>
       <div class="method-body">
         <p>「勝った／負けた」だけでなく「何点差だったか」も情報です。30点差で勝ち続けるチームと、1点差で勝ち続けるチームでは、前者の方が地力が高いはずです。そこで試合の点差を次のように置いて、μ（ミュー、「平均的な相手に何点差をつけられるか」）を推定します。μ が分かれば勝つ確率にも換算できます。</p>
-        <p class="formula">点差 = μ_ホーム − μ_アウェー + ホーム補正 + 誤差</p>
+        <p class="formula">\\[\\text{点差}=\\mu_{\\text{ホーム}}-\\mu_{\\text{アウェー}}+h_{\\text{pts}}+\\varepsilon,\\qquad \\varepsilon\\sim N(0,\\sigma^2)\\]</p>
         <div class="know-grid">
           <div class="know"><strong>分かること</strong><p>勝敗だけより情報量が多いので、少ない試合数でも地力が安定して推定できます。「接戦を拾って勝ち星だけ嵩んでいる」チームも見つけられます。</p></div>
           <div class="know"><strong>分からないこと</strong><p>試合終盤の消化試合（ガベージタイム）や主力温存で点差が実力を反映しない試合には弱いです。</p></div>
@@ -437,7 +492,7 @@ html += """
       <summary><span class="method-num">方法 7</span><span class="method-name">Elo</span><span class="method-tagline">格上を倒すと大きく上がるレーティング</span><span class="method-toggle"></span></summary>
       <div class="method-body">
         <p>チェスで使われてきた古典的なレーティングで、スポーツ分析でも広く使われます。全チーム1500点からスタートし、試合ごとに次の式で更新します。予想勝率はレーティング差から計算します。<strong>格上を倒すと大きく上がり、格下に負けると大きく下がる</strong>のが特徴です。ホームチームには43点の上乗せをして予想します（この値は方法2の推定から換算し、手法間で揃えました）。</p>
-        <p class="formula">新レーティング = 旧レーティング ＋ 20 ×（実際の結果 − 予想勝率）</p>
+        <p class="formula">\\[R^{\\text{new}}=R^{\\text{old}}+K\\,(S-E),\\qquad K=20\\]</p>
         <div class="know-grid">
           <div class="know"><strong>分かること</strong><p>Bradley-Terry と同じ確率の考え方なので解釈が一貫しつつ、試合順も少し反映します。「平均的な地力」と「直近の勢い」の中間くらいの見方です。</p></div>
           <div class="know"><strong>分からないこと</strong><p>序盤は全チーム1500点スタートの仮定の影響が残ります。更新の大きさ（K=20）の選び方で直近重視の度合いが変わります。</p></div>
@@ -579,6 +634,19 @@ html += """
   <p class="note">正直な結論として、ネットワークで見ても新しい構造はあまり出てきませんでした。中心性は地力の順位とほぼ同じ情報を返し、コミュニティは地区構造を弱く反映する程度、三つ巴の頻度も「地力の全順序＋偶然」で説明できる範囲でした。つまりこのリーグでは、相性のような循環構造よりも、地力の序列と日程の偏りの方が支配的だ、ということです。それ自体が、Bradley-Terryのような「1次元の地力」で順位を語る分析の前提を支える結果でもあります。</p>
 </section>
 
+
+<section class="block" id="past">
+  <div class="sec-head">
+    <p class="sec-kicker">PAST SEASONS</p>
+    <h2>昨年・一昨年でも同じ分析をしてみる</h2>
+    <p class="method">2025-26（780試合）／2024-25（719試合）。出典は公式 bleague.jp の日程・結果ページで、公式最終順位表と全チームの勝敗・得失点差が完全一致することを検証済み</p>
+  </div>
+  <p>今季と同じ得失点差モデルで、過去2シーズンの<strong>最終順位と推定順位の違い</strong>、そして日程分を計算しました。シーズンを戦い切れば日程の偏りは消えるはず——と思いきや、<strong>2025-26は最終順位でも日程分が平均0.86勝、最大2.22勝残っていました</strong>。2025-26は「追加対戦相手」を任意に選ぶ方式（自地区4クラブ・他地区1クラブと追加の2回戦）だったため、対戦相手の当たり外れが最後まで順位に残る構造です。2024-25（3地区制）は平均0.71勝・最大1.31勝で、やや小さめでした。</p>
+  <p class="guide"><strong>読み方：</strong>今季の冒頭の表と同じ形式です。「最終順位」は勝率順、「推定順位」は日程を差し引いた地力順。たとえば2025-26の宇都宮は東地区1位（全体2位）でしたが推定7位で、日程分は−1.72勝（きつい日程の中で勝っていた側）です。逆に越谷は日程分+1.63勝の追い風がありました。</p>
+  __PAST_TABLES__
+  <p class="note">チーム構成はシーズンで違います（2024-25は24チーム3地区、2025-26は26チーム2地区、2026-27 PREMIERはライセンス審査で入れ替えあり）。シーズンをまたいだ地力の直接比較はしていません。2024-25は中止・不成立の1試合（滋賀vs三遠）があるため719試合です。</p>
+</section>
+
 <section class="block" id="limits">
   <div class="sec-head">
     <p class="sec-kicker">LIMITS</p>
@@ -590,6 +658,25 @@ html += """
     <li>データのカットオフは2026年12月27日です（出典ページの表で12月30日の試合が未実施扱いだったため、その分は残り日程に入っています）。</li>
     <li>手法の詳しい解説と数式、データと再現方法は <a href="https://github.com/gghatano/b-league-schedule">リポジトリのREADME</a> にあります。</li>
   </ul>
+</section>
+
+
+<section class="block" id="references">
+  <div class="sec-head">
+    <p class="sec-kicker">REFERENCES</p>
+    <h2>参考文献</h2>
+  </div>
+  <ol class="refs">
+    <li>Bradley, R. A. &amp; Terry, M. E. (1952). Rank analysis of incomplete block designs: I. The method of paired comparisons. <em>Biometrika</em>, 39(3/4), 324–345.</li>
+    <li>Elo, A. E. (1978). <em>The Rating of Chessplayers, Past and Present</em>. Arco.</li>
+    <li>Motegi, S. &amp; Masuda, N. (2012). A network-based dynamical ranking system for competitive sports. <em>Scientific Reports</em>, 2, 904. <a href="https://doi.org/10.1038/srep00904">doi:10.1038/srep00904</a></li>
+    <li>Park, J. &amp; Newman, M. E. J. (2005). A network-based ranking system for US college football. <em>Journal of Statistical Mechanics</em>, 2005(10), P10014.</li>
+    <li>Page, L., Brin, S., Motwani, R. &amp; Winograd, T. (1999). The PageRank citation ranking: Bringing order to the web. Stanford InfoLab Technical Report.</li>
+    <li>Blondel, V. D., Guillaume, J.-L., Lambiotte, R. &amp; Lefebvre, E. (2008). Fast unfolding of communities in large networks. <em>Journal of Statistical Mechanics</em>, 2008(10), P10008.（Louvain法）</li>
+    <li>B.LEAGUE「リーグ戦試合実施要項」第9条（チャンピオンシップ進出枠：各地区上位3クラブ＋ワイルドカード2クラブ）。</li>
+    <li>データ出典: DAZN「B.LEAGUE PREMIER 2026-27｜日程・放送予定・出場チーム・開始時間・試合結果・順位表」。</li>
+  </ol>
+  <p class="note">各手法の解説ページ（<a href="methods/index.html">methods/</a>）にも、手法ごとの参考文献を載せています。</p>
 </section>
 
 <footer>
@@ -898,6 +985,118 @@ document.getElementById('fc-tbl').innerHTML = fcTbl + '</tbody>';
 </script></body></html>
 """
 
+def cs_frame(teams):
+    """現在の勝率によるCS圏内: 東上位3・西上位3・ワイルドカード2。"""
+    frame = {}
+    for conf, kind in (("東", "east"), ("西", "west")):
+        ranked = sorted((t for t in teams if t["conf"] == conf),
+                        key=lambda t: -t["winpct"])
+        for t in ranked[:3]:
+            frame[t["short"]] = (kind, f"{conf}3位以内")
+    rest = sorted((t for t in teams if t["short"] not in frame),
+                  key=lambda t: -t["winpct"])
+    for t in rest[:2]:
+        frame[t["short"]] = ("wild", "ワイルドカード")
+    return frame
+
+
+def adj_table():
+    teams = data["teams"]
+    frame = cs_frame(teams)
+    rows = ['<caption>現在の順位（勝率）と推定順位（得失点差モデルによる地力）の比較。推定順位順</caption>'
+            '<thead><tr><th scope="col">チーム</th><th scope="col">地区</th>'
+            '<th scope="col">現在の順位</th><th scope="col">勝敗</th>'
+            '<th scope="col">推定順位</th><th scope="col">順位差</th>'
+            '<th scope="col">日程分（勝）</th></tr></thead><tbody>']
+    for t in sorted(teams, key=lambda x: x["mu_rank"]):
+        diff = t["winpct_rank"] - t["mu_rank"]
+        if diff > 0:
+            d = f'<td class="rankdiff up">▲{diff}</td>'
+        elif diff < 0:
+            d = f'<td class="rankdiff down">▼{-diff}</td>'
+        else:
+            d = '<td class="rankdiff">±0</td>'
+        badge = ""
+        cls = ""
+        if t["short"] in frame:
+            kind, label = frame[t["short"]]
+            badge = f'<span class="cs-badge {kind}">{label}</span>'
+            cls = ' class="cs-now"'
+        rows.append(
+            f'<tr{cls}><td class="team">{t["short"]}{badge}</td><td>{t["conf"]}</td>'
+            f'<td>{t["winpct_rank"]}位</td><td>{t["wins"]}勝{t["losses"]}敗</td>'
+            f'<td><strong>{t["mu_rank"]}位</strong></td>{d}'
+            f'<td>{t["sched_wins"]:+.2f}</td></tr>')
+    rows.append('</tbody>')
+    return "".join(rows)
+
+
+def cs_table():
+    teams = data["teams"]
+    frame = cs_frame(teams)
+    fc = {t["short"]: t["by_method"]["margin"] for t in forecast["teams"]}
+    ranked = sorted(teams, key=lambda t: -fc[t["short"]]["playoff_prob"])
+    rows = ['<caption>CS進出確率ランキング（得失点差モデル、10,000回シミュレーション）。'
+            '緑の行は現在の順位でのCS圏内、太線の上が確率上位8チーム</caption>'
+            '<thead><tr><th scope="col">チーム</th><th scope="col">地区</th>'
+            '<th scope="col">現在の順位</th><th scope="col">推定順位</th>'
+            '<th scope="col">CS進出確率</th><th scope="col">地区優勝確率</th>'
+            '<th scope="col">最終勝ち星（期待値）</th></tr></thead><tbody>']
+    for i, t in enumerate(ranked):
+        v = fc[t["short"]]
+        badge = ""
+        classes = []
+        if t["short"] in frame:
+            kind, label = frame[t["short"]]
+            badge = f'<span class="cs-badge {kind}">{label}</span>'
+            classes.append("cs-now")
+        if i == 7:
+            classes.append("cs-line")
+        cls = f' class="{" ".join(classes)}"' if classes else ""
+        pct = v["playoff_prob"] * 100
+        rows.append(
+            f'<tr{cls}><td class="team">{t["short"]}{badge}</td><td>{t["conf"]}</td>'
+            f'<td>{t["winpct_rank"]}位</td><td>{t["mu_rank"]}位</td>'
+            f'<td><span class="prob-bar"><i style="width:{pct:.1f}%"></i></span>{pct:.1f}%</td>'
+            f'<td>{v["champ_prob"]*100:.1f}%</td><td>{v["exp_final"]:.1f}勝</td></tr>')
+    rows.append('</tbody>')
+    return "".join(rows)
+
+
+def past_tables():
+    out = []
+    for season in past["seasons"]:
+        teams = season["full"]["teams"]
+        rows = [f'<h3 style="margin:24px 0 8px">{season["label"]}シーズン'
+                f'（{season["note"]}、{season["games"]}試合）</h3>'
+                '<div class="table-wrap"><table class="data">'
+                f'<caption>{season["label"]} 最終順位（勝率）と推定順位（得失点差モデル）の比較。推定順位順</caption>'
+                '<thead><tr><th scope="col">チーム</th>'
+                '<th scope="col">最終順位</th><th scope="col">勝敗</th>'
+                '<th scope="col">推定順位</th><th scope="col">順位差</th>'
+                '<th scope="col">日程分（勝）</th><th scope="col">運分（勝）</th>'
+                '</tr></thead><tbody>']
+        for t in sorted(teams, key=lambda x: x["mu_rank"]):
+            diff = t["winpct_rank"] - t["mu_rank"]
+            if diff > 0:
+                d = f'<td class="rankdiff up">▲{diff}</td>'
+            elif diff < 0:
+                d = f'<td class="rankdiff down">▼{-diff}</td>'
+            else:
+                d = '<td class="rankdiff">±0</td>'
+            rows.append(
+                f'<tr><td class="team">{t["short"]}</td>'
+                f'<td>{t["winpct_rank"]}位</td><td>{t["wins"]}勝{t["losses"]}敗</td>'
+                f'<td><strong>{t["mu_rank"]}位</strong></td>{d}'
+                f'<td>{t["sched_wins"]:+.2f}</td><td>{t["luck_wins"]:+.2f}</td></tr>')
+        rows.append('</tbody></table></div>')
+        out.append("".join(rows))
+    return "".join(out)
+
+
+html = html.replace("__PAST_TABLES__", past_tables())
+html = html.replace("__ADJ_TABLE__", adj_table())
+html = html.replace("__CS_TABLE__", cs_table())
 html = html.replace("__NETWORK_SVG__", network_svg(network))
 html = html.replace("__DATA__", json.dumps(data, ensure_ascii=False))
 html = html.replace("__FORECAST__", json.dumps(forecast, ensure_ascii=False))

@@ -3,6 +3,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>方法3: 得失点差モデル｜Bリーグ日程の恵まれ度分析</title>
 <meta name="description" content="点差まで使うと地力が早く分かる。B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析で使った手法の解説。">
+<script>
+window.MathJax = {tex:{inlineMath:[['\(','\)']],displayMath:[['\[','\]']]},
+  chtml:{matchFontHeight:false}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <style>
 :root{--bg:#f6f8fa;--surface:#fff;--surface2:#eef3f7;--text:#1c2733;
 --muted:#5a6b7a;--border:#dbe4ec;--accent:#0b4f7c;--accent-soft:#dbe9f6;
@@ -34,8 +39,8 @@ h2{font-size:20px;margin:34px 0 10px;border-bottom:2px solid var(--accent-soft);
 padding-bottom:6px}
 h3{font-size:16.5px;margin:22px 0 6px}
 .formula{background:var(--surface2);border-radius:10px;padding:12px 18px;
-font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;
-overflow-x:auto;white-space:nowrap}
+overflow-x:auto}
+mjx-container{color:var(--text);overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .callout{background:var(--surface2);border-left:4px solid var(--accent);
 border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
 .note{font-size:14px;color:var(--muted)}
@@ -69,10 +74,10 @@ a{color:var(--accent)}
 推定します。</p>
 
 <h2>数式と意味</h2>
-<p class="formula">点差 = μ_ホーム − μ_アウェー + ホーム補正 + 誤差、誤差〜N(0, σ²)</p>
+<p class="formula">\[\text{点差}=\mu_{\text{ホーム}}-\mu_{\text{アウェー}}+h_{\text{pts}}+\varepsilon,\qquad \varepsilon\sim N(0,\sigma^2)\]</p>
 <p>μ の推定はリッジ回帰（弱い正則化つきの最小二乗法）で行います。
 μ が分かれば、勝つ確率は正規分布の累積分布関数 Φ を使って</p>
-<p class="formula">P(ホーム勝ち) = Φ((μ_ホーム − μ_アウェー + ホーム補正) / σ)</p>
+<p class="formula">\[P(\text{ホーム勝ち})=\Phi\!\left(\frac{\mu_{\text{ホーム}}-\mu_{\text{アウェー}}+h_{\text{pts}}}{\sigma}\right)\]</p>
 <p>と換算できます。σ は点差のばらつきで、σ が大きいほど
 「地力差があっても番狂わせが起きやすい」ことを意味します。</p>
 

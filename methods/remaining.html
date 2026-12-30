@@ -3,6 +3,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>方法5: 残り日程の難易度｜Bリーグ日程の恵まれ度分析</title>
 <meta name="description" content="後半戦の見通し。「いまの地力が続いたら」の目安。B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析で使った手法の解説。">
+<script>
+window.MathJax = {tex:{inlineMath:[['\(','\)']],displayMath:[['\[','\]']]},
+  chtml:{matchFontHeight:false}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <style>
 :root{--bg:#f6f8fa;--surface:#fff;--surface2:#eef3f7;--text:#1c2733;
 --muted:#5a6b7a;--border:#dbe4ec;--accent:#0b4f7c;--accent-soft:#dbe9f6;
@@ -34,8 +39,8 @@ h2{font-size:20px;margin:34px 0 10px;border-bottom:2px solid var(--accent-soft);
 padding-bottom:6px}
 h3{font-size:16.5px;margin:22px 0 6px}
 .formula{background:var(--surface2);border-radius:10px;padding:12px 18px;
-font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;
-overflow-x:auto;white-space:nowrap}
+overflow-x:auto}
+mjx-container{color:var(--text);overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .callout{background:var(--surface2);border-left:4px solid var(--accent);
 border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
 .note{font-size:14px;color:var(--muted)}
@@ -68,8 +73,8 @@ a{color:var(--accent)}
 待っていることが多く、順位変動の材料になります。</p>
 
 <h2>数式と意味</h2>
-<p class="formula">残り期待勝ち星 = Σ_残り試合 P(その試合に勝つ)</p>
-<p class="formula">最終予測 = 現在の勝ち星 + 残り期待勝ち星</p>
+<p class="formula">\[\text{残り期待勝ち星}=\sum_{\text{残り試合}} P(\text{その試合に勝つ})\]</p>
+<p class="formula">\[\text{最終予測}=\text{現在の勝ち星}+\text{残り期待勝ち星}\]</p>
 <p>勝率は得失点差モデル（方法3）から変換します。残り相手の強さは
 Bradley-Terryの β の平均で表します。</p>
 

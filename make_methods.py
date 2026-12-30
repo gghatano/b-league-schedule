@@ -50,8 +50,8 @@ h2{font-size:20px;margin:34px 0 10px;border-bottom:2px solid var(--accent-soft);
 padding-bottom:6px}
 h3{font-size:16.5px;margin:22px 0 6px}
 .formula{background:var(--surface2);border-radius:10px;padding:12px 18px;
-font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;
-overflow-x:auto;white-space:nowrap}
+overflow-x:auto}
+mjx-container{color:var(--text);overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .callout{background:var(--surface2);border-left:4px solid var(--accent);
 border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
 .note{font-size:14px;color:var(--muted)}
@@ -105,12 +105,12 @@ PAGES["winpct"] = dict(
 「日程の偏りが順位をどれだけ動かしているか」の目安になるからです。</p>
 
 <h2>数式と意味</h2>
-<p class="formula">勝率 = 勝ち星 ÷ 消化試合数</p>
+<p class="formula">\\[\\text{{勝率}}=\\frac{{\\text{{勝ち星}}}}{{\\text{{消化試合数}}}}\\]</p>
 <p>勝率を「次の試合の勝つ確率」の予想に使う場合は、勝率差を
 ロジスティック関数で変換します。変換の傾きは、実施済み試合の
 「試合直前までの累積勝率差」と実際の勝敗から推定しました
 （予想セクションで使用）。</p>
-<p class="formula">P(ホーム勝ち) = sigmoid(a × (勝率_ホーム − 勝率_アウェー) + c)</p>
+<p class="formula">\\[P(\\text{{ホーム勝ち}})=\\sigma\\bigl(a\\,(\\text{{勝率}}_{{\\text{{ホーム}}}}-\\text{{勝率}}_{{\\text{{アウェー}}}})+c\\bigr)\\]</p>
 
 <h2>パラメータの決め方</h2>
 <p>勝率そのものにパラメータはありません。予想用の変換係数 a, c は
@@ -151,7 +151,7 @@ PAGES["bradley-terry"] = dict(
 自動的に差し引いた地力ランキングが得られます。</p>
 
 <h2>数式と意味</h2>
-<p class="formula">P(AがBに勝つ) = 1 / (1 + exp(−(β_A − β_B + ホーム補正)))</p>
+<p class="formula">\\[P(A\\text{{が}}B\\text{{に勝つ}})=\\frac{{1}}{{1+\\exp\\{{-(\\beta_A-\\beta_B+h)\\}}}}\\]</p>
 <p>右辺はロジスティック関数（シグモイド）です。β の差が1.0なら
 勝率は約73%、差が2.0なら約88%になります。β の絶対値には意味がなく
 （全チームに同じ数を足しても確率は不変）、差だけが意味を持ちます。
@@ -219,10 +219,10 @@ PAGES["margin"] = dict(
 推定します。</p>
 
 <h2>数式と意味</h2>
-<p class="formula">点差 = μ_ホーム − μ_アウェー + ホーム補正 + 誤差、誤差〜N(0, σ²)</p>
+<p class="formula">\\[\\text{{点差}}=\\mu_{{\\text{{ホーム}}}}-\\mu_{{\\text{{アウェー}}}}+h_{{\\text{{pts}}}}+\\varepsilon,\\qquad \\varepsilon\\sim N(0,\\sigma^2)\\]</p>
 <p>μ の推定はリッジ回帰（弱い正則化つきの最小二乗法）で行います。
 μ が分かれば、勝つ確率は正規分布の累積分布関数 Φ を使って</p>
-<p class="formula">P(ホーム勝ち) = Φ((μ_ホーム − μ_アウェー + ホーム補正) / σ)</p>
+<p class="formula">\\[P(\\text{{ホーム勝ち}})=\\Phi\\!\\left(\\frac{{\\mu_{{\\text{{ホーム}}}}-\\mu_{{\\text{{アウェー}}}}+h_{{\\text{{pts}}}}}}{{\\sigma}}\\right)\\]</p>
 <p>と換算できます。σ は点差のばらつきで、σ が大きいほど
 「地力差があっても番狂わせが起きやすい」ことを意味します。</p>
 
@@ -280,9 +280,9 @@ PAGES["decomposition"] = dict(
 </table>
 
 <h2>数式と意味</h2>
-<p class="formula">地力分 = 試合数 × ½[Φ((μ+h)/σ) + Φ((μ−h)/σ)]</p>
-<p class="formula">日程分 = 実際の対戦カードでの期待勝ち星 − 地力分</p>
-<p class="formula">運分 = 実際の勝ち星 − 実際の対戦カードでの期待勝ち星</p>
+<p class="formula">\\[\\text{{地力分}}=\\text{{試合数}}\\times\\tfrac12\\left[\\Phi\\!\\left(\\frac{{\\mu+h}}{{\\sigma}}\\right)+\\Phi\\!\\left(\\frac{{\\mu-h}}{{\\sigma}}\\right)\\right]\\]</p>
+<p class="formula">\\[\\text{{日程分}}=\\text{{実際の対戦カードでの期待勝ち星}}-\\text{{地力分}}\\]</p>
+<p class="formula">\\[\\text{{運分}}=\\text{{実際の勝ち星}}-\\text{{実際の対戦カードでの期待勝ち星}}\\]</p>
 <p>期待勝ち星は得失点差モデル（方法3）から変換した勝率の合計です。
 地力分＋日程分＋運分＝実際の勝ち星、が恒等的に成り立つように
 作ってあります。</p>
@@ -324,8 +324,8 @@ PAGES["remaining"] = dict(
 待っていることが多く、順位変動の材料になります。</p>
 
 <h2>数式と意味</h2>
-<p class="formula">残り期待勝ち星 = Σ_残り試合 P(その試合に勝つ)</p>
-<p class="formula">最終予測 = 現在の勝ち星 + 残り期待勝ち星</p>
+<p class="formula">\\[\\text{{残り期待勝ち星}}=\\sum_{{\\text{{残り試合}}}} P(\\text{{その試合に勝つ}})\\]</p>
+<p class="formula">\\[\\text{{最終予測}}=\\text{{現在の勝ち星}}+\\text{{残り期待勝ち星}}\\]</p>
 <p>勝率は得失点差モデル（方法3）から変換します。残り相手の強さは
 Bradley-Terryの β の平均で表します。</p>
 
@@ -369,8 +369,8 @@ PAGES["dynamic-winlose"] = dict(
 
 <h2>数式と意味</h2>
 <p>勝者 i が敗者 j に勝つと（Δt は前の試合日からの日数）:</p>
-<p class="formula">全チーム: w, l ← w, l × exp(−β·Δt)</p>
-<p class="formula">w_i ← w_i + 1 + α·w_j ／ l_j ← l_j + 1 + α·l_i</p>
+<p class="formula">\\[\\text{{全チーム: }} w,\\,l \\leftarrow w,\\,l \\times \\exp(-\\beta\\,\\Delta t)\\]</p>
+<p class="formula">\\[w_i \\leftarrow w_i + 1 + \\alpha w_j,\\qquad l_j \\leftarrow l_j + 1 + \\alpha l_i\\]</p>
 <p>α は間接勝利・間接敗北の重み、β は忘れる速さです。
 スコアの絶対値に勝率のような意味はないので、順位と推移の形で読みます。
 予想に使う場合は、スコア差から勝率への変換式を実施済み試合の
@@ -425,8 +425,8 @@ PAGES["elo"] = dict(
 特徴です。</p>
 
 <h2>数式と意味</h2>
-<p class="formula">予想勝率 E = 1 / (1 + 10^(−(R_ホーム + H − R_アウェー)/400))</p>
-<p class="formula">新レーティング = 旧レーティング + K ×（実際の結果 − E）</p>
+<p class="formula">\\[E=\\frac{{1}}{{1+10^{{-(R_{{\\text{{ホーム}}}}+H-R_{{\\text{{アウェー}}}})/400}}}}\\]</p>
+<p class="formula">\\[R^{{\\text{{new}}}}=R^{{\\text{{old}}}}+K\\,(S-E)\\]</p>
 <p>レーティング差100点で勝率は約64%、200点で約76%です。
 この更新式は、Bradley-Terryモデルの対数尤度に対するオンライン
 勾配降下（SGD）に相当します。つまりEloは「BTを試合ごとに少しずつ
@@ -512,6 +512,11 @@ def render(slug, title, tagline, body, prev_slug, next_slug):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}｜Bリーグ日程の恵まれ度分析</title>
 <meta name="description" content="{tagline}。B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析で使った手法の解説。">
+<script>
+window.MathJax = {{tex:{{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}},
+  chtml:{{matchFontHeight:false}}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <style>{CSS}</style></head><body>
 <header><div class="header-inner">
 <a class="site" href="../index.html">Bリーグ日程の恵まれ度分析</a>
