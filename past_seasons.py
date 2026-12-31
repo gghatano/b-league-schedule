@@ -3,7 +3,7 @@
 
 得失点差モデルで地力 μ を推定し、最終順位（勝率）と推定順位の違い、
 勝ち星の分解（地力分／日程分／運分）を出す。あわせて、シーズン中盤
-（今季の消化率 344/780 ≒ 44% 時点）でも同じ計算をし、日程の偏りが
+（今季の消化率 351/780 ≒ 45% 時点）でも同じ計算をし、日程の偏りが
 シーズン終了までにどれだけ均されるかを見る。
 
 入力: games_2025-26.csv / games_2024-25.csv（公式 bleague.jp 出典、
@@ -98,8 +98,8 @@ def main():
                   for r in rows if r["home_score"] not in ("", None)]
         played.sort()
         full = analyze(played)
-        # 中盤スナップショット: 今季の消化率 344/780 ≒ 44% 時点
-        cut = round(len(played) * 344 / 780)
+        # 中盤スナップショット: 今季の消化率 351/780 ≒ 45% 時点
+        cut = round(len(played) * 351 / 780)
         mid = analyze(played[:cut])
         out["seasons"].append({
             "label": label, "note": note, "games": len(played),

@@ -58,9 +58,9 @@ html = """<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bリーグの順位表は本当に「強い順」なのか？ 日程の恵まれ度分析 2026-27</title>
-<meta name="description" content="B.LEAGUE PREMIER 2026-27、2026年12月27日時点344試合。順位が日程の楽さで嵩上げされていないかを、Bradley-Terry・得失点差・分解・Dynamic win-lose score・Eloの7手法で確かめる。">
+<meta name="description" content="B.LEAGUE PREMIER 2026-27、2026年12月30日時点351試合。順位が日程の楽さで嵩上げされていないかを、Bradley-Terry・得失点差・分解・Dynamic win-lose score・Eloの7手法で確かめる。">
 <meta property="og:title" content="Bリーグの順位表は本当に「強い順」なのか？">
-<meta property="og:description" content="日程の楽さで順位が嵩上げされていないかを7つの方法で確かめる。2026年12月27日時点、344試合。">
+<meta property="og:description" content="日程の楽さで順位が嵩上げされていないかを7つの方法で確かめる。2026年12月30日時点、351試合。">
 <meta property="og:type" content="article">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
@@ -329,8 +329,8 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
   <p class="kicker">B.LEAGUE PREMIER 2026-27｜日程の恵まれ度分析</p>
   <h1>Bリーグの順位表は、本当に「強い順」なのか？</h1>
   <p class="subtitle">日程の楽さで嵩上げされていないかを、7つの方法で確かめる</p>
-  <p class="dateline">2026年12月27日時点｜344／780試合</p>
-  <p class="lead">シーズンの途中では、各チームの対戦相手がそろっていません。強い相手ばかりと当たってきたチームは実力より順位が低く見え、弱い相手ばかりと当たってきたチームは高く見えます。ホーム試合の多さや消化試合数の違いも効きます。このサイトでは、2026年12月27日時点の344試合を使って、「日程の影響を差し引いた地力の順位」「勝ち星のうち何勝分が日程のおかげか」「残り日程は誰に楽か」「いま勢いがあるのは誰か」を、統計の手法を変えながら確かめます。</p>
+  <p class="dateline">2026年12月30日時点｜351／780試合</p>
+  <p class="lead">シーズンの途中では、各チームの対戦相手がそろっていません。強い相手ばかりと当たってきたチームは実力より順位が低く見え、弱い相手ばかりと当たってきたチームは高く見えます。ホーム試合の多さや消化試合数の違いも効きます。このサイトでは、2026年12月30日時点の351試合を使って、「日程の影響を差し引いた地力の順位」「勝ち星のうち何勝分が日程のおかげか」「残り日程は誰に楽か」「いま勢いがあるのは誰か」を、統計の手法を変えながら確かめます。</p>
 </div>
 
 
@@ -338,7 +338,7 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
   <div class="sec-head">
     <p class="sec-kicker">CHAMPIONSHIP PROBABILITY</p>
     <h2>CS進出確率ランキング</h2>
-    <p class="method">残り436試合を10,000回シミュレーション（得失点差モデル。他手法の比較は<a href="#forecast">今後の予想</a>）</p>
+    <p class="method">残り429試合を10,000回シミュレーション（得失点差モデル。他手法の比較は<a href="#forecast">今後の予想</a>）</p>
   </div>
   <p class="lead-line">対戦相手の強さとホーム／アウェーの偏りという「日程の優劣」を加味した強さ推定モデル（得失点差モデル）で、順位を補正しました。</p>
   <p class="guide"><strong>読み方：</strong>CS進出は各地区上位3チーム＋ワイルドカード2チームの計8枠です。バッジは<strong>現在の順位</strong>でのCS圏内（<span class="cs-badge east">東3位以内</span><span class="cs-badge west">西3位以内</span><span class="cs-badge wild">ワイルドカード</span>）を示し、太い線の上が<strong>進出確率の上位8チーム</strong>です。バッジがあるのに線の下にいるチーム（京都）は、現在の圏内から落ちる見込みが高いチームです。</p>
@@ -363,32 +363,32 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
   </div>
   <div class="concl-grid">
     <article class="concl-card real">
-      <h3>名古屋D <span class="record">21勝3敗</span><span class="tag real">本物</span></h3>
-      <p class="keynum">勝率1位 → 地力1位／日程分 −0.29勝</p>
+      <h3>名古屋D <span class="record">22勝3敗</span><span class="tag real">本物</span></h3>
+      <p class="keynum">勝率1位 → 地力1位／日程分 −0.34勝</p>
       <p>相手の強さや会場の偏りを差し引いても地力1位で、日程の助けはほぼありません。</p>
       <a class="evidence" href="#sec1">根拠を見る →</a>
     </article>
     <article class="concl-card up">
-      <h3>京都 <span class="record">16勝10敗</span><span class="tag up">嵩上げあり</span></h3>
-      <p class="keynum">勝率7位 → 地力13位／日程分 +2.01勝</p>
+      <h3>京都 <span class="record">17勝10敗</span><span class="tag up">嵩上げあり</span></h3>
+      <p class="keynum">勝率7位 → 地力12位／日程分 +1.99勝</p>
       <p>楽な対戦相手で約2勝分得をしています。残り日程は逆にきついので、後半に順位が下がる可能性があります。</p>
       <a class="evidence" href="#sec2">根拠を見る →</a>
     </article>
     <article class="concl-card tough">
       <h3>仙台 <span class="record">21勝5敗</span>／東京SR <span class="record">20勝7敗</span><span class="tag tough">逆風の中で強い</span></h3>
-      <p class="keynum">地力 仙台2位・東京SR3位／日程の逆風 約−1.3勝・−1.6勝</p>
+      <p class="keynum">地力 仙台2位・東京SR3位／日程の逆風 約−1.4勝・−1.6勝</p>
       <p>特に東京SRは12月の勢いも含めると「いま最も強い」候補です。</p>
       <a class="evidence" href="#sec5">根拠を見る →</a>
     </article>
     <article class="concl-card luck">
-      <h3>富山 <span class="record">15勝12敗</span><span class="tag luck">接戦を拾っている</span></h3>
-      <p class="keynum">得失点差 −72／運分 +3.49勝（突出）</p>
-      <p>得失点差がマイナスなのに勝ち越しています。ただし日程も楽だった（+2.26勝）ため、後半は苦しくなる見込みです。</p>
+      <h3>富山 <span class="record">16勝12敗</span><span class="tag luck">接戦を拾っている</span></h3>
+      <p class="keynum">得失点差 −61／運分 +3.72勝（突出）</p>
+      <p>得失点差がマイナスなのに勝ち越しています。ただし日程も楽だった（+2.14勝）ため、後半は苦しくなる見込みです。</p>
       <a class="evidence" href="#sec2">根拠を見る →</a>
     </article>
     <article class="concl-card up wide">
       <h3>広島 <span class="record">22勝5敗</span><span class="tag up">少し割り引きを</span></h3>
-      <p class="keynum">勝率2位 → 地力6位／日程と運で約+2.1勝</p>
+      <p class="keynum">勝率2位 → 地力6位／日程と運で約+2.2勝</p>
       <p>勝ち星の多さほど地力は抜けていません。順位を読むときは少し割り引いて見るのがよさそうです。</p>
       <a class="evidence" href="#sec1">根拠を見る →</a>
     </article>
@@ -440,7 +440,7 @@ html += """
       <div class="method-body">
         <p>各チームに「地力」を表す数値 β（ベータ）を持たせて、勝つ確率を次のように置きます。意味はシンプルで、<strong>地力の差が大きいほど勝ちやすく、差がゼロなら五分五分</strong>。ホームチームには少しだけ上乗せ（ホーム補正）があります。</p>
         <p class="formula">\\[P(A\\text{が}B\\text{に勝つ})=\\frac{1}{1+\\exp\\{-(\\beta_A-\\beta_B+h)\\}}\\]</p>
-        <p>β は最初から分かっているわけではないので、実際の全344試合の結果にいちばんよく合う β の組み合わせをコンピュータで探します（最尤推定といいます）。強い相手に勝った試合は「地力が高いはずだ」という証拠として強く効き、弱い相手への勝利はあまり効きません。こうして、対戦相手の偏りを自動的に差し引いた地力ランキングが得られます。</p>
+        <p>β は最初から分かっているわけではないので、実際の全351試合の結果にいちばんよく合う β の組み合わせをコンピュータで探します（最尤推定といいます）。強い相手に勝った試合は「地力が高いはずだ」という証拠として強く効き、弱い相手への勝利はあまり効きません。こうして、対戦相手の偏りを自動的に差し引いた地力ランキングが得られます。</p>
         <div class="know-grid">
           <div class="know"><strong>分かること</strong><p>日程を補正した平均的な強さ。勝率順位との差が「日程による嵩上げ／目減り」の目安になります。</p></div>
           <div class="know"><strong>分からないこと</strong><p>1点差の勝ちも30点差の勝ちも同じ扱いです。序盤の試合も直近の試合も同じ重みなので、「いまの勢い」は見えません。</p></div>
@@ -465,7 +465,7 @@ html += """
     <details class="method-card">
       <summary><span class="method-num">方法 4</span><span class="method-name">勝ち星の分解</span><span class="method-tagline">地力・日程・運に分ける（この分析の中心）</span><span class="method-toggle"></span></summary>
       <div class="method-body">
-        <p>各チームの実際の勝ち星を、3つの要素に分解します。地力分 ＋ 日程分 ＋ 運分 ＝ 実際の勝ち星、になるように作ってあります。たとえば京都は「日程分 +2.01勝」なので、平均的な日程だったら勝ち星は約2つ少なかった、という読み方をします。</p>
+        <p>各チームの実際の勝ち星を、3つの要素に分解します。地力分 ＋ 日程分 ＋ 運分 ＝ 実際の勝ち星、になるように作ってあります。たとえば京都は「日程分 +1.99勝」なので、平均的な日程だったら勝ち星は約2つ少なかった、という読み方をします。</p>
         <table class="mini">
           <tr><th>要素</th><th>意味</th><th>例えると</th></tr>
           <tr><td><strong>地力分</strong></td><td>平均的な相手と、ホーム・アウェー半々で同じ試合数を戦ったら何勝していたか</td><td>「素の実力」</td></tr>
@@ -480,7 +480,7 @@ html += """
     <details class="method-card">
       <summary><span class="method-num">方法 5</span><span class="method-name">残り日程の難易度</span><span class="method-tagline">後半戦の見通し</span><span class="method-toggle"></span></summary>
       <div class="method-body">
-        <p>残り436試合の対戦カードは決まっているので、「残りの相手は平均してどれくらい強いか」と「この地力のままなら最終的に何勝するか」を計算できます。序盤に楽な日程だったチームは、後半にきつい日程が待っていることが多く、順位の変動を予測する材料になります。</p>
+        <p>残り429試合の対戦カードは決まっているので、「残りの相手は平均してどれくらい強いか」と「この地力のままなら最終的に何勝するか」を計算できます。序盤に楽な日程だったチームは、後半にきつい日程が待っていることが多く、順位の変動を予測する材料になります。</p>
         <p class="note">注意：地力が後半も変わらないという仮定の計算です。怪我や移籍は織り込んでいません。「予測」ではなく「いまの地力が続いた場合の目安」です。</p>
       <p class="note"><a href="methods/remaining.html">▶ 残り日程の難易度の詳しい解説ページ</a></p>
       </div>
@@ -595,17 +595,17 @@ html += """
 <section class="block" id="forecast">
   <div class="sec-head">
     <p class="sec-kicker">FORECAST</p>
-    <h2>今後の予想：残り436試合を5つの方法でシミュレーション</h2>
+    <h2>今後の予想：残り429試合を5つの方法でシミュレーション</h2>
     <p class="method">方法2 Bradley-Terry ／ 方法3 得失点差モデル ／ 方法7 Elo ／ 方法6 Dynamic win-lose score ／ 方法1 素の勝率（参考）</p>
   </div>
-  <p>ここまでは「これまでの順位をどう読むか」でした。今度は逆に、<strong>残りの試合がどうなるか</strong>を予想します。やり方はシンプルで、各手法が見積もった「この試合はホームが何%で勝つか」を使って、残り436試合すべてをサイコロのように振り、シーズンを最後まで進める——これを10,000回繰り返します（モンテカルロ・シミュレーションといいます）。10,000回のうち何回そのチームがプレーオフに進んだかが、そのまま「進出確率」になります。</p>
+  <p>ここまでは「これまでの順位をどう読むか」でした。今度は逆に、<strong>残りの試合がどうなるか</strong>を予想します。やり方はシンプルで、各手法が見積もった「この試合はホームが何%で勝つか」を使って、残り429試合すべてをサイコロのように振り、シーズンを最後まで進める——これを10,000回繰り返します（モンテカルロ・シミュレーションといいます）。10,000回のうち何回そのチームがプレーオフに進んだかが、そのまま「進出確率」になります。</p>
   <p>プレーオフ進出枠は、各地区上位3チーム（計6）と、残り20チームのうち上位2チーム（ワイルドカード）の計8チームです（B.LEAGUEリーグ戦試合実施要項 第9条）。同率で並んだ場合は、公式には当該チーム間の対戦成績などで決まりますが、ここでは簡易に「同率なら等確率で上位になる」として計算しています。</p>
-  <p class="guide"><strong>読み方：</strong>下のボタンで手法を切り替えると、最終勝ち星の見込みが変わります。棒は「10,000回のうち真ん中の90%が収まる範囲」、点は平均です。手法で大きく違うチームは、それだけ「見方によって評価が割れる」チームです。たとえば東京SRは、直近の勢いを重視するDynamic win-lose scoreでは最終50.1勝と東地区優勝も狙える位置ですが、シーズン平均寄りのEloでは41.6勝まで下がります。逆に京都は、楽な日程で稼いだ勝率をそのまま使う素の勝率では34.0勝・進出確率27%ですが、日程を補正するBradley-Terry／得失点差モデルでは31〜32勝・進出確率1〜3%まで下がります。</p>
+  <p class="guide"><strong>読み方：</strong>下のボタンで手法を切り替えると、最終勝ち星の見込みが変わります。棒は「10,000回のうち真ん中の90%が収まる範囲」、点は平均です。手法で大きく違うチームは、それだけ「見方によって評価が割れる」チームです。たとえば東京SRは、直近の勢いを重視するDynamic win-lose scoreでは最終49.7勝と東地区優勝も狙える位置ですが、シーズン平均寄りのEloでは41.6勝まで下がります。逆に京都は、楽な日程で稼いだ勝率をそのまま使う素の勝率では34.9勝・進出確率38%ですが、日程を補正するBradley-Terry／得失点差モデルでは32〜33勝・進出確率3.5〜4.7%まで下がります。</p>
   <div class="method-switch" id="fc-switch" role="group" aria-label="予想手法の切り替え"></div>
   <div class="chart bar2"><canvas id="fc-wins" role="img" aria-label="手法別の最終勝ち星の見込みと90%区間"></canvas></div>
   <p class="note" id="fc-note"></p>
   <h3 style="margin:28px 0 6px">プレーオフ進出確率（手法別）</h3>
-  <p class="guide"><strong>読み方：</strong>上位6チーム（名古屋D・仙台・東京SR・群馬・広島・A東京）はどの手法でもほぼ確実です。争いは残り2枠で、三遠・三河・琉球・北海道あたりが中心。ただしDynamic win-lose scoreだけは、12月に勢いのあった北海道・長崎を高く、逆に三遠を低く見ています。「勢いが続くかどうか」で予想が割れる、ということです。</p>
+  <p class="guide"><strong>読み方：</strong>上位6チーム（名古屋D・仙台・東京SR・群馬・広島・A東京）はどの手法でもほぼ確実です。争いは残り2枠で、三河・琉球・三遠・北海道あたりが中心です。12月30日に琉球が三河との直接対決（延長84-81）を制し、富山が三遠を破ったことで、得失点差モデルでは琉球が確率上位8チームに入り、三遠がその下に落ちました。ただしDynamic win-lose scoreだけは、12月に勢いのあった北海道・長崎を高く、逆に三遠・三河を低く見ています。「勢いが続くかどうか」で予想が割れる、ということです。</p>
   <div class="chart bar"><canvas id="fc-po" role="img" aria-label="手法別のプレーオフ進出確率"></canvas></div>
   <details class="full-table"><summary>全チーム×全手法の予想表を見る</summary>
   <p class="note">最終勝ち星の期待値（平均）と、地区優勝確率／プレーオフ進出確率です。</p>
@@ -630,7 +630,7 @@ html += """
   <div class="table-wrap"><table class="data" id="bt-tbl"></table></div>
   <p class="note" id="bt-note"></p>
   <div class="chart line"><canvas id="bt-chart" role="img" aria-label="手法別のバックテスト成績（正解率とlog loss）"></canvas></div>
-  <p class="note">注意：ホールドアウトの評価は64試合しかなく、正解率の標準誤差は±6ポイント程度あります。手法間の数ポイントの差は誤差の範囲で、順位を断定できるものではありません。逐次評価（237試合）の方が安定した比較になりますが、それでも「得失点差モデルとBradley-Terryが上位グループ」という大枠の読み方が適切です。</p>
+  <p class="note">注意：ホールドアウトの評価は71試合しかなく、正解率の標準誤差は±6ポイント程度あります。手法間の数ポイントの差は誤差の範囲で、順位を断定できるものではありません。逐次評価（244試合）の方が安定した比較になりますが、それでも「得失点差モデルとBradley-Terryが上位グループ」という大枠の読み方が適切です。</p>
 </section>
 
 <section class="block" id="network">
@@ -668,7 +668,7 @@ html += """
   <ul>
     <li>まだシーズン中盤（消化率4割強）で、地力の推定には誤差があります。順位が数個入れ替わる程度の不確かさはあるので、数字は目安として読んでください。</li>
     <li>チームの地力は怪我・移籍・戦術の浸透でシーズン中に変わります。結果1〜4は「平均の強さ」、結果5は「直近の勢い」を見ているので、両者の差はその変化の表れでもあります。</li>
-    <li>データのカットオフは2026年12月27日です（出典ページの表で12月30日の試合が未実施扱いだったため、その分は残り日程に入っています）。</li>
+    <li>データのカットオフは2026年12月30日です。12月30日の7試合は、出典ページ（DAZN）の表が未反映だったため、公式サイト・報道の結果から手動で投入しました。</li>
     <li>手法の詳しい解説と数式、データと再現方法は <a href="https://github.com/gghatano/b-league-schedule">リポジトリのREADME</a> にあります。</li>
   </ul>
 </section>
@@ -687,13 +687,13 @@ html += """
     <li>Page, L., Brin, S., Motwani, R. &amp; Winograd, T. (1999). The PageRank citation ranking: Bringing order to the web. Stanford InfoLab Technical Report.</li>
     <li>Blondel, V. D., Guillaume, J.-L., Lambiotte, R. &amp; Lefebvre, E. (2008). Fast unfolding of communities in large networks. <em>Journal of Statistical Mechanics</em>, 2008(10), P10008.（Louvain法）</li>
     <li>B.LEAGUE「リーグ戦試合実施要項」第9条（チャンピオンシップ進出枠：各地区上位3クラブ＋ワイルドカード2クラブ）。</li>
-    <li>データ出典: DAZN「B.LEAGUE PREMIER 2026-27｜日程・放送予定・出場チーム・開始時間・試合結果・順位表」。</li>
+    <li>データ出典: DAZN「B.LEAGUE PREMIER 2026-27｜日程・放送予定・出場チーム・開始時間・試合結果・順位表」。2026年12月30日の7試合のみ、DAZN未反映のためB.LEAGUE公式サイトと報道（日経・バスケットボールキング）の結果から手動投入。</li>
   </ol>
   <p class="note">各手法の解説ページ（<a href="methods/index.html">methods/</a>）にも、手法ごとの参考文献を載せています。</p>
 </section>
 
 <footer>
-  B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析｜2026年12月27日時点・344試合<br>
+  B.LEAGUE PREMIER 2026-27 日程の恵まれ度分析｜2026年12月30日時点・351試合<br>
   <a href="https://github.com/gghatano/b-league-schedule">github.com/gghatano/b-league-schedule</a>
 </footer>
 </main>
