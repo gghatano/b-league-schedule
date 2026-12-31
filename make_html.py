@@ -14,6 +14,15 @@ backtest = json.load(open(os.path.join(HERE, "backtest.json"), encoding="utf-8")
 network = json.load(open(os.path.join(HERE, "network.json"), encoding="utf-8"))
 past = json.load(open(os.path.join(HERE, "past_seasons.json"), encoding="utf-8"))
 
+# 冒頭の時点表示はデータ (results.json meta) から自動生成する
+_meta = data["meta"]
+_y, _m, _d = (int(x) for x in _meta["cutoff"].split("-"))
+ASOF_SHORT = f"{_m}月{_d}日"
+ASOF_FULL = f"{_y}年{_m}月{_d}日"
+PLAYED = _meta["played"]
+REMAINING = _meta["remaining"]
+TOTAL_GAMES = PLAYED + REMAINING
+
 
 def network_svg(net, size=720):
     """勝敗ネットワークのノード配置図（SVG、サーバ側生成）。
@@ -158,12 +167,32 @@ main{min-width:0}
 .hero .subtitle{font-size:16px;color:var(--muted);margin:0 0 16px}
 .hero .dateline{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);
   background:var(--accent-soft);border-radius:999px;padding:3px 14px;margin:0}
-.hero .lead{font-size:16.5px;margin:20px 0 0;max-width:46em}
+.hero .lead{font-size:16.5px;margin:16px 0 0;max-width:46em}
+.hero .lead a{font-weight:700;text-decoration:none}
+.hero .lead a:hover{text-decoration:underline}
+@media (max-width:640px){
+  .layout{padding-top:calc(var(--header-h) + 12px)}
+  .hero{padding:20px 18px;margin-bottom:16px}
+  .hero h1{font-size:25px;line-height:1.4;margin-bottom:8px}
+  .hero .subtitle{font-size:14.5px;margin-bottom:12px}
+  .hero .lead{font-size:15px;line-height:1.75;margin-top:12px}
+  section.block{margin-bottom:16px}
+  .sec-head{margin-bottom:12px}
+  .lead-line{font-size:15.5px;margin-bottom:12px}
+}
+/* 読み方ガイドは折りたたみ (表への到達を優先) */
+details.guide-details{margin:0 0 16px}
+details.guide-details summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--accent);
+  list-style:none;padding:6px 0}
+details.guide-details summary::-webkit-details-marker{display:none}
+details.guide-details summary::before{content:"▸ "}
+details.guide-details[open] summary::before{content:"▾ "}
+details.guide-details .guide{margin:4px 0 0}
 
 /* ===== セクション共通 ===== */
 section.block{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
   padding:28px 32px;box-shadow:var(--shadow);margin-bottom:24px}
-@media (max-width:640px){section.block{padding:22px 18px}.hero{padding:26px 20px}}
+@media (max-width:640px){section.block{padding:20px 16px}}
 .sec-head{margin-bottom:18px}
 .sec-head .sec-kicker{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent);margin:0 0 4px}
 .sec-head h2{font-size:clamp(21px,3vw,26px);line-height:1.4;margin:0}
@@ -327,21 +356,23 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
 <main>
 <div class="hero">
   <p class="kicker">B.LEAGUE PREMIER 2026-27｜日程の恵まれ度分析</p>
-  <h1>Bリーグの順位表は、本当に「強い順」なのか？</h1>
-  <p class="subtitle">日程の楽さで嵩上げされていないかを、7つの方法で確かめる</p>
-  <p class="dateline">2026年12月30日時点｜351／780試合</p>
-  <p class="lead">シーズンの途中では、各チームの対戦相手がそろっていません。強い相手ばかりと当たってきたチームは実力より順位が低く見え、弱い相手ばかりと当たってきたチームは高く見えます。ホーム試合の多さや消化試合数の違いも効きます。このサイトでは、2026年12月30日時点の351試合を使って、「日程の影響を差し引いた地力の順位」「勝ち星のうち何勝分が日程のおかげか」「残り日程は誰に楽か」「いま勢いがあるのは誰か」を、統計の手法を変えながら確かめます。</p>
+  <h1>__ASOF_SHORT__時点でのCS進出チーム予想</h1>
+  <p class="subtitle">Bリーグの順位表は、本当に「強い順」なのか？日程の楽さで嵩上げされていないかを、7つの方法で確かめる</p>
+  <p class="dateline">__ASOF_FULL__時点｜__PLAYED__／__TOTAL_GAMES__試合消化・残り__REMAINING__試合</p>
+  <p class="lead">対戦相手の強さとホーム／アウェーの偏りという「日程の優劣」を加味して地力を推定し、残り試合をシミュレーションしたCS進出確率ランキングです。背景と方法は<a href="#why">なぜ調べたか</a>・<a href="#methods">7つの方法</a>へ。</p>
 </div>
 
 
 <section class="block" id="cs-prob">
   <div class="sec-head">
     <p class="sec-kicker">CHAMPIONSHIP PROBABILITY</p>
-    <h2>CS進出確率ランキング</h2>
-    <p class="method">残り429試合を10,000回シミュレーション（得失点差モデル。他手法の比較は<a href="#forecast">今後の予想</a>）</p>
+    <h2>__ASOF_SHORT__時点でのCS進出確率ランキング</h2>
+    <p class="method">残り__REMAINING__試合を10,000回シミュレーション（得失点差モデル。他手法の比較は<a href="#forecast">今後の予想</a>）</p>
   </div>
-  <p class="lead-line">対戦相手の強さとホーム／アウェーの偏りという「日程の優劣」を加味した強さ推定モデル（得失点差モデル）で、順位を補正しました。</p>
-  <p class="guide"><strong>読み方：</strong>CS進出は各地区上位3チーム＋ワイルドカード2チームの計8枠です。バッジは<strong>現在の順位</strong>でのCS圏内（<span class="cs-badge east">東3位以内</span><span class="cs-badge west">西3位以内</span><span class="cs-badge wild">ワイルドカード</span>）を示し、太い線の上が<strong>進出確率の上位8チーム</strong>です。バッジがあるのに線の下にいるチーム（京都）は、現在の圏内から落ちる見込みが高いチームです。</p>
+  <details class="guide-details">
+    <summary>読み方（CSの枠とバッジの意味）</summary>
+    <p class="guide">CS進出は各地区上位3チーム＋ワイルドカード2チームの計8枠です。バッジは<strong>現在の順位</strong>でのCS圏内（<span class="cs-badge east">東3位以内</span><span class="cs-badge west">西3位以内</span><span class="cs-badge wild">ワイルドカード</span>）を示し、太い線の上が<strong>進出確率の上位8チーム</strong>です。バッジがあるのに線の下にいるチーム（京都）は、現在の圏内から落ちる見込みが高いチームです。</p>
+  </details>
   <div class="table-wrap"><table class="data" id="cs-tbl">__CS_TABLE__</table></div>
   <p class="note">確率は「いま推定した地力が残りシーズンも続く」前提のシミュレーション結果です。怪我・移籍・勢いの変化は含みません。同率は等確率で処理する近似です。</p>
 </section>
@@ -400,6 +431,7 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 0;lin
     <p class="sec-kicker">MOTIVATION</p>
     <h2>なぜ調べたか</h2>
   </div>
+  <p>シーズンの途中では、各チームの対戦相手がそろっていません。強い相手ばかりと当たってきたチームは実力より順位が低く見え、弱い相手ばかりと当たってきたチームは高く見えます。ホーム試合の多さや消化試合数の違いも効きます。このサイトでは、__ASOF_FULL__時点の__PLAYED__試合を使って、「日程の影響を差し引いた地力の順位」「勝ち星のうち何勝分が日程のおかげか」「残り日程は誰に楽か」「いま勢いがあるのは誰か」を、統計の手法を変えながら確かめます。</p>
   <p>順位表を見るとき、私たちはつい「上位のチームは強い」と読みます。でも、シーズンの途中では各チームの対戦相手がそろっていません。</p>
   <ul class="bias-list">
     <li>強いチームばかりと当たってきたチームは、実力より順位が低く見える</li>
@@ -1107,6 +1139,11 @@ def past_tables():
     return "".join(out)
 
 
+html = html.replace("__ASOF_SHORT__", ASOF_SHORT)
+html = html.replace("__ASOF_FULL__", ASOF_FULL)
+html = html.replace("__PLAYED__", str(PLAYED))
+html = html.replace("__REMAINING__", str(REMAINING))
+html = html.replace("__TOTAL_GAMES__", str(TOTAL_GAMES))
 html = html.replace("__PAST_TABLES__", past_tables())
 html = html.replace("__ADJ_TABLE__", adj_table())
 html = html.replace("__CS_TABLE__", cs_table())
