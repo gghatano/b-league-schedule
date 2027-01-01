@@ -2,13 +2,18 @@ name: 試合結果の更新（PR作成）
 
 # DAZNまとめページから新しい試合結果を取り込み、再生成してPRを作る。
 # マージは人が行う（README/サイト考察文の日付・数字の見直しが必要なため）。
-# まずは手動トリガーのみ。運用が安定したら schedule を有効化する。
+# 毎日 07:00 JST に自動実行する。差分がない日はPRを作らない。
+# 未マージの更新PRがある場合は、新規PRを積み上げず同じPRを更新する。
 
 on:
   workflow_dispatch:
-  # schedule:
-  #   # 毎週月曜 09:00 JST（= 日曜 24:00 UTC）
-  #   - cron: "0 0 * * 1"
+  schedule:
+    # 毎日 07:00 JST（= 前日 22:00 UTC）
+    - cron: "0 22 * * *"
+
+concurrency:
+  group: b-league-schedule-update
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -55,19 +60,24 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          BRANCH="update/$(date -u +%Y%m%d-%H%M)"
+          BRANCH="update/auto"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
           git add -A
           git commit -m "試合結果の更新と再生成（自動）"
-          git push origin "$BRANCH"
-          gh pr create \
-            --title "試合結果の更新（自動）" \
-            --body "DAZNまとめページから新しい試合結果を取り込み、再生成しました。
+          git push --force origin "$BRANCH"
+          EXISTING_PR="$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url // empty')"
+          if [ -n "$EXISTING_PR" ]; then
+            echo "既存の更新PRを最新化しました: $EXISTING_PR"
+          else
+            gh pr create \
+              --title "試合結果の更新（自動）" \
+              --body "DAZNまとめページから新しい試合結果を取り込み、再生成しました。
 
-          マージ前に確認してください:
-          - [ ] games.csv の差分（新規試合のみ・既存スコア改変なし）
-          - [ ] README とサイト考察文の日付・試合数・数字の見直し
-          - [ ] サイト表示の確認" \
-            --base main --head "$BRANCH"
+            マージ前に確認してください:
+            - [ ] games.csv の差分（新規試合のみ・既存スコア改変なし）
+            - [ ] README とサイト考察文の日付・試合数・数字の見直し
+            - [ ] サイト表示の確認" \
+              --base main --head "$BRANCH"
+          fi
