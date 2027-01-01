@@ -2,17 +2,17 @@
  "meta": {
   "n_sim": 10000,
   "seed": 42,
-  "cutoff": "2026-12-30",
-  "remaining": 429,
+  "cutoff": "2027-01-01",
+  "remaining": 426,
   "dwl_conv": {
-   "a": 0.060776307909556154,
-   "c": 0.18936437936831835,
-   "n_fit": 351
+   "a": 0.06177144434510865,
+   "c": 0.18279435014089418,
+   "n_fit": 354
   },
   "winpct_conv": {
-   "a": 3.1910882553104014,
-   "c": 0.2955019880839424,
-   "n_fit": 284
+   "a": 3.2079112862024277,
+   "c": 0.28358911768249484,
+   "n_fit": 287
   },
   "playoff_format": "各地区上位3クラブ＋ワイルドカード2クラブ＝8クラブ（B.LEAGUEリーグ戦試合実施要項 第9条）",
   "tiebreak": "同率はランダム（等確率）で処理する近似"
@@ -48,39 +48,39 @@
    "games_now": 26,
    "by_method": {
     "bt": {
-     "exp_final": 48.9326,
+     "exp_final": 48.7474,
      "p05": 45.0,
      "p95": 52.0,
-     "champ_prob": 0.7132,
+     "champ_prob": 0.6488,
      "playoff_prob": 1.0
     },
     "margin": {
-     "exp_final": 48.4343,
+     "exp_final": 48.4135,
      "p05": 45.0,
      "p95": 52.0,
-     "champ_prob": 0.6021,
+     "champ_prob": 0.5954,
      "playoff_prob": 1.0
     },
     "elo": {
-     "exp_final": 44.1473,
+     "exp_final": 44.0876,
      "p05": 40.0,
      "p95": 48.0,
-     "champ_prob": 0.5378,
-     "playoff_prob": 0.9995
+     "champ_prob": 0.509,
+     "playoff_prob": 0.9987
     },
     "dwl": {
-     "exp_final": 49.3834,
+     "exp_final": 48.8,
      "p05": 46.0,
      "p95": 52.0,
-     "champ_prob": 0.3374,
+     "champ_prob": 0.1341,
      "playoff_prob": 1.0
     },
     "winpct": {
-     "exp_final": 45.464,
+     "exp_final": 45.3988,
      "p05": 41.0,
      "p95": 49.0,
-     "champ_prob": 0.582,
-     "playoff_prob": 0.9999
+     "champ_prob": 0.5567,
+     "playoff_prob": 0.9998
     }
    }
   },
@@ -88,43 +88,43 @@
    "team": "群馬クレインサンダーズ",
    "short": "群馬",
    "conf": "東",
-   "wins_now": 20,
-   "games_now": 26,
+   "wins_now": 21,
+   "games_now": 27,
    "by_method": {
     "bt": {
-     "exp_final": 45.6676,
-     "p05": 42.0,
-     "p95": 49.0,
-     "champ_prob": 0.1228,
-     "playoff_prob": 0.9997
+     "exp_final": 46.7752,
+     "p05": 43.0,
+     "p95": 50.0,
+     "champ_prob": 0.2292,
+     "playoff_prob": 1.0
     },
     "margin": {
-     "exp_final": 45.2958,
-     "p05": 41.0,
-     "p95": 49.0,
-     "champ_prob": 0.1044,
-     "playoff_prob": 0.9991
+     "exp_final": 46.0221,
+     "p05": 42.0,
+     "p95": 50.0,
+     "champ_prob": 0.1623,
+     "playoff_prob": 0.9996
     },
     "elo": {
-     "exp_final": 41.7448,
-     "p05": 37.0,
-     "p95": 46.0,
-     "champ_prob": 0.1877,
-     "playoff_prob": 0.9864
+     "exp_final": 42.8157,
+     "p05": 38.0,
+     "p95": 47.0,
+     "champ_prob": 0.2864,
+     "playoff_prob": 0.9969
     },
     "dwl": {
-     "exp_final": 48.8853,
-     "p05": 46.0,
-     "p95": 52.0,
-     "champ_prob": 0.2451,
+     "exp_final": 51.1512,
+     "p05": 49.0,
+     "p95": 53.0,
+     "champ_prob": 0.6676,
      "playoff_prob": 1.0
     },
     "winpct": {
-     "exp_final": 43.0057,
-     "p05": 39.0,
-     "p95": 47.0,
-     "champ_prob": 0.1907,
-     "playoff_prob": 0.9947
+     "exp_final": 43.8229,
+     "p05": 40.0,
+     "p95": 48.0,
+     "champ_prob": 0.2756,
+     "playoff_prob": 0.9986
     }
    }
   },
@@ -133,42 +133,42 @@
    "short": "A東京",
    "conf": "東",
    "wins_now": 22,
-   "games_now": 29,
+   "games_now": 30,
    "by_method": {
     "bt": {
-     "exp_final": 44.6803,
-     "p05": 41.0,
-     "p95": 48.0,
-     "champ_prob": 0.0494,
-     "playoff_prob": 0.9981
+     "exp_final": 43.5749,
+     "p05": 40.0,
+     "p95": 47.0,
+     "champ_prob": 0.0164,
+     "playoff_prob": 0.9956
     },
     "margin": {
-     "exp_final": 45.4781,
-     "p05": 42.0,
-     "p95": 49.0,
-     "champ_prob": 0.1036,
-     "playoff_prob": 0.9995
+     "exp_final": 44.8218,
+     "p05": 41.0,
+     "p95": 48.0,
+     "champ_prob": 0.0551,
+     "playoff_prob": 0.9989
     },
     "elo": {
-     "exp_final": 41.1905,
-     "p05": 37.0,
+     "exp_final": 40.1823,
+     "p05": 36.0,
      "p95": 45.0,
-     "champ_prob": 0.1216,
-     "playoff_prob": 0.9848
+     "champ_prob": 0.0631,
+     "playoff_prob": 0.9646
     },
     "dwl": {
-     "exp_final": 45.5343,
-     "p05": 42.0,
-     "p95": 49.0,
-     "champ_prob": 0.0137,
-     "playoff_prob": 0.9996
+     "exp_final": 44.058,
+     "p05": 41.0,
+     "p95": 47.0,
+     "champ_prob": 0.0001,
+     "playoff_prob": 0.9966
     },
     "winpct": {
-     "exp_final": 42.3384,
-     "p05": 38.0,
-     "p95": 46.0,
-     "champ_prob": 0.1088,
-     "playoff_prob": 0.9923
+     "exp_final": 41.2973,
+     "p05": 37.0,
+     "p95": 45.0,
+     "champ_prob": 0.0512,
+     "playoff_prob": 0.9814
     }
    }
   },
@@ -180,38 +180,38 @@
    "games_now": 27,
    "by_method": {
     "bt": {
-     "exp_final": 45.8076,
+     "exp_final": 45.8534,
      "p05": 42.0,
      "p95": 49.0,
-     "champ_prob": 0.1146,
-     "playoff_prob": 0.9991
+     "champ_prob": 0.1056,
+     "playoff_prob": 0.9996
     },
     "margin": {
-     "exp_final": 46.4828,
+     "exp_final": 46.4892,
      "p05": 43.0,
      "p95": 50.0,
-     "champ_prob": 0.1899,
+     "champ_prob": 0.1872,
      "playoff_prob": 0.9998
     },
     "elo": {
-     "exp_final": 41.5964,
+     "exp_final": 41.5834,
      "p05": 37.0,
      "p95": 46.0,
-     "champ_prob": 0.1529,
-     "playoff_prob": 0.9881
+     "champ_prob": 0.1411,
+     "playoff_prob": 0.9865
     },
     "dwl": {
-     "exp_final": 49.7239,
+     "exp_final": 49.5294,
      "p05": 47.0,
      "p95": 52.0,
-     "champ_prob": 0.4038,
+     "champ_prob": 0.1982,
      "playoff_prob": 1.0
     },
     "winpct": {
-     "exp_final": 42.481,
+     "exp_final": 42.4212,
      "p05": 38.0,
      "p95": 46.0,
-     "champ_prob": 0.1184,
+     "champ_prob": 0.1165,
      "playoff_prob": 0.9938
     }
    }
@@ -224,39 +224,39 @@
    "games_now": 28,
    "by_method": {
     "bt": {
-     "exp_final": 29.9933,
+     "exp_final": 30.0696,
      "p05": 26.0,
      "p95": 34.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0035
+     "playoff_prob": 0.0028
     },
     "margin": {
-     "exp_final": 26.1887,
+     "exp_final": 26.1976,
      "p05": 22.0,
      "p95": 30.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "elo": {
-     "exp_final": 31.6958,
+     "exp_final": 31.693,
      "p05": 27.0,
      "p95": 36.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0889
+     "playoff_prob": 0.0917
     },
     "dwl": {
-     "exp_final": 29.7551,
+     "exp_final": 29.76,
      "p05": 26.0,
      "p95": 33.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0003
+     "playoff_prob": 0.0002
     },
     "winpct": {
-     "exp_final": 32.1491,
+     "exp_final": 32.1871,
      "p05": 28.0,
-     "p95": 37.0,
+     "p95": 36.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0846
+     "playoff_prob": 0.0899
     }
    }
   },
@@ -268,39 +268,39 @@
    "games_now": 28,
    "by_method": {
     "bt": {
-     "exp_final": 35.8482,
+     "exp_final": 35.8118,
      "p05": 32.0,
      "p95": 40.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.2843
+     "playoff_prob": 0.2798
     },
     "margin": {
-     "exp_final": 34.2868,
+     "exp_final": 34.2596,
      "p05": 30.0,
      "p95": 38.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.1283
+     "playoff_prob": 0.1244
     },
     "elo": {
-     "exp_final": 33.81,
+     "exp_final": 33.9424,
      "p05": 29.0,
      "p95": 38.0,
-     "champ_prob": 0.0,
-     "playoff_prob": 0.3008
+     "champ_prob": 0.0004,
+     "playoff_prob": 0.3172
     },
     "dwl": {
-     "exp_final": 38.4733,
+     "exp_final": 38.3813,
      "p05": 35.0,
      "p95": 42.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.5843
+     "playoff_prob": 0.5875
     },
     "winpct": {
-     "exp_final": 34.1628,
+     "exp_final": 34.1906,
      "p05": 30.0,
      "p95": 38.0,
-     "champ_prob": 0.0001,
-     "playoff_prob": 0.2686
+     "champ_prob": 0.0,
+     "playoff_prob": 0.2802
     }
    }
   },
@@ -312,39 +312,39 @@
    "games_now": 29,
    "by_method": {
     "bt": {
-     "exp_final": 27.2636,
+     "exp_final": 27.2019,
      "p05": 23.0,
      "p95": 31.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0001
+     "playoff_prob": 0.0003
     },
     "margin": {
-     "exp_final": 25.581,
+     "exp_final": 25.5774,
      "p05": 22.0,
      "p95": 30.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "elo": {
-     "exp_final": 29.4921,
+     "exp_final": 29.4607,
      "p05": 25.0,
      "p95": 34.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0188
+     "playoff_prob": 0.0177
     },
     "dwl": {
-     "exp_final": 26.8997,
+     "exp_final": 26.8213,
      "p05": 23.0,
      "p95": 31.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "winpct": {
-     "exp_final": 29.6531,
+     "exp_final": 29.628,
      "p05": 25.0,
      "p95": 34.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0155
+     "playoff_prob": 0.0145
     }
    }
   },
@@ -356,39 +356,39 @@
    "games_now": 28,
    "by_method": {
     "bt": {
-     "exp_final": 26.4529,
+     "exp_final": 26.4993,
      "p05": 22.0,
      "p95": 31.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0001
+     "playoff_prob": 0.0
     },
     "margin": {
-     "exp_final": 30.4444,
+     "exp_final": 30.4348,
      "p05": 26.0,
      "p95": 35.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0057
+     "playoff_prob": 0.0072
     },
     "elo": {
-     "exp_final": 27.8923,
+     "exp_final": 27.8435,
      "p05": 23.0,
      "p95": 32.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0043
+     "playoff_prob": 0.0055
     },
     "dwl": {
-     "exp_final": 26.151,
-     "p05": 22.0,
+     "exp_final": 26.1848,
+     "p05": 23.0,
      "p95": 30.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "winpct": {
-     "exp_final": 27.3539,
+     "exp_final": 27.4408,
      "p05": 23.0,
      "p95": 32.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0013
+     "playoff_prob": 0.0012
     }
    }
   },
@@ -400,39 +400,39 @@
    "games_now": 26,
    "by_method": {
     "bt": {
-     "exp_final": 24.7961,
-     "p05": 20.950000000000045,
+     "exp_final": 24.8322,
+     "p05": 21.0,
      "p95": 29.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "margin": {
-     "exp_final": 26.1858,
+     "exp_final": 26.2331,
      "p05": 22.0,
      "p95": 31.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0003
+     "playoff_prob": 0.0001
     },
     "elo": {
-     "exp_final": 25.7709,
+     "exp_final": 25.8046,
      "p05": 21.0,
      "p95": 31.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0009
+     "playoff_prob": 0.0004
     },
     "dwl": {
-     "exp_final": 23.6723,
+     "exp_final": 23.7307,
      "p05": 20.0,
      "p95": 28.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "winpct": {
-     "exp_final": 25.4374,
+     "exp_final": 25.4268,
      "p05": 21.0,
      "p95": 30.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0001
+     "playoff_prob": 0.0006
     }
    }
   },
@@ -440,40 +440,40 @@
    "team": "川崎ブレイブサンダース",
    "short": "川崎",
    "conf": "東",
-   "wins_now": 10,
-   "games_now": 27,
+   "wins_now": 11,
+   "games_now": 28,
    "by_method": {
     "bt": {
-     "exp_final": 19.0921,
+     "exp_final": 19.6627,
      "p05": 16.0,
      "p95": 23.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "margin": {
-     "exp_final": 21.308,
-     "p05": 17.0,
-     "p95": 25.0,
+     "exp_final": 21.5671,
+     "p05": 18.0,
+     "p95": 26.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "elo": {
-     "exp_final": 23.2026,
+     "exp_final": 23.8006,
      "p05": 19.0,
      "p95": 28.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "dwl": {
-     "exp_final": 18.5136,
-     "p05": 15.0,
-     "p95": 22.0,
+     "exp_final": 20.0853,
+     "p05": 17.0,
+     "p95": 23.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "winpct": {
-     "exp_final": 22.1448,
-     "p05": 18.0,
+     "exp_final": 22.897,
+     "p05": 19.0,
      "p95": 27.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
@@ -488,35 +488,35 @@
    "games_now": 28,
    "by_method": {
     "bt": {
-     "exp_final": 16.8715,
+     "exp_final": 16.8931,
      "p05": 13.0,
      "p95": 21.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "margin": {
-     "exp_final": 14.4319,
+     "exp_final": 14.3998,
      "p05": 11.0,
      "p95": 18.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "elo": {
-     "exp_final": 20.4833,
+     "exp_final": 20.5079,
      "p05": 16.0,
      "p95": 25.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "dwl": {
-     "exp_final": 15.1773,
-     "p05": 12.0,
-     "p95": 18.0,
+     "exp_final": 15.5278,
+     "p05": 13.0,
+     "p95": 19.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "winpct": {
-     "exp_final": 19.8038,
+     "exp_final": 19.8552,
      "p05": 16.0,
      "p95": 24.0,
      "champ_prob": 0.0,
@@ -529,40 +529,40 @@
    "short": "秋田",
    "conf": "東",
    "wins_now": 7,
-   "games_now": 28,
+   "games_now": 29,
    "by_method": {
     "bt": {
-     "exp_final": 15.7045,
+     "exp_final": 15.0789,
      "p05": 12.0,
      "p95": 19.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "margin": {
-     "exp_final": 16.5185,
+     "exp_final": 16.2481,
      "p05": 13.0,
      "p95": 20.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "elo": {
-     "exp_final": 18.9015,
-     "p05": 15.0,
+     "exp_final": 18.2574,
+     "p05": 14.0,
      "p95": 23.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "dwl": {
-     "exp_final": 13.1096,
-     "p05": 10.0,
-     "p95": 16.0,
+     "exp_final": 11.0474,
+     "p05": 9.0,
+     "p95": 14.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "winpct": {
-     "exp_final": 17.6487,
-     "p05": 14.0,
-     "p95": 22.0,
+     "exp_final": 17.1309,
+     "p05": 13.0,
+     "p95": 21.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     }
@@ -576,35 +576,35 @@
    "games_now": 28,
    "by_method": {
     "bt": {
-     "exp_final": 16.6591,
+     "exp_final": 16.5832,
      "p05": 13.0,
-     "p95": 21.0,
+     "p95": 20.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "margin": {
-     "exp_final": 17.2665,
+     "exp_final": 17.2157,
      "p05": 13.0,
      "p95": 21.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "elo": {
-     "exp_final": 18.989,
+     "exp_final": 18.8946,
      "p05": 15.0,
      "p95": 23.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "dwl": {
-     "exp_final": 13.9568,
+     "exp_final": 14.1804,
      "p05": 11.0,
-     "p95": 17.0,
+     "p95": 18.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "winpct": {
-     "exp_final": 17.7294,
+     "exp_final": 17.6872,
      "p05": 14.0,
      "p95": 22.0,
      "champ_prob": 0.0,
@@ -620,39 +620,39 @@
    "games_now": 25,
    "by_method": {
     "bt": {
-     "exp_final": 36.3169,
+     "exp_final": 36.2859,
      "p05": 32.0,
      "p95": 40.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.3618
+     "playoff_prob": 0.3574
     },
     "margin": {
-     "exp_final": 37.9067,
+     "exp_final": 37.8696,
      "p05": 34.0,
      "p95": 42.0,
-     "champ_prob": 0.0004,
-     "playoff_prob": 0.646
+     "champ_prob": 0.0001,
+     "playoff_prob": 0.6406
     },
     "elo": {
-     "exp_final": 32.8962,
+     "exp_final": 32.9053,
      "p05": 28.0,
-     "p95": 38.0,
-     "champ_prob": 0.0,
-     "playoff_prob": 0.2136
+     "p95": 37.0,
+     "champ_prob": 0.0003,
+     "playoff_prob": 0.2084
     },
     "dwl": {
-     "exp_final": 31.1706,
-     "p05": 27.0,
+     "exp_final": 31.2288,
+     "p05": 28.0,
      "p95": 35.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0023
+     "playoff_prob": 0.0022
     },
     "winpct": {
-     "exp_final": 33.8563,
+     "exp_final": 33.8416,
      "p05": 29.0,
      "p95": 38.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.2547
+     "playoff_prob": 0.2539
     }
    }
   },
@@ -664,39 +664,39 @@
    "games_now": 24,
    "by_method": {
     "bt": {
-     "exp_final": 38.4879,
+     "exp_final": 38.4747,
      "p05": 34.0,
-     "p95": 43.0,
-     "champ_prob": 0.0001,
-     "playoff_prob": 0.7182
+     "p95": 42.0,
+     "champ_prob": 0.0,
+     "playoff_prob": 0.7208
     },
     "margin": {
-     "exp_final": 36.9063,
+     "exp_final": 36.9406,
      "p05": 33.0,
      "p95": 41.0,
-     "champ_prob": 0.0,
-     "playoff_prob": 0.4765
+     "champ_prob": 0.0002,
+     "playoff_prob": 0.4821
     },
     "elo": {
-     "exp_final": 34.8198,
+     "exp_final": 34.7867,
      "p05": 30.0,
-     "p95": 40.0,
+     "p95": 39.0,
      "champ_prob": 0.0007,
-     "playoff_prob": 0.4502
+     "playoff_prob": 0.4495
     },
     "dwl": {
-     "exp_final": 31.0118,
+     "exp_final": 31.0244,
      "p05": 27.0,
      "p95": 35.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0026
+     "playoff_prob": 0.0034
     },
     "winpct": {
-     "exp_final": 35.4249,
+     "exp_final": 35.402,
      "p05": 31.0,
      "p95": 40.0,
-     "champ_prob": 0.0,
-     "playoff_prob": 0.4694
+     "champ_prob": 0.0003,
+     "playoff_prob": 0.4651
     }
    }
   },
@@ -708,39 +708,39 @@
    "games_now": 27,
    "by_method": {
     "bt": {
-     "exp_final": 32.2873,
+     "exp_final": 32.3593,
      "p05": 28.0,
      "p95": 36.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0351
+     "playoff_prob": 0.0371
     },
     "margin": {
-     "exp_final": 32.679,
+     "exp_final": 32.7037,
      "p05": 29.0,
      "p95": 37.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.047
+     "playoff_prob": 0.0512
     },
     "elo": {
-     "exp_final": 33.6795,
+     "exp_final": 33.778,
      "p05": 29.0,
      "p95": 38.0,
-     "champ_prob": 0.0005,
-     "playoff_prob": 0.2997
+     "champ_prob": 0.0004,
+     "playoff_prob": 0.311
     },
     "dwl": {
-     "exp_final": 34.4512,
+     "exp_final": 34.5688,
      "p05": 31.0,
      "p95": 38.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.054
+     "playoff_prob": 0.0659
     },
     "winpct": {
-     "exp_final": 34.8638,
+     "exp_final": 34.8884,
      "p05": 30.0,
      "p95": 39.0,
      "champ_prob": 0.0001,
-     "playoff_prob": 0.3819
+     "playoff_prob": 0.3883
     }
    }
   },
@@ -752,36 +752,36 @@
    "games_now": 26,
    "by_method": {
     "bt": {
-     "exp_final": 11.4865,
+     "exp_final": 11.5288,
      "p05": 8.0,
      "p95": 15.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "margin": {
-     "exp_final": 11.4713,
+     "exp_final": 11.4596,
      "p05": 8.0,
      "p95": 15.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "elo": {
-     "exp_final": 15.0692,
+     "exp_final": 15.1153,
      "p05": 11.0,
      "p95": 20.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "dwl": {
-     "exp_final": 12.6997,
-     "p05": 9.0,
-     "p95": 16.0,
+     "exp_final": 13.1803,
+     "p05": 10.0,
+     "p95": 17.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "winpct": {
-     "exp_final": 12.5985,
-     "p05": 9.0,
+     "exp_final": 12.469,
+     "p05": 8.0,
      "p95": 17.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
@@ -792,41 +792,41 @@
    "team": "信州ブレイブウォリアーズ",
    "short": "信州",
    "conf": "西",
-   "wins_now": 8,
-   "games_now": 28,
+   "wins_now": 9,
+   "games_now": 29,
    "by_method": {
     "bt": {
-     "exp_final": 16.95,
-     "p05": 13.0,
+     "exp_final": 17.7606,
+     "p05": 14.0,
      "p95": 21.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "margin": {
-     "exp_final": 16.8683,
-     "p05": 13.0,
+     "exp_final": 17.5559,
+     "p05": 14.0,
      "p95": 21.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "elo": {
-     "exp_final": 19.9417,
-     "p05": 16.0,
-     "p95": 24.0,
+     "exp_final": 20.873,
+     "p05": 17.0,
+     "p95": 25.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "dwl": {
-     "exp_final": 13.4609,
-     "p05": 10.0,
-     "p95": 17.0,
+     "exp_final": 14.5888,
+     "p05": 12.0,
+     "p95": 18.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "winpct": {
-     "exp_final": 19.2957,
-     "p05": 15.0,
-     "p95": 24.0,
+     "exp_final": 20.3049,
+     "p05": 16.0,
+     "p95": 25.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     }
@@ -840,38 +840,38 @@
    "games_now": 25,
    "by_method": {
     "bt": {
-     "exp_final": 51.1139,
+     "exp_final": 51.2037,
      "p05": 48.0,
      "p95": 54.0,
-     "champ_prob": 0.9653,
+     "champ_prob": 0.9687,
      "playoff_prob": 1.0
     },
     "margin": {
-     "exp_final": 49.2086,
+     "exp_final": 49.2347,
      "p05": 45.0,
      "p95": 53.0,
-     "champ_prob": 0.9196,
+     "champ_prob": 0.919,
      "playoff_prob": 1.0
     },
     "elo": {
-     "exp_final": 45.5702,
+     "exp_final": 45.5884,
      "p05": 41.0,
      "p95": 50.0,
-     "champ_prob": 0.7776,
-     "playoff_prob": 0.9998
+     "champ_prob": 0.7752,
+     "playoff_prob": 0.9994
     },
     "dwl": {
-     "exp_final": 52.4835,
+     "exp_final": 52.2502,
      "p05": 49.0,
      "p95": 55.0,
-     "champ_prob": 0.9957,
+     "champ_prob": 0.9953,
      "playoff_prob": 1.0
     },
     "winpct": {
-     "exp_final": 48.0553,
+     "exp_final": 48.0818,
      "p05": 44.0,
      "p95": 52.0,
-     "champ_prob": 0.8231,
+     "champ_prob": 0.83,
      "playoff_prob": 1.0
     }
    }
@@ -884,35 +884,35 @@
    "games_now": 27,
    "by_method": {
     "bt": {
-     "exp_final": 9.6846,
+     "exp_final": 9.6567,
      "p05": 7.0,
      "p95": 13.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "margin": {
-     "exp_final": 7.9489,
+     "exp_final": 7.9286,
      "p05": 5.0,
      "p95": 11.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "elo": {
-     "exp_final": 15.2032,
+     "exp_final": 15.0884,
      "p05": 11.0,
      "p95": 20.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "dwl": {
-     "exp_final": 11.5505,
-     "p05": 8.0,
+     "exp_final": 11.8169,
+     "p05": 9.0,
      "p95": 15.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "winpct": {
-     "exp_final": 13.0017,
+     "exp_final": 12.9447,
      "p05": 9.0,
      "p95": 17.0,
      "champ_prob": 0.0,
@@ -928,39 +928,39 @@
    "games_now": 27,
    "by_method": {
     "bt": {
-     "exp_final": 31.6099,
-     "p05": 27.0,
+     "exp_final": 31.6724,
+     "p05": 28.0,
      "p95": 36.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0196
+     "playoff_prob": 0.0182
     },
     "margin": {
-     "exp_final": 34.1948,
+     "exp_final": 34.1977,
      "p05": 30.0,
      "p95": 38.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.1208
+     "playoff_prob": 0.1234
     },
     "elo": {
-     "exp_final": 29.9657,
-     "p05": 26.0,
-     "p95": 34.0,
-     "champ_prob": 0.0,
-     "playoff_prob": 0.0332
-    },
-    "dwl": {
-     "exp_final": 33.045,
-     "p05": 29.0,
-     "p95": 37.0,
-     "champ_prob": 0.0,
-     "playoff_prob": 0.0137
-    },
-    "winpct": {
-     "exp_final": 29.8324,
+     "exp_final": 29.9859,
      "p05": 25.0,
      "p95": 34.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.02
+     "playoff_prob": 0.0356
+    },
+    "dwl": {
+     "exp_final": 33.0584,
+     "p05": 29.0,
+     "p95": 37.0,
+     "champ_prob": 0.0,
+     "playoff_prob": 0.0171
+    },
+    "winpct": {
+     "exp_final": 29.8243,
+     "p05": 25.0,
+     "p95": 34.0,
+     "champ_prob": 0.0,
+     "playoff_prob": 0.0177
     }
    }
   },
@@ -972,39 +972,39 @@
    "games_now": 27,
    "by_method": {
     "bt": {
-     "exp_final": 44.8291,
+     "exp_final": 44.7493,
      "p05": 41.0,
      "p95": 49.0,
-     "champ_prob": 0.0346,
-     "playoff_prob": 0.9985
+     "champ_prob": 0.0313,
+     "playoff_prob": 0.998
     },
     "margin": {
-     "exp_final": 44.1377,
+     "exp_final": 44.1264,
      "p05": 40.0,
      "p95": 48.0,
-     "champ_prob": 0.0798,
-     "playoff_prob": 0.9947
+     "champ_prob": 0.0806,
+     "playoff_prob": 0.9951
     },
     "elo": {
-     "exp_final": 42.4851,
+     "exp_final": 42.4651,
      "p05": 38.0,
      "p95": 47.0,
-     "champ_prob": 0.2205,
-     "playoff_prob": 0.993
+     "champ_prob": 0.2217,
+     "playoff_prob": 0.9942
     },
     "dwl": {
-     "exp_final": 44.1627,
+     "exp_final": 44.0074,
      "p05": 40.0,
      "p95": 48.0,
-     "champ_prob": 0.0043,
-     "playoff_prob": 0.995
+     "champ_prob": 0.0046,
+     "playoff_prob": 0.993
     },
     "winpct": {
-     "exp_final": 44.5746,
+     "exp_final": 44.4957,
      "p05": 40.0,
      "p95": 49.0,
-     "champ_prob": 0.1766,
-     "playoff_prob": 0.9995
+     "champ_prob": 0.1696,
+     "playoff_prob": 0.9989
     }
    }
   },
@@ -1016,39 +1016,39 @@
    "games_now": 26,
    "by_method": {
     "bt": {
-     "exp_final": 29.4301,
+     "exp_final": 29.4304,
      "p05": 25.0,
      "p95": 34.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0028
+     "playoff_prob": 0.0026
     },
     "margin": {
-     "exp_final": 29.9594,
+     "exp_final": 29.9587,
      "p05": 26.0,
      "p95": 34.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0045
+     "playoff_prob": 0.005
     },
     "elo": {
-     "exp_final": 28.2419,
+     "exp_final": 28.2514,
      "p05": 24.0,
      "p95": 33.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0099
+     "playoff_prob": 0.0075
     },
     "dwl": {
-     "exp_final": 30.1927,
+     "exp_final": 30.3226,
      "p05": 26.0,
      "p95": 34.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0004
+     "playoff_prob": 0.001
     },
     "winpct": {
-     "exp_final": 27.7867,
+     "exp_final": 27.7992,
      "p05": 23.0,
      "p95": 32.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0029
+     "playoff_prob": 0.0023
     }
    }
   },
@@ -1060,39 +1060,39 @@
    "games_now": 26,
    "by_method": {
     "bt": {
-     "exp_final": 37.4672,
-     "p05": 33.0,
+     "exp_final": 37.4625,
+     "p05": 34.0,
      "p95": 41.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.5595
+     "playoff_prob": 0.5684
     },
     "margin": {
-     "exp_final": 37.4565,
+     "exp_final": 37.4346,
      "p05": 33.0,
      "p95": 41.0,
-     "champ_prob": 0.0002,
-     "playoff_prob": 0.5662
+     "champ_prob": 0.0001,
+     "playoff_prob": 0.5618
     },
     "elo": {
-     "exp_final": 34.5507,
+     "exp_final": 34.5256,
      "p05": 30.0,
      "p95": 39.0,
-     "champ_prob": 0.0005,
-     "playoff_prob": 0.4172
+     "champ_prob": 0.0013,
+     "playoff_prob": 0.4089
     },
     "dwl": {
-     "exp_final": 39.7785,
+     "exp_final": 39.7132,
      "p05": 36.0,
      "p95": 43.0,
-     "champ_prob": 0.0,
-     "playoff_prob": 0.7899
+     "champ_prob": 0.0001,
+     "playoff_prob": 0.7889
     },
     "winpct": {
-     "exp_final": 35.0565,
+     "exp_final": 34.9546,
      "p05": 31.0,
      "p95": 39.0,
-     "champ_prob": 0.0002,
-     "playoff_prob": 0.412
+     "champ_prob": 0.0,
+     "playoff_prob": 0.4033
     }
    }
   },
@@ -1101,40 +1101,40 @@
    "short": "神戸",
    "conf": "西",
    "wins_now": 5,
-   "games_now": 27,
+   "games_now": 28,
    "by_method": {
     "bt": {
-     "exp_final": 10.7923,
-     "p05": 8.0,
-     "p95": 14.0,
+     "exp_final": 10.0332,
+     "p05": 7.0,
+     "p95": 13.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "margin": {
-     "exp_final": 12.3877,
-     "p05": 9.0,
-     "p95": 16.0,
+     "exp_final": 11.7243,
+     "p05": 8.0,
+     "p95": 15.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "elo": {
-     "exp_final": 15.7173,
-     "p05": 12.0,
-     "p95": 20.0,
+     "exp_final": 14.7884,
+     "p05": 11.0,
+     "p95": 19.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "dwl": {
-     "exp_final": 8.3985,
-     "p05": 6.0,
-     "p95": 11.0,
+     "exp_final": 6.7671,
+     "p05": 5.0,
+     "p95": 9.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     },
     "winpct": {
-     "exp_final": 13.9773,
+     "exp_final": 13.3016,
      "p05": 10.0,
-     "p95": 18.0,
+     "p95": 17.0,
      "champ_prob": 0.0,
      "playoff_prob": 0.0
     }
@@ -1148,39 +1148,39 @@
    "games_now": 29,
    "by_method": {
     "bt": {
-     "exp_final": 31.7749,
+     "exp_final": 31.7989,
      "p05": 28.0,
      "p95": 36.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0196
+     "playoff_prob": 0.0194
     },
     "margin": {
-     "exp_final": 30.9722,
+     "exp_final": 30.9858,
      "p05": 27.0,
      "p95": 35.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.0116
+     "playoff_prob": 0.0108
     },
     "elo": {
-     "exp_final": 32.943,
+     "exp_final": 32.9748,
      "p05": 29.0,
      "p95": 37.0,
-     "champ_prob": 0.0002,
-     "playoff_prob": 0.2109
+     "champ_prob": 0.0004,
+     "playoff_prob": 0.2063
     },
     "dwl": {
-     "exp_final": 38.3588,
+     "exp_final": 38.2155,
      "p05": 35.0,
      "p95": 42.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.5579
+     "playoff_prob": 0.5442
     },
     "winpct": {
-     "exp_final": 32.3042,
+     "exp_final": 32.3084,
      "p05": 28.0,
      "p95": 37.0,
      "champ_prob": 0.0,
-     "playoff_prob": 0.1088
+     "playoff_prob": 0.1105
     }
    }
   }
