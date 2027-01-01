@@ -34,6 +34,7 @@ import csv
 import os
 import re
 import sys
+import time
 import urllib.request
 from collections import Counter
 from datetime import date
@@ -200,11 +201,24 @@ def validate_and_merge(existing, fetched, today=None):
     return merged, new_games, problems, warnings
 
 
-def fetch_html():
-    req = urllib.request.Request(DAZN_URL,
-                                 headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+def fetch_html(attempts=3):
+    """DAZNページを取得する。403等の場合は間隔を空けて再試行する。"""
+    headers = {"User-Agent": USER_AGENT,
+               "Accept-Language": "ja-JP,ja;q=0.9"}
+    last_error = None
+    for attempt in range(attempts):
+        if attempt:
+            wait = 20 * attempt
+            print(f"{wait}秒待って再試行します（{attempt + 1}/{attempts}）...")
+            time.sleep(wait)
+        req = urllib.request.Request(DAZN_URL, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return resp.read().decode("utf-8", errors="replace")
+        except Exception as e:  # HTTPError / URLError / timeout
+            last_error = e
+            print(f"取得試行{attempt + 1}回目失敗: {e}", file=sys.stderr)
+    raise last_error
 
 
 def main():
