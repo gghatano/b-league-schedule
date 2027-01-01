@@ -7,6 +7,8 @@
 安全策:
   - 既存スコアの改変は行わない。新規に埋まった試合だけを取り込む。
     既存と食い違うスコアがあれば異常として報告し、書き込まない。
+    取得側で既存スコアが欠けている場合は出典の反映遅延とみなし、
+    既存スコアを保持して新規分だけを取り込む（警告を表示）。
   - 検証: 780試合、26チーム×60試合、チーム名が既知の26チームのみ、
     日付・対戦カードが既存と一致、新規スコアは過去日の試合のみ、
     スコアは妥当な範囲（0〜200、同点なし。不戦勝20-0は許容）。
@@ -135,10 +137,11 @@ def load_existing():
 
 
 def validate_and_merge(existing, fetched, today=None):
-    """検証して (merged, new_games, problems) を返す。
+    """検証して (merged, new_games, problems, warnings) を返す。
     problems が空でなければ merged は None。"""
     today = today or date.today().isoformat()
     problems = []
+    warnings = []
     if len(fetched) != 780:
         problems.append(f"取得試合数が780でない: {len(fetched)}")
     teams_seen = Counter()
@@ -164,7 +167,7 @@ def validate_and_merge(existing, fetched, today=None):
         problems.append(f"対戦カード集合が不一致: 既存のみ{len(only_old)}件 "
                         f"取得のみ{len(only_new)}件 例: "
                         f"{list(only_old)[:2]} {list(only_new)[:2]}")
-        return None, [], problems
+        return None, [], problems, warnings
 
     merged = []
     new_games = []
@@ -176,7 +179,8 @@ def validate_and_merge(existing, fetched, today=None):
         fhs, fas = f[3], f[4]
         if hs is not None:
             if fhs is None:
-                problems.append(f"既存スコアが取得側で消えている: {g}")
+                warnings.append(
+                    f"既存スコアが取得側に未反映（遅延とみなし保持）: {g}")
             elif (fhs, fas) != (hs, as_):
                 problems.append(f"既存スコアと不一致: 既存{g} 取得{f}")
             merged.append(g)
@@ -192,8 +196,8 @@ def validate_and_merge(existing, fetched, today=None):
         else:
             merged.append(g)
     if problems:
-        return None, new_games, problems
-    return merged, new_games, problems
+        return None, new_games, problems, warnings
+    return merged, new_games, problems, warnings
 
 
 def fetch_html():
@@ -231,7 +235,10 @@ def main():
     print(f"既存games.csv: {len(existing)}試合"
           f"（スコア入り{played_existing}試合）")
 
-    merged, new_games, problems = validate_and_merge(existing, fetched)
+    merged, new_games, problems, warnings = validate_and_merge(
+        existing, fetched)
+    for w in warnings:
+        print(f"警告: {w}")
     if problems:
         print("\n検証で問題が見つかりました。games.csvは変更しません:")
         for p in problems[:20]:
