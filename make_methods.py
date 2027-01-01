@@ -22,13 +22,13 @@ except FileNotFoundError:
 CSS = """
 :root{--bg:#f6f8fa;--surface:#fff;--surface2:#eef3f7;--text:#1c2733;
 --muted:#5a6b7a;--border:#dbe4ec;--accent:#0b4f7c;--accent-soft:#dbe9f6;
---orange:#d55e00;--radius:14px;--shadow:0 1px 3px rgba(16,42,67,.08)}
+--orange:#d55e00;--radius:10px;--radius-s:6px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px}
 @media (prefers-color-scheme:dark){:root{--bg:#0e141b;--surface:#16202b;
 --surface2:#1c2a38;--text:#e6edf3;--muted:#9db0c1;--border:#2a3a4a;
 --accent:#6db3e8;--accent-soft:#17354d}}
 *{box-sizing:border-box}
 body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",
-"Yu Gothic UI",Meiryo,sans-serif;font-size:16px;line-height:1.85;
+"Yu Gothic UI",Meiryo,sans-serif;font-size:16px;line-height:1.65;
 color:var(--text);background:var(--bg);margin:0}
 header{position:sticky;top:0;background:var(--surface);
 border-bottom:1px solid var(--border);z-index:10}
@@ -38,35 +38,34 @@ gap:14px;align-items:center;flex-wrap:wrap}
 font-weight:600}
 .header-inner a:hover{color:var(--accent)}
 .header-inner .site{color:var(--text);font-weight:800}
-main{max-width:860px;margin:0 auto;padding:28px 16px 80px}
-article{background:var(--surface);border:1px solid var(--border);
-border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
-@media (max-width:640px){article{padding:22px 18px}}
+main{max-width:860px;margin:0 auto;padding:var(--space-6) var(--space-4) var(--space-7)}
+article{background:transparent;border-top:4px solid var(--accent);padding:var(--space-6) 0 0}
+@media (max-width:640px){article{padding-top:var(--space-5)}}
 .kicker{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent);
 margin:0 0 6px}
-h1{font-size:clamp(24px,4vw,32px);line-height:1.4;margin:0 0 8px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.25;letter-spacing:-.01em;margin:0 0 var(--space-3)}
 .tagline{color:var(--muted);font-size:16px;margin:0 0 8px}
-h2{font-size:20px;margin:34px 0 10px;border-bottom:2px solid var(--accent-soft);
-padding-bottom:6px}
-h3{font-size:16.5px;margin:22px 0 6px}
-.formula{background:var(--surface2);border-radius:10px;padding:12px 18px;
+h2{font-size:clamp(24px,3.5vw,30px);line-height:1.35;margin:var(--space-7) 0 var(--space-3);border-top:1px solid var(--border);padding-top:var(--space-5)}
+h3{font-size:19px;line-height:1.4;margin:var(--space-5) 0 var(--space-2)}
+.formula{background:var(--surface2);border-radius:var(--radius-s);padding:var(--space-3) var(--space-4);
 overflow-x:auto}
 mjx-container{color:var(--text);overflow-x:auto;overflow-y:hidden;padding:2px 0}
-.callout{background:var(--surface2);border-left:4px solid var(--accent);
-border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
+.callout{background:var(--surface2);border-left:3px solid var(--accent);
+padding:var(--space-3) var(--space-4);margin:var(--space-4) 0}
 .note{font-size:14px;color:var(--muted)}
-table{border-collapse:collapse;font-size:14.5px;margin:12px 0;width:100%}
+table{border-collapse:collapse;font-size:14.5px;margin:var(--space-3) 0;width:100%;font-variant-numeric:tabular-nums}
 th,td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left}
-th{background:var(--surface2)}
+thead th{background:transparent;border-bottom:2px solid var(--muted)}
 ul{padding-left:1.3em}
 .refs{font-size:14px;color:var(--muted)}
 nav.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px;
 flex-wrap:wrap}
-nav.pager a{background:var(--surface);border:1px solid var(--border);
-border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:700;
+nav.pager a{background:transparent;border:1px solid var(--border);
+border-radius:999px;padding:var(--space-2) var(--space-4);text-decoration:none;font-weight:700;
 font-size:14px;color:var(--accent)}
-footer{color:var(--muted);font-size:13.5px;text-align:center;padding:20px}
-a{color:var(--accent)}
+footer{color:var(--muted);font-size:13.5px;text-align:left;padding:var(--space-5) var(--space-4)}
+a{color:var(--accent);text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 """
 
 NAV = [("index", "手法一覧"), ("winpct", "1. 素の勝率"),
