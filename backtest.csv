@@ -1,18 +1,18 @@
 design,method,label,n,accuracy,log_loss,brier
-holdout_fixed,bt,Bradley-Terry,71,0.7465,0.519,0.1723
-holdout_fixed,margin,得失点差モデル,71,0.7465,0.514,0.1703
-holdout_fixed,elo,Elo,71,0.7324,0.5747,0.1937
-holdout_fixed,dwl,Dynamic win-lose,71,0.7324,0.5667,0.1859
-holdout_fixed,winpct,素の勝率（参考）,71,0.7324,0.551,0.1847
-holdout_fixed,home,ホーム常勝（基準）,71,0.5634,0.6875,0.2472
-holdout_fixed,coin,コインフリップ（基準）,71,0.5634,0.6931,0.25
-holdout_dynamic,elo,Elo,71,0.7324,0.5698,0.1918
-holdout_dynamic,dwl,Dynamic win-lose,71,0.7183,0.6144,0.2073
-holdout_dynamic,winpct,素の勝率（参考）,71,0.7465,0.5477,0.1832
-rolling,bt,Bradley-Terry,244,0.7049,0.5724,0.1937
-rolling,margin,得失点差モデル,244,0.7295,0.5402,0.1815
-rolling,elo,Elo,244,0.7213,0.6061,0.208
-rolling,dwl,Dynamic win-lose,244,0.709,0.7257,0.2184
-rolling,winpct,素の勝率（参考）,244,0.709,0.6202,0.2143
-rolling,home,ホーム常勝（基準）,244,0.5328,0.6917,0.2493
-rolling,coin,コインフリップ（基準）,244,0.5615,0.6931,0.25
+holdout_fixed,bt,Bradley-Terry,62,0.7419,0.5175,0.1747
+holdout_fixed,margin,得失点差モデル,62,0.7258,0.5252,0.1759
+holdout_fixed,elo,Elo,62,0.7419,0.5766,0.1948
+holdout_fixed,dwl,Dynamic win-lose,62,0.7419,0.5558,0.1816
+holdout_fixed,winpct,素の勝率（参考）,62,0.7097,0.5511,0.1853
+holdout_fixed,home,ホーム常勝（基準）,62,0.5484,0.6891,0.248
+holdout_fixed,coin,コインフリップ（基準）,62,0.5484,0.6931,0.25
+holdout_dynamic,elo,Elo,62,0.6774,0.5783,0.196
+holdout_dynamic,dwl,Dynamic win-lose,62,0.6935,0.6256,0.2125
+holdout_dynamic,winpct,素の勝率（参考）,62,0.7419,0.5566,0.1877
+rolling,bt,Bradley-Terry,247,0.7045,0.5727,0.1938
+rolling,margin,得失点差モデル,247,0.7287,0.5413,0.182
+rolling,elo,Elo,247,0.7206,0.6063,0.2081
+rolling,dwl,Dynamic win-lose,247,0.7126,0.7191,0.2161
+rolling,winpct,素の勝率（参考）,247,0.7085,0.6208,0.2146
+rolling,home,ホーム常勝（基準）,247,0.5304,0.692,0.2494
+rolling,coin,コインフリップ（基準）,247,0.5587,0.6931,0.25
