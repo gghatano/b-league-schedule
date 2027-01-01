@@ -700,7 +700,7 @@ html += """
   <ul>
     <li>まだシーズン中盤（消化率4割強）で、地力の推定には誤差があります。順位が数個入れ替わる程度の不確かさはあるので、数字は目安として読んでください。</li>
     <li>チームの地力は怪我・移籍・戦術の浸透でシーズン中に変わります。結果1〜4は「平均の強さ」、結果5は「直近の勢い」を見ているので、両者の差はその変化の表れでもあります。</li>
-    <li>データのカットオフは2026年12月30日です。12月30日の7試合は、出典ページ（DAZN）の表が未反映だったため、公式サイト・報道の結果から手動で投入しました。</li>
+    <li>データのカットオフは2026年12月30日です。12月30日の7試合は、当時の出典ページ（DAZN）の表が未反映だったため、公式サイト・報道の結果から手動で投入しました。その後、出典をB.LEAGUE公式サイトへ切り替え、実施済み全試合の一致を照合済みです。</li>
     <li>手法の詳しい解説と数式、データと再現方法は <a href="https://github.com/gghatano/b-league-schedule">リポジトリのREADME</a> にあります。</li>
   </ul>
 </section>
@@ -719,7 +719,7 @@ html += """
     <li>Page, L., Brin, S., Motwani, R. &amp; Winograd, T. (1999). The PageRank citation ranking: Bringing order to the web. Stanford InfoLab Technical Report.</li>
     <li>Blondel, V. D., Guillaume, J.-L., Lambiotte, R. &amp; Lefebvre, E. (2008). Fast unfolding of communities in large networks. <em>Journal of Statistical Mechanics</em>, 2008(10), P10008.（Louvain法）</li>
     <li>B.LEAGUE「リーグ戦試合実施要項」第9条（チャンピオンシップ進出枠：各地区上位3クラブ＋ワイルドカード2クラブ）。</li>
-    <li>データ出典: DAZN「B.LEAGUE PREMIER 2026-27｜日程・放送予定・出場チーム・開始時間・試合結果・順位表」。2026年12月30日の7試合のみ、DAZN未反映のためB.LEAGUE公式サイトと報道（日経・バスケットボールキング）の結果から手動投入。</li>
+    <li>データ出典: B.LEAGUE公式サイト「日程・結果」（2027年1月1日にDAZNまとめページから切り替え、実施済み351試合全件の一致を照合済み）。</li>
   </ol>
   <p class="note">各手法の解説ページ（<a href="methods/index.html">methods/</a>）にも、手法ごとの参考文献を載せています。</p>
 </section>
