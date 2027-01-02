@@ -6,6 +6,8 @@ B.LEAGUE PREMIER 2026-27 シーズン、2026年12月30日時点（実施済み35
 
 **[▶ グラフ付きレポートを見る](https://gghatano.github.io/b-league-schedule/)**
 
+**[▶ チーム別ページ（相手別に日程の内訳を見る）](https://gghatano.github.io/b-league-schedule/teams/)**
+
 ---
 
 ## 結論を先に

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チーム別 日程の恵まれ度｜Bリーグ日程分析 1月1日時点</title>
+<meta name="description" content="B.LEAGUE PREMIER 2026-27、2027年1月1日時点。全26チームの日程分・残り日程分・CS進出確率と、相手別内訳へのリンク。">
+<style>
+:root{
+  --bg:#f6f8fa; --surface:#ffffff; --surface2:#eef3f7;
+  --text:#1c2733; --muted:#5a6b7a; --border:#dbe4ec;
+  --accent:#0b4f7c; --accent-soft:#dbe9f6;
+  --orange:#d55e00; --orange-soft:#fde8d7;
+  --blue:#0072b2; --blue-soft:#dbe9f6;
+  --grayblue:#8296a8; --green-soft:#dcefe0; --green-text:#1e5c2e;
+  --radius-s:6px;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-5:24px; --space-6:32px; --space-7:48px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e141b; --surface:#16202b; --surface2:#1c2a38;
+    --text:#e6edf3; --muted:#9db0c1; --border:#2a3a4a;
+    --accent:#6db3e8; --accent-soft:#17354d;
+    --orange-soft:#4a2c12; --blue-soft:#17354d;
+    --green-soft:#173d24; --green-text:#8fd6a4;
+  }
+}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  font-size:16px;line-height:1.65;color:var(--text);background:var(--bg);margin:0}
+a{color:var(--accent);text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{border-bottom:1px solid var(--border);background:var(--surface)}
+.header-inner{max-width:980px;margin:0 auto;padding:12px 16px;display:flex;
+  align-items:baseline;gap:16px;flex-wrap:wrap}
+.site-title{font-weight:800;font-size:15px;color:var(--text);text-decoration:none}
+nav.topnav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.topnav a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;
+  padding:6px 12px;border-radius:999px}
+nav.topnav a:hover{background:var(--surface2);color:var(--text)}
+nav.topnav a.active{background:var(--accent-soft);color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:var(--space-5) var(--space-4) var(--space-7)}
+.hero{background:var(--surface);border-top:4px solid var(--accent);
+  padding:var(--space-6) 0 var(--space-5);margin-bottom:var(--space-5)}
+.hero .kicker{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent);margin:0 0 8px}
+.hero h1{font-size:clamp(30px,5vw,42px);line-height:1.25;letter-spacing:-.01em;margin:0 0 var(--space-3)}
+.hero .dateline{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);border-radius:999px;padding:3px 14px;margin:0}
+.hero .lead{font-size:16.5px;margin:var(--space-4) 0 0;max-width:46em}
+section.block{background:var(--surface);border-top:1px solid var(--border);
+  padding:var(--space-6) 0;margin-bottom:var(--space-6)}
+.sec-head{margin-bottom:var(--space-5)}
+.sec-head .sec-kicker{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent);margin:0 0 4px}
+.sec-head h2{font-size:clamp(24px,3.5vw,30px);line-height:1.3;letter-spacing:-.01em;margin:0}
+.sec-head .method{font-size:13px;color:var(--muted);margin:6px 0 0}
+.guide{font-size:15px;background:var(--surface2);border-left:3px solid var(--grayblue);
+  padding:var(--space-3) var(--space-4);margin:0 0 var(--space-5);max-width:48em}
+.note{font-size:13.5px;color:var(--muted);line-height:1.65}
+.key-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-5) var(--space-6)}
+@media (min-width:720px){.key-grid{grid-template-columns:repeat(4,1fr)}}
+.key{border-top:3px solid var(--grayblue);padding-top:var(--space-3)}
+.key.accent{border-top-color:var(--accent)}
+.key .label{font-size:13px;font-weight:700;color:var(--muted);margin:0}
+.key .value{font-size:28px;font-weight:800;line-height:1.3;margin:2px 0;
+  font-variant-numeric:tabular-nums}
+.key .sub{font-size:13.5px;color:var(--muted);margin:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;
+  border-top:2px solid var(--grayblue);border-bottom:1px solid var(--border)}
+table.data{border-collapse:separate;border-spacing:0;font-size:13.5px;
+  font-variant-numeric:tabular-nums;width:100%}
+table.data caption{text-align:left;font-size:13px;font-weight:700;color:var(--text);
+  padding:var(--space-3) 0}
+table.data th,table.data td{border:0;border-bottom:1px solid var(--border);
+  padding:8px 6px;text-align:right;white-space:nowrap}
+table.data thead th{background:transparent;border-bottom:2px solid var(--grayblue)}
+table.data th:first-child,table.data td.team{position:sticky;left:0;
+  background:var(--surface);z-index:1;text-align:left;font-weight:700}
+table.data thead th:first-child{background:var(--surface);z-index:2}
+table.data td.pos{color:var(--orange);font-weight:700}
+table.data td.neg{color:var(--blue);font-weight:700}
+.contrib-bar{display:inline-block;vertical-align:middle;width:44px;height:9px;
+  border-radius:4px;background:var(--surface2);position:relative;margin-right:8px}
+.contrib-bar i{position:absolute;top:0;height:100%;border-radius:4px}
+.contrib-bar i.pos{background:var(--orange)}
+.contrib-bar i.neg{background:var(--blue)}
+figure.chart{margin:0 0 var(--space-5)}
+figure.chart figcaption{font-size:13px;font-weight:700;margin-bottom:var(--space-2)}
+.team-links{list-style:none;margin:0;padding:0;display:grid;
+  grid-template-columns:repeat(2,1fr);gap:2px var(--space-5)}
+@media (min-width:720px){.team-links{grid-template-columns:repeat(4,1fr)}}
+.team-links a{display:block;padding:6px 8px;border-radius:var(--radius-s);
+  text-decoration:none;font-weight:600}
+.team-links a:hover{background:var(--surface2)}
+.team-links a.current{background:var(--accent-soft);color:var(--accent)}
+footer{color:var(--muted);font-size:13.5px;padding:var(--space-5) 0 0;
+  line-height:1.7;border-top:1px solid var(--border)}
+@media (max-width:640px){
+  .hero{padding:var(--space-5) 0 var(--space-4)}
+  .hero h1{font-size:28px}
+  .hero .lead{font-size:15px}
+  section.block{padding:var(--space-5) 0;margin-bottom:var(--space-5)}
+  .key .value{font-size:24px}
+}
+</style></head><body>
+<header><div class="header-inner">
+<a class="site-title" href="../index.html">Bリーグ日程の恵まれ度分析</a>
+<nav class="topnav" aria-label="ナビゲーション"><a href="../index.html">トップ（CS進出確率）</a><a href="index.html" class="active">チーム別</a><a href="../methods/index.html">手法解説</a></nav>
+</div></header>
+<main>
+
+<div class="hero">
+  <p class="kicker">チーム別｜日程の恵まれ度</p>
+  <h1>チーム別に見る、日程の恵まれ度</h1>
+  <p class="dateline">2027年1月1日時点｜354／780試合消化</p>
+  <p class="lead">各チームのページで、「どの相手と何回当たったことが、日程を楽に／きつくしているのか」を
+  相手ごとの寄与（勝ち星換算）で確認できます。チーム名を押してください。</p>
+</div>
+<section class="block">
+  <div class="sec-head"><p class="sec-kicker">ALL TEAMS</p>
+  <h2>日程に恵まれていた順</h2>
+  <p class="method">日程分は「平均的な日程だった場合と比べて、実際の日程で何勝得したか」。残り日程分は正なら残りが楽、負ならきつい</p></div>
+  <div class="table-wrap"><table class="data"><caption>日程分が大きい順（恵まれていた順）</caption><thead><tr><th scope="col">チーム</th><th scope="col">地区</th><th scope="col">現在の順位</th><th scope="col">勝敗</th><th scope="col">推定順位</th><th scope="col">日程分（勝）</th><th scope="col">運分（勝）</th><th scope="col">残り日程分（勝）</th><th scope="col">CS進出確率</th></tr></thead><tbody><tr><td class="team"><a href="chiba-j.html">千葉J</a></td><td>東</td><td>14位</td><td>15勝14敗</td><td>17位</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:50.0%"></i></span>+2.37</td><td>+1.37</td><td>-1.46</td><td>0.0%</td></tr><tr><td class="team"><a href="kawasaki.html">川崎</a></td><td>東</td><td>19位</td><td>11勝17敗</td><td>18位</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:48.5%"></i></span>+2.30</td><td>-1.93</td><td>-1.57</td><td>0.0%</td></tr><tr><td class="team"><a href="toyama.html">富山</a></td><td>東</td><td>10位</td><td>16勝12敗</td><td>19位</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:44.8%"></i></span>+2.13</td><td>+3.72</td><td>-1.38</td><td>0.0%</td></tr><tr><td class="team"><a href="kyoto.html">京都</a></td><td>西</td><td>7位</td><td>17勝10敗</td><td>12位</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:41.3%"></i></span>+1.96</td><td>-0.04</td><td>-2.72</td><td>5.1%</td></tr><tr><td class="team"><a href="yokohama-bc.html">横浜BC</a></td><td>東</td><td>20位</td><td>9勝19敗</td><td>24位</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:36.6%"></i></span>+1.74</td><td>+2.10</td><td>-0.48</td><td>0.0%</td></tr><tr><td class="team"><a href="shinshu.html">信州</a></td><td>西</td><td>21位</td><td>9勝20敗</td><td>21位</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:36.4%"></i></span>+1.73</td><td>-0.75</td><td>-0.02</td><td>0.0%</td></tr><tr><td class="team"><a href="kobe.html">神戸</a></td><td>西</td><td>24位</td><td>5勝23敗</td><td>23位</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:27.2%"></i></span>+1.29</td><td>-2.20</td><td>-0.05</td><td>0.0%</td></tr><tr><td class="team"><a href="hiroshima.html">広島</a></td><td>西</td><td>2位</td><td>22勝5敗</td><td>6位</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:18.0%"></i></span>+0.85</td><td>+1.32</td><td>-2.09</td><td>99.5%</td></tr><tr><td class="team"><a href="osaka.html">大阪</a></td><td>西</td><td>25位</td><td>4勝23敗</td><td>26位</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:14.7%"></i></span>+0.70</td><td>+0.83</td><td>+0.90</td><td>0.0%</td></tr><tr><td class="team"><a href="akita.html">秋田</a></td><td>東</td><td>23位</td><td>7勝22敗</td><td>22位</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:14.4%"></i></span>+0.68</td><td>-1.54</td><td>+0.86</td><td>0.0%</td></tr><tr><td class="team"><a href="nagasaki.html">長崎</a></td><td>西</td><td>13位</td><td>16勝13敗</td><td>15位</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:7.6%"></i></span>+0.36</td><td>+0.89</td><td>-0.78</td><td>1.1%</td></tr><tr><td class="team"><a href="utsunomiya.html">宇都宮</a></td><td>東</td><td>17位</td><td>11勝15敗</td><td>16位</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:5.2%"></i></span>+0.25</td><td>-1.09</td><td>-0.27</td><td>0.0%</td></tr><tr><td class="team"><a href="ibaraki.html">茨城</a></td><td>東</td><td>16位</td><td>13勝15敗</td><td>11位</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:0.1%"></i></span>+0.01</td><td>-3.13</td><td>-0.96</td><td>0.7%</td></tr><tr><td class="team"><a href="altiri-chiba.html">A千葉</a></td><td>東</td><td>22位</td><td>7勝21敗</td><td>20位</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:44.8%;width:5.2%"></i></span>-0.25</td><td>-0.50</td><td>+1.36</td><td>0.0%</td></tr><tr><td class="team"><a href="nagoya-d.html">名古屋D</a></td><td>西</td><td>1位</td><td>22勝3敗</td><td>1位</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:42.7%;width:7.3%"></i></span>-0.35</td><td>+1.82</td><td>-1.51</td><td>100.0%</td></tr><tr><td class="team"><a href="saga.html">佐賀</a></td><td>西</td><td>26位</td><td>3勝23敗</td><td>25位</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:31.8%;width:18.2%"></i></span>-0.87</td><td>-0.41</td><td>+2.86</td><td>0.0%</td></tr><tr><td class="team"><a href="hokkaido.html">北海道</a></td><td>東</td><td>11位</td><td>16勝12敗</td><td>13位</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:27.1%;width:22.9%"></i></span>-1.09</td><td>+1.68</td><td>+0.64</td><td>12.4%</td></tr><tr><td class="team"><a href="alvark-tokyo.html">A東京</a></td><td>東</td><td>6位</td><td>22勝8敗</td><td>4位</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:25.9%;width:24.1%"></i></span>-1.14</td><td>-0.63</td><td>-0.95</td><td>99.9%</td></tr><tr><td class="team"><a href="gunma.html">群馬</a></td><td>東</td><td>4位</td><td>21勝6敗</td><td>5位</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:22.8%;width:27.2%"></i></span>-1.29</td><td>+1.36</td><td>-0.54</td><td>100.0%</td></tr><tr><td class="team"><a href="sendai.html">仙台</a></td><td>東</td><td>3位</td><td>21勝5敗</td><td>2位</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:21.3%;width:28.7%"></i></span>-1.36</td><td>+1.15</td><td>-0.37</td><td>100.0%</td></tr><tr><td class="team"><a href="shimane.html">島根</a></td><td>西</td><td>15位</td><td>13勝14敗</td><td>8位</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:21.2%;width:28.8%"></i></span>-1.37</td><td>-2.94</td><td>+0.06</td><td>12.3%</td></tr><tr><td class="team"><a href="mikawa.html">三河</a></td><td>西</td><td>12位</td><td>14勝11敗</td><td>7位</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:20.0%;width:30.0%"></i></span>-1.42</td><td>-1.58</td><td>+0.07</td><td>64.1%</td></tr><tr><td class="team"><a href="shiga.html">滋賀</a></td><td>西</td><td>18位</td><td>11勝15敗</td><td>14位</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:17.5%;width:32.5%"></i></span>-1.54</td><td>-0.76</td><td>+1.57</td><td>0.5%</td></tr><tr><td class="team"><a href="tokyo-sr.html">東京SR</a></td><td>東</td><td>5位</td><td>20勝7敗</td><td>3位</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:15.6%;width:34.4%"></i></span>-1.63</td><td>-0.35</td><td>-0.36</td><td>100.0%</td></tr><tr><td class="team"><a href="sanen.html">三遠</a></td><td>西</td><td>8位</td><td>14勝10敗</td><td>9位</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:14.5%;width:35.5%"></i></span>-1.68</td><td>+0.66</td><td>+0.37</td><td>48.2%</td></tr><tr><td class="team"><a href="ryukyu.html">琉球</a></td><td>西</td><td>9位</td><td>15勝11敗</td><td>10位</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:11.1%;width:38.9%"></i></span>-1.85</td><td>+0.95</td><td>+1.62</td><td>56.2%</td></tr></tbody></table></div>
+  <p class="note">序盤に楽な日程だったチームは、残りがきつくなることが多くなります。
+  日程分と残り日程分の符号が逆になっているチームがその典型です。</p>
+</section>
+
+<footer>
+<p>地力（mu）は得失点差モデルによる推定で、「平均的な相手に中立会場で何点差をつけられるか」を表します。
+相手ごとの寄与は、その相手との試合で「平均的な日程だった場合」と比べて期待勝ち星が何勝増減したかで、
+全相手分を合計すると日程分に一致します。相手の地力自体も今季の試合結果から推定しているため、
+寄与は「いまの推定を前提にした内訳」として読んでください。
+運分には接戦の勝負強さなど、モデルに入れていない実力も混ざります。</p>
+<p><a href="../index.html">トップへ戻る</a>｜<a href="index.html">チーム一覧</a>｜
+<a href="../methods/decomposition.html">分解の手法解説</a></p>
+</footer>
+</main></body></html>

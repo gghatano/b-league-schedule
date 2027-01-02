@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A千葉の日程の恵まれ度｜Bリーグ日程分析 1月1日時点</title>
+<meta name="description" content="アルティーリ千葉は2027年1月1日時点で7勝21敗、現在の順位22位・推定順位20位。日程分-0.25勝の相手別内訳と残り日程、CS進出確率0.0%。">
+<style>
+:root{
+  --bg:#f6f8fa; --surface:#ffffff; --surface2:#eef3f7;
+  --text:#1c2733; --muted:#5a6b7a; --border:#dbe4ec;
+  --accent:#0b4f7c; --accent-soft:#dbe9f6;
+  --orange:#d55e00; --orange-soft:#fde8d7;
+  --blue:#0072b2; --blue-soft:#dbe9f6;
+  --grayblue:#8296a8; --green-soft:#dcefe0; --green-text:#1e5c2e;
+  --radius-s:6px;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-5:24px; --space-6:32px; --space-7:48px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e141b; --surface:#16202b; --surface2:#1c2a38;
+    --text:#e6edf3; --muted:#9db0c1; --border:#2a3a4a;
+    --accent:#6db3e8; --accent-soft:#17354d;
+    --orange-soft:#4a2c12; --blue-soft:#17354d;
+    --green-soft:#173d24; --green-text:#8fd6a4;
+  }
+}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;
+  font-size:16px;line-height:1.65;color:var(--text);background:var(--bg);margin:0}
+a{color:var(--accent);text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{border-bottom:1px solid var(--border);background:var(--surface)}
+.header-inner{max-width:980px;margin:0 auto;padding:12px 16px;display:flex;
+  align-items:baseline;gap:16px;flex-wrap:wrap}
+.site-title{font-weight:800;font-size:15px;color:var(--text);text-decoration:none}
+nav.topnav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.topnav a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:600;
+  padding:6px 12px;border-radius:999px}
+nav.topnav a:hover{background:var(--surface2);color:var(--text)}
+nav.topnav a.active{background:var(--accent-soft);color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:var(--space-5) var(--space-4) var(--space-7)}
+.hero{background:var(--surface);border-top:4px solid var(--accent);
+  padding:var(--space-6) 0 var(--space-5);margin-bottom:var(--space-5)}
+.hero .kicker{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent);margin:0 0 8px}
+.hero h1{font-size:clamp(30px,5vw,42px);line-height:1.25;letter-spacing:-.01em;margin:0 0 var(--space-3)}
+.hero .dateline{display:inline-block;font-size:13px;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);border-radius:999px;padding:3px 14px;margin:0}
+.hero .lead{font-size:16.5px;margin:var(--space-4) 0 0;max-width:46em}
+section.block{background:var(--surface);border-top:1px solid var(--border);
+  padding:var(--space-6) 0;margin-bottom:var(--space-6)}
+.sec-head{margin-bottom:var(--space-5)}
+.sec-head .sec-kicker{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--accent);margin:0 0 4px}
+.sec-head h2{font-size:clamp(24px,3.5vw,30px);line-height:1.3;letter-spacing:-.01em;margin:0}
+.sec-head .method{font-size:13px;color:var(--muted);margin:6px 0 0}
+.guide{font-size:15px;background:var(--surface2);border-left:3px solid var(--grayblue);
+  padding:var(--space-3) var(--space-4);margin:0 0 var(--space-5);max-width:48em}
+.note{font-size:13.5px;color:var(--muted);line-height:1.65}
+.key-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-5) var(--space-6)}
+@media (min-width:720px){.key-grid{grid-template-columns:repeat(4,1fr)}}
+.key{border-top:3px solid var(--grayblue);padding-top:var(--space-3)}
+.key.accent{border-top-color:var(--accent)}
+.key .label{font-size:13px;font-weight:700;color:var(--muted);margin:0}
+.key .value{font-size:28px;font-weight:800;line-height:1.3;margin:2px 0;
+  font-variant-numeric:tabular-nums}
+.key .sub{font-size:13.5px;color:var(--muted);margin:0}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;
+  border-top:2px solid var(--grayblue);border-bottom:1px solid var(--border)}
+table.data{border-collapse:separate;border-spacing:0;font-size:13.5px;
+  font-variant-numeric:tabular-nums;width:100%}
+table.data caption{text-align:left;font-size:13px;font-weight:700;color:var(--text);
+  padding:var(--space-3) 0}
+table.data th,table.data td{border:0;border-bottom:1px solid var(--border);
+  padding:8px 6px;text-align:right;white-space:nowrap}
+table.data thead th{background:transparent;border-bottom:2px solid var(--grayblue)}
+table.data th:first-child,table.data td.team{position:sticky;left:0;
+  background:var(--surface);z-index:1;text-align:left;font-weight:700}
+table.data thead th:first-child{background:var(--surface);z-index:2}
+table.data td.pos{color:var(--orange);font-weight:700}
+table.data td.neg{color:var(--blue);font-weight:700}
+.contrib-bar{display:inline-block;vertical-align:middle;width:44px;height:9px;
+  border-radius:4px;background:var(--surface2);position:relative;margin-right:8px}
+.contrib-bar i{position:absolute;top:0;height:100%;border-radius:4px}
+.contrib-bar i.pos{background:var(--orange)}
+.contrib-bar i.neg{background:var(--blue)}
+figure.chart{margin:0 0 var(--space-5)}
+figure.chart figcaption{font-size:13px;font-weight:700;margin-bottom:var(--space-2)}
+.team-links{list-style:none;margin:0;padding:0;display:grid;
+  grid-template-columns:repeat(2,1fr);gap:2px var(--space-5)}
+@media (min-width:720px){.team-links{grid-template-columns:repeat(4,1fr)}}
+.team-links a{display:block;padding:6px 8px;border-radius:var(--radius-s);
+  text-decoration:none;font-weight:600}
+.team-links a:hover{background:var(--surface2)}
+.team-links a.current{background:var(--accent-soft);color:var(--accent)}
+footer{color:var(--muted);font-size:13.5px;padding:var(--space-5) 0 0;
+  line-height:1.7;border-top:1px solid var(--border)}
+@media (max-width:640px){
+  .hero{padding:var(--space-5) 0 var(--space-4)}
+  .hero h1{font-size:28px}
+  .hero .lead{font-size:15px}
+  section.block{padding:var(--space-5) 0;margin-bottom:var(--space-5)}
+  .key .value{font-size:24px}
+}
+</style></head><body>
+<header><div class="header-inner">
+<a class="site-title" href="../index.html">Bリーグ日程の恵まれ度分析</a>
+<nav class="topnav" aria-label="ナビゲーション"><a href="../index.html">トップ（CS進出確率）</a><a href="index.html" class="active">チーム別</a><a href="../methods/index.html">手法解説</a></nav>
+</div></header>
+<main>
+
+<div class="hero">
+  <p class="kicker">チーム別｜東地区</p>
+  <h1>アルティーリ千葉</h1>
+  <p class="dateline">2027年1月1日時点｜7勝21敗（勝率0.250）</p>
+  <p class="lead">現在の順位は全体22位、日程を補正した推定順位（地力）は20位です。
+  ここまでの日程は日程の影響は小さく、平均的な日程との差は-0.25勝です。内訳は、相手の強さの分が-0.23勝、
+  ホーム／アウェーの偏りの分が-0.01勝です。残り日程は平均より楽で、1.36勝分の追い風があります。
+  CS進出確率は0.0%です。</p>
+</div>
+
+<section class="block">
+  <div class="key-grid">
+    <div class="key"><p class="label">現在の順位（勝率）</p>
+      <p class="value">22位</p>
+      <p class="sub">7勝21敗・得失点差-253</p></div>
+    <div class="key accent"><p class="label">推定順位（地力）</p>
+      <p class="value">20位</p>
+      <p class="sub">地力 mu -7.4点</p></div>
+    <div class="key"><p class="label">日程分</p>
+      <p class="value">-0.25勝</p>
+      <p class="sub">相手分-0.23／会場分-0.01</p></div>
+    <div class="key"><p class="label">CS進出確率</p>
+      <p class="value">0.0%</p>
+      <p class="sub">最終勝ち星の期待値17.2勝</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="sec-head"><p class="sec-kicker">DECOMPOSITION</p>
+  <h2>勝ち星の分解：地力・日程・運</h2></div>
+  <p class="guide"><strong>読み方：</strong>地力分は「平均的な相手とホーム半々で28試合戦ったら何勝していたか」、
+  日程分は「実際の相手・会場の偏りで期待勝ち星が何勝増減したか」、
+  運分は「期待と実際の差（接戦を拾えた／落とした分）」です。3つを足すと実際の7勝になります。</p>
+  <figure class="chart"><figcaption>勝ち星の分解（1月1日時点）</figcaption>
+  <svg viewBox="0 0 720 130" role="img" aria-label="勝ち星の分解。地力分7.8勝、日程分-0.25勝、運分-0.50勝、合計7勝" style="width:100%;height:auto;display:block"><text x="54" y="24" text-anchor="end" font-size="13" font-weight="700" fill="var(--text)">地力分</text><rect x="64.0" y="11" width="394.9" height="16" rx="3" fill="var(--grayblue)"/><text x="468.9" y="24" font-size="13" font-weight="700" fill="var(--text)">7.8勝</text><line x1="458.9" y1="27" x2="458.9" y2="45" stroke="var(--grayblue)" stroke-dasharray="3 3"/><text x="54" y="58" text-anchor="end" font-size="13" font-weight="700" fill="var(--text)">日程分</text><rect x="446.4" y="45" width="12.5" height="16" rx="3" fill="var(--blue)"/><text x="468.9" y="58" font-size="13" font-weight="700" fill="var(--text)">-0.25勝</text><line x1="446.4" y1="61" x2="446.4" y2="79" stroke="var(--grayblue)" stroke-dasharray="3 3"/><text x="54" y="92" text-anchor="end" font-size="13" font-weight="700" fill="var(--text)">運分</text><rect x="420.7" y="79" width="25.7" height="16" rx="3" fill="var(--blue)"/><text x="456.4" y="92" font-size="13" font-weight="700" fill="var(--text)">-0.50勝</text><line x1="420.7" y1="4" x2="420.7" y2="110" stroke="var(--accent)" stroke-width="2"/><text x="420.7" y="126" text-anchor="middle" font-size="13" font-weight="800" fill="var(--accent)">実際 7勝</text></svg></figure>
+  <p>地力分7.8勝に対して、日程分は-0.25勝、運分は-0.50勝です。
+  日程の影響は小さく、順位はおおむね地力どおりです。</p>
+</section>
+
+<section class="block">
+  <div class="sec-head"><p class="sec-kicker">OPPONENTS SO FAR</p>
+  <h2>ここまでの相手：誰との対戦が楽で、誰がきつかったか</h2>
+  <p class="method">相手の地力 mu は「平均相手に中立会場で何点差つけられるか」。寄与は勝ち星換算で、合計が日程分-0.25勝に一致します</p></div>
+  <p>日程を楽にしている相手は大阪（+0.52勝・1試合）、秋田（+0.40勝・2試合）、横浜BC（+0.37勝・1試合）です。
+  逆にきつくしているのは仙台（-0.62勝・3試合）、A東京（-0.58勝・3試合）、群馬（-0.58勝・3試合）です。
+  寄与は「相手が弱い／強い」だけでなく「何回当たったか」で決まるため、
+  地力の低い相手と複数回当たっている場合に大きくなります。</p>
+  <figure class="chart"><figcaption>対戦相手の地力分布（1点＝1試合。橙＝勝ち、青＝負け、白抜き＝残り試合）</figcaption>
+  <svg viewBox="0 0 720 150" role="img" aria-label="対戦相手の地力分布。横軸は相手の地力mu、右ほど強い相手。実施済みは勝ちが橙、負けが青、残りは白抜き" style="width:100%;height:auto;display:block"><line x1="36" y1="116" x2="684" y2="116" stroke="var(--grayblue)"/><line x1="107.9" y1="112" x2="107.9" y2="120" stroke="var(--grayblue)"/><text x="107.9" y="134" text-anchor="middle" font-size="11" fill="var(--muted)">-15</text><line x1="209.3" y1="112" x2="209.3" y2="120" stroke="var(--grayblue)"/><text x="209.3" y="134" text-anchor="middle" font-size="11" fill="var(--muted)">-10</text><line x1="310.6" y1="112" x2="310.6" y2="120" stroke="var(--grayblue)"/><text x="310.6" y="134" text-anchor="middle" font-size="11" fill="var(--muted)">-5</text><line x1="411.9" y1="112" x2="411.9" y2="120" stroke="var(--grayblue)"/><text x="411.9" y="134" text-anchor="middle" font-size="11" fill="var(--muted)">+0</text><line x1="513.2" y1="112" x2="513.2" y2="120" stroke="var(--grayblue)"/><text x="513.2" y="134" text-anchor="middle" font-size="11" fill="var(--muted)">+5</text><line x1="614.6" y1="112" x2="614.6" y2="120" stroke="var(--grayblue)"/><text x="614.6" y="134" text-anchor="middle" font-size="11" fill="var(--muted)">+10</text><text x="684" y="148" text-anchor="end" font-size="11" fill="var(--muted)">相手の地力 mu（右ほど強い相手）</text><line x1="411.9" y1="18" x2="411.9" y2="116" stroke="var(--grayblue)" stroke-dasharray="4 3"/><text x="406.9" y="12" text-anchor="end" font-size="11" font-weight="700" fill="var(--muted)">リーグ平均</text><line x1="262.7" y1="18" x2="262.7" y2="116" stroke="var(--accent)" stroke-width="2"/><text x="267.7" y="12" text-anchor="start" font-size="11" font-weight="800" fill="var(--accent)">A千葉の地力</text><circle cx="76.5" cy="44" r="5" fill="var(--orange)" fill-opacity="0.75"/><circle cx="185.5" cy="44" r="5" fill="var(--orange)" fill-opacity="0.75"/><circle cx="209.8" cy="44" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="258.2" cy="44" r="5" fill="var(--orange)" fill-opacity="0.75"/><circle cx="258.2" cy="59" r="5" fill="var(--orange)" fill-opacity="0.75"/><circle cx="323.3" cy="44" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="334.6" cy="44" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="334.6" cy="59" r="5" fill="var(--orange)" fill-opacity="0.75"/><circle cx="334.6" cy="74" r="5" fill="var(--orange)" fill-opacity="0.75"/><circle cx="340.3" cy="44" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="417.4" cy="44" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="417.4" cy="59" r="5" fill="var(--orange)" fill-opacity="0.75"/><circle cx="419.2" cy="44" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="419.2" cy="59" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="460.1" cy="44" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="483.3" cy="44" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="492.8" cy="44" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="569.7" cy="44" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="569.7" cy="59" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="602.5" cy="44" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="602.5" cy="59" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="602.5" cy="74" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="617.3" cy="44" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="617.3" cy="59" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="617.3" cy="74" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="638.7" cy="44" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="638.7" cy="59" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="638.7" cy="74" r="5" fill="var(--blue)" fill-opacity="0.75"/><circle cx="76.5" cy="44" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="166.0" cy="44" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="166.0" cy="59" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="185.5" cy="44" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="185.5" cy="59" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="258.2" cy="44" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="262.5" cy="44" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="262.5" cy="59" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="323.3" cy="44" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="323.3" cy="59" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="340.3" cy="44" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="340.3" cy="59" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="383.8" cy="44" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="383.8" cy="59" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="383.8" cy="74" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="443.7" cy="44" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="443.7" cy="59" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="443.7" cy="74" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="448.9" cy="44" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="448.9" cy="59" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="460.1" cy="44" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="460.1" cy="59" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="483.3" cy="44" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="492.8" cy="44" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="502.8" cy="44" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="502.8" cy="59" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="529.9" cy="44" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="529.9" cy="59" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="636.9" cy="44" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="636.9" cy="59" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="636.9" cy="74" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/><circle cx="643.5" cy="44" r="5" fill="none" stroke="var(--muted)" stroke-width="1.6"/></svg></figure>
+  <div class="table-wrap"><table class="data"><caption>対戦相手ごとの内訳（日程への寄与が大きい順）</caption><thead><tr><th scope="col">相手</th><th scope="col">相手の地力 mu（順位）</th><th scope="col">試合</th><th scope="col">会場</th><th scope="col">勝敗</th><th scope="col">得失点差</th><th scope="col">期待勝ち星</th><th scope="col">日程への寄与（勝）</th><th scope="col">内訳（相手分／会場分）</th><th scope="col">運分（勝）</th></tr></thead><tbody><tr><td class="team"><a href="osaka.html">大阪</a></td><td>-16.6（26位）</td><td>1</td><td>1H0A</td><td>1勝0敗</td><td>+7</td><td>0.79</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:41.9%"></i></span>+0.52</td><td>+0.49／+0.02</td><td>+0.21</td></tr><tr><td class="team"><a href="akita.html">秋田</a></td><td>-7.6（22位）</td><td>2</td><td>0H2A</td><td>2勝0敗</td><td>+23</td><td>0.95</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:32.4%"></i></span>+0.40</td><td>+0.46／-0.06</td><td>+1.05</td></tr><tr><td class="team"><a href="yokohama-bc.html">横浜BC</a></td><td>-11.2（24位）</td><td>1</td><td>1H0A</td><td>1勝0敗</td><td>+9</td><td>0.65</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:30.2%"></i></span>+0.37</td><td>+0.34／+0.03</td><td>+0.35</td></tr><tr><td class="team"><a href="kawasaki.html">川崎</a></td><td>-3.8（18位）</td><td>3</td><td>2H1A</td><td>2勝1敗</td><td>+10</td><td>1.19</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:29.3%"></i></span>+0.36</td><td>+0.33／+0.03</td><td>+0.81</td></tr><tr><td class="team"><a href="kobe.html">神戸</a></td><td>-10.0（23位）</td><td>1</td><td>0H1A</td><td>0勝1敗</td><td>-3</td><td>0.55</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:22.4%"></i></span>+0.28</td><td>+0.31／-0.03</td><td>-0.55</td></tr><tr><td class="team"><a href="toyama.html">富山</a></td><td>-4.4（19位）</td><td>1</td><td>1H0A</td><td>0勝1敗</td><td>-20</td><td>0.43</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:12.8%"></i></span>+0.16</td><td>+0.13／+0.03</td><td>-0.43</td></tr><tr><td class="team"><a href="chiba-j.html">千葉J</a></td><td>-3.5（17位）</td><td>1</td><td>0H1A</td><td>0勝1敗</td><td>-2</td><td>0.35</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:5.9%"></i></span>+0.07</td><td>+0.10／-0.03</td><td>-0.35</td></tr><tr><td class="team"><a href="shiga.html">滋賀</a></td><td>+0.4（14位）</td><td>2</td><td>2H0A</td><td>0勝2敗</td><td>-35</td><td>0.59</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:2.5%"></i></span>+0.03</td><td>-0.02／+0.05</td><td>-0.59</td></tr><tr><td class="team"><a href="nagasaki.html">長崎</a></td><td>+0.3（15位）</td><td>2</td><td>0H2A</td><td>1勝1敗</td><td>+13</td><td>0.49</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:44.7%;width:5.3%"></i></span>-0.07</td><td>-0.02／-0.05</td><td>+0.51</td></tr><tr><td class="team"><a href="sanen.html">三遠</a></td><td>+4.0（9位）</td><td>1</td><td>1H0A</td><td>0勝1敗</td><td>-17</td><td>0.20</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:43.8%;width:6.2%"></i></span>-0.08</td><td>-0.10／+0.02</td><td>-0.20</td></tr><tr><td class="team"><a href="ibaraki.html">茨城</a></td><td>+2.4（11位）</td><td>1</td><td>0H1A</td><td>0勝1敗</td><td>-15</td><td>0.19</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:43.3%;width:6.7%"></i></span>-0.08</td><td>-0.06／-0.02</td><td>-0.19</td></tr><tr><td class="team"><a href="ryukyu.html">琉球</a></td><td>+3.5（10位）</td><td>1</td><td>0H1A</td><td>0勝1敗</td><td>-29</td><td>0.17</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:41.3%;width:8.7%"></i></span>-0.11</td><td>-0.09／-0.02</td><td>-0.17</td></tr><tr><td class="team"><a href="hiroshima.html">広島</a></td><td>+7.8（6位）</td><td>2</td><td>1H1A</td><td>0勝2敗</td><td>-40</td><td>0.22</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:23.2%;width:26.8%"></i></span>-0.33</td><td>-0.33／+0.00</td><td>-0.22</td></tr><tr><td class="team"><a href="gunma.html">群馬</a></td><td>+9.4（5位）</td><td>3</td><td>1H2A</td><td>0勝3敗</td><td>-45</td><td>0.25</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:3.3%;width:46.7%"></i></span>-0.58</td><td>-0.57／-0.01</td><td>-0.25</td></tr><tr><td class="team"><a href="alvark-tokyo.html">A東京</a></td><td>+10.1（4位）</td><td>3</td><td>2H1A</td><td>0勝3敗</td><td>-58</td><td>0.25</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:3.0%;width:47.0%"></i></span>-0.58</td><td>-0.59／+0.01</td><td>-0.25</td></tr><tr><td class="team"><a href="sendai.html">仙台</a></td><td>+11.2（2位）</td><td>3</td><td>2H1A</td><td>0勝3敗</td><td>-51</td><td>0.21</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:0.0%;width:50.0%"></i></span>-0.62</td><td>-0.63／+0.01</td><td>-0.21</td></tr></tbody></table></div>
+  <p class="note">寄与の基準は「リーグ平均の相手」です。相手が自チームより弱くても平均より強ければ、寄与はマイナスになります。
+  内訳の左（相手分）は相手の強さそのものの分、右（会場分）はホーム／アウェーの偏りの分です。
+  運分はその相手との実際の勝ち星と期待勝ち星の差で、合計が運分-0.50勝に一致します。</p>
+</section>
+
+<section class="block">
+  <div class="sec-head"><p class="sec-kicker">REMAINING SCHEDULE</p>
+  <h2>残り日程：あと32試合は楽か、きついか</h2>
+  <p class="method">残り日程分+1.36勝（相手分+1.34／会場分+0.02）・期待勝ち星10.2勝</p></div>
+  <p>残り日程は平均より楽で、1.36勝分の追い風があります。きつい相手は東京SR（-0.63勝・3試合）、三河（-0.30勝・2試合）、名古屋D（-0.22勝・1試合）、
+  楽な相手は佐賀（+0.80勝・2試合）、横浜BC（+0.63勝・2試合）、大阪（+0.52勝・1試合）です。
+  いまの地力が続く前提では、最終勝ち星は7勝＋10.2勝＝約17.2勝の見込みです。</p>
+  <div class="table-wrap"><table class="data"><caption>残り対戦相手ごとの内訳（きつい順）</caption><thead><tr><th scope="col">相手</th><th scope="col">相手の地力 mu（順位）</th><th scope="col">試合</th><th scope="col">会場</th><th scope="col">期待勝ち星</th><th scope="col">残り日程への寄与（勝）</th><th scope="col">内訳（相手分／会場分）</th></tr></thead><tbody><tr><td class="team"><a href="tokyo-sr.html">東京SR</a></td><td>+11.1（3位）</td><td>3</td><td>1H2A</td><td>0.20</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:10.5%;width:39.5%"></i></span>-0.63</td><td>-0.63／-0.01</td></tr><tr><td class="team"><a href="mikawa.html">三河</a></td><td>+5.8（7位）</td><td>2</td><td>0H2A</td><td>0.25</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:31.3%;width:18.7%"></i></span>-0.30</td><td>-0.27／-0.03</td></tr><tr><td class="team"><a href="nagoya-d.html">名古屋D</a></td><td>+11.4（1位）</td><td>1</td><td>0H1A</td><td>0.06</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:36.2%;width:13.8%"></i></span>-0.22</td><td>-0.21／-0.01</td></tr><tr><td class="team"><a href="shimane.html">島根</a></td><td>+4.5（8位）</td><td>2</td><td>2H0A</td><td>0.38</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:39.1%;width:10.9%"></i></span>-0.17</td><td>-0.21／+0.04</td></tr><tr><td class="team"><a href="kyoto.html">京都</a></td><td>+1.8（12位）</td><td>2</td><td>0H2A</td><td>0.41</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:41.2%;width:8.8%"></i></span>-0.14</td><td>-0.10／-0.05</td></tr><tr><td class="team"><a href="hokkaido.html">北海道</a></td><td>+1.6（13位）</td><td>3</td><td>2H1A</td><td>0.73</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:43.9%;width:6.1%"></i></span>-0.10</td><td>-0.12／+0.03</td></tr><tr><td class="team"><a href="sanen.html">三遠</a></td><td>+4.0（9位）</td><td>1</td><td>1H0A</td><td>0.20</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:45.3%;width:4.7%"></i></span>-0.08</td><td>-0.10／+0.02</td></tr><tr><td class="team"><a href="ibaraki.html">茨城</a></td><td>+2.4（11位）</td><td>2</td><td>2H0A</td><td>0.48</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:45.3%;width:4.7%"></i></span>-0.08</td><td>-0.12／+0.05</td></tr><tr><td class="team"><a href="ryukyu.html">琉球</a></td><td>+3.5（10位）</td><td>1</td><td>1H0A</td><td>0.21</td><td class="neg"><span class="contrib-bar"><i class="neg" style="left:45.9%;width:4.1%"></i></span>-0.07</td><td>-0.09／+0.02</td></tr><tr><td class="team"><a href="utsunomiya.html">宇都宮</a></td><td>-1.4（16位）</td><td>3</td><td>1H2A</td><td>0.92</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:5.5%"></i></span>+0.09</td><td>+0.11／-0.03</td></tr><tr><td class="team"><a href="toyama.html">富山</a></td><td>-4.4（19位）</td><td>2</td><td>0H2A</td><td>0.75</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:12.3%"></i></span>+0.20</td><td>+0.26／-0.06</td></tr><tr><td class="team"><a href="akita.html">秋田</a></td><td>-7.6（22位）</td><td>1</td><td>1H0A</td><td>0.54</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:16.3%"></i></span>+0.26</td><td>+0.23／+0.03</td></tr><tr><td class="team"><a href="chiba-j.html">千葉J</a></td><td>-3.5（17位）</td><td>2</td><td>2H0A</td><td>0.82</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:16.4%"></i></span>+0.26</td><td>+0.20／+0.06</td></tr><tr><td class="team"><a href="shinshu.html">信州</a></td><td>-7.4（21位）</td><td>2</td><td>0H2A</td><td>0.94</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:24.0%"></i></span>+0.39</td><td>+0.45／-0.06</td></tr><tr><td class="team"><a href="osaka.html">大阪</a></td><td>-16.6（26位）</td><td>1</td><td>1H0A</td><td>0.79</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:32.2%"></i></span>+0.52</td><td>+0.49／+0.02</td></tr><tr><td class="team"><a href="yokohama-bc.html">横浜BC</a></td><td>-11.2（24位）</td><td>2</td><td>0H2A</td><td>1.18</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:39.2%"></i></span>+0.63</td><td>+0.69／-0.06</td></tr><tr><td class="team"><a href="saga.html">佐賀</a></td><td>-12.1（25位）</td><td>2</td><td>2H0A</td><td>1.36</td><td class="pos"><span class="contrib-bar"><i class="pos" style="left:50.0%;width:50.0%"></i></span>+0.80</td><td>+0.75／+0.06</td></tr></tbody></table></div>
+</section>
+
+<section class="block">
+  <div class="sec-head"><p class="sec-kicker">CHAMPIONSHIP PROBABILITY</p>
+  <h2>CS進出確率0.0%の根拠</h2></div>
+  <p>残り426試合を10,000回シミュレーションした結果（得失点差モデル）です。
+  最終勝ち星の期待値は17.2勝、真ん中の90%は13〜21勝の範囲に収まります。
+  地区優勝確率は0.0%です。</p>
+  <p>この確率は、現在の7勝に加えて「地力20位相当の強さ」と
+  「残り日程の厳しさ（+1.36勝分）」を織り込んだものです。
+  残りの追い風が確率を押し上げています。
+  怪我・移籍・勢いの変化は含みません。</p>
+</section>
+
+<section class="block">
+  <div class="sec-head"><p class="sec-kicker">ALL TEAMS</p>
+  <h2>他のチームを見る</h2>
+  <p class="method">推定順位（地力）順</p></div>
+  <ul class="team-links"><li><a href="nagoya-d.html">名古屋D</a></li><li><a href="sendai.html">仙台</a></li><li><a href="tokyo-sr.html">東京SR</a></li><li><a href="alvark-tokyo.html">A東京</a></li><li><a href="gunma.html">群馬</a></li><li><a href="hiroshima.html">広島</a></li><li><a href="mikawa.html">三河</a></li><li><a href="shimane.html">島根</a></li><li><a href="sanen.html">三遠</a></li><li><a href="ryukyu.html">琉球</a></li><li><a href="ibaraki.html">茨城</a></li><li><a href="kyoto.html">京都</a></li><li><a href="hokkaido.html">北海道</a></li><li><a href="shiga.html">滋賀</a></li><li><a href="nagasaki.html">長崎</a></li><li><a href="utsunomiya.html">宇都宮</a></li><li><a href="chiba-j.html">千葉J</a></li><li><a href="kawasaki.html">川崎</a></li><li><a href="toyama.html">富山</a></li><li><a href="altiri-chiba.html" class="current">A千葉</a></li><li><a href="shinshu.html">信州</a></li><li><a href="akita.html">秋田</a></li><li><a href="kobe.html">神戸</a></li><li><a href="yokohama-bc.html">横浜BC</a></li><li><a href="saga.html">佐賀</a></li><li><a href="osaka.html">大阪</a></li></ul>
+</section>
+
+<footer>
+<p>地力（mu）は得失点差モデルによる推定で、「平均的な相手に中立会場で何点差をつけられるか」を表します。
+相手ごとの寄与は、その相手との試合で「平均的な日程だった場合」と比べて期待勝ち星が何勝増減したかで、
+全相手分を合計すると日程分に一致します。相手の地力自体も今季の試合結果から推定しているため、
+寄与は「いまの推定を前提にした内訳」として読んでください。
+運分には接戦の勝負強さなど、モデルに入れていない実力も混ざります。</p>
+<p><a href="../index.html">トップへ戻る</a>｜<a href="index.html">チーム一覧</a>｜
+<a href="../methods/decomposition.html">分解の手法解説</a></p>
+</footer>
+</main></body></html>
