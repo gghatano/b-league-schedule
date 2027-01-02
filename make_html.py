@@ -23,6 +23,23 @@ PLAYED = _meta["played"]
 REMAINING = _meta["remaining"]
 TOTAL_GAMES = PLAYED + REMAINING
 
+TEAM_SLUG = {
+    "仙台": "sendai", "群馬": "gunma", "A東京": "alvark-tokyo",
+    "東京SR": "tokyo-sr", "富山": "toyama", "北海道": "hokkaido",
+    "千葉J": "chiba-j", "茨城": "ibaraki", "宇都宮": "utsunomiya",
+    "川崎": "kawasaki", "横浜BC": "yokohama-bc", "秋田": "akita",
+    "A千葉": "altiri-chiba", "名古屋D": "nagoya-d", "広島": "hiroshima",
+    "京都": "kyoto", "三遠": "sanen", "三河": "mikawa",
+    "琉球": "ryukyu", "長崎": "nagasaki", "島根": "shimane",
+    "滋賀": "shiga", "信州": "shinshu", "神戸": "kobe",
+    "大阪": "osaka", "佐賀": "saga",
+}
+
+
+def team_link(short):
+    """チーム個別ページへのリンク（make_teams.py が生成）。"""
+    return f'<a href="teams/{TEAM_SLUG[short]}.html">{short}</a>'
+
 
 def network_svg(net, size=720):
     """勝敗ネットワークのノード配置図（SVG、サーバ側生成）。
@@ -298,6 +315,8 @@ table.data tr.cs-line td{border-bottom:3px solid var(--accent)}
 .cs-badge.east{background:var(--blue-soft);color:var(--blue)}
 .cs-badge.west{background:var(--orange-soft);color:var(--orange)}
 .cs-badge.wild{background:var(--purple-soft);color:var(--purple)}
+table.data td.team a{color:inherit;text-decoration:none}
+table.data td.team a:hover{color:var(--accent);text-decoration:underline}
 .prob-bar{display:inline-block;vertical-align:middle;width:110px;height:10px;border-radius:5px;
   background:var(--surface2);overflow:hidden;margin-right:8px}
 .prob-bar i{display:block;height:100%;background:var(--accent)}
@@ -312,6 +331,7 @@ footer{color:var(--muted);font-size:13.5px;text-align:left;padding:var(--space-5
     <nav class="topnav" aria-label="セクションナビゲーション">
       <a href="#cs-prob" data-spy="cs-prob">CS進出確率</a>
       <a href="#adjusted" data-spy="adjusted">順位の補正</a>
+      <a href="teams/index.html">チーム別</a>
       <a href="#conclusion" data-spy="conclusion">結論</a>
       <a href="#why" data-spy="why">なぜ調べたか</a>
       <a href="#methods" data-spy="methods">7つの方法</a>
@@ -334,6 +354,7 @@ footer{color:var(--muted);font-size:13.5px;text-align:left;padding:var(--space-5
     <ol>
       <li><a href="#cs-prob" data-spy="cs-prob">CS進出確率ランキング</a></li>
       <li><a href="#adjusted" data-spy="adjusted">今の順位と推定順位</a></li>
+      <li><a href="teams/index.html">チーム別ページ（相手別内訳）</a></li>
       <li><a href="#conclusion" data-spy="conclusion">結論を先に</a></li>
       <li><a href="#why" data-spy="why">なぜ調べたか</a></li>
       <li><a href="#methods" data-spy="methods">使った7つの方法</a></li>
@@ -360,7 +381,7 @@ footer{color:var(--muted);font-size:13.5px;text-align:left;padding:var(--space-5
   <h1>__ASOF_SHORT__時点でのCS進出チーム予想</h1>
   <p class="subtitle">Bリーグの順位表は、本当に「強い順」なのか？日程の楽さで嵩上げされていないかを、7つの方法で確かめる</p>
   <p class="dateline">__ASOF_FULL__時点｜__PLAYED__／__TOTAL_GAMES__試合消化・残り__REMAINING__試合</p>
-  <p class="lead">対戦相手の強さとホーム／アウェーの偏りという「日程の優劣」を加味して地力を推定し、残り試合をシミュレーションしたCS進出確率ランキングです。背景と方法は<a href="#why">なぜ調べたか</a>・<a href="#methods">7つの方法</a>へ。</p>
+  <p class="lead">対戦相手の強さとホーム／アウェーの偏りという「日程の優劣」を加味して地力を推定し、残り試合をシミュレーションしたCS進出確率ランキングです。表のチーム名を押すと、そのチームの日程の内訳（どの相手との対戦が楽／きつかったか）を相手ごとに確認できます。背景と方法は<a href="#why">なぜ調べたか</a>・<a href="#methods">7つの方法</a>へ。</p>
 </div>
 
 
@@ -1069,7 +1090,7 @@ def adj_table():
             badge = f'<span class="cs-badge {kind}">{label}</span>'
             cls = ' class="cs-now"'
         rows.append(
-            f'<tr{cls}><td class="team">{t["short"]}{badge}</td><td>{t["conf"]}</td>'
+            f'<tr{cls}><td class="team">{team_link(t["short"])}{badge}</td><td>{t["conf"]}</td>'
             f'<td>{t["winpct_rank"]}位</td><td>{t["wins"]}勝{t["losses"]}敗</td>'
             f'<td><strong>{t["mu_rank"]}位</strong></td>{d}'
             f'<td>{t["sched_wins"]:+.2f}</td></tr>')
@@ -1101,7 +1122,7 @@ def cs_table():
         cls = f' class="{" ".join(classes)}"' if classes else ""
         pct = v["playoff_prob"] * 100
         rows.append(
-            f'<tr{cls}><td class="team">{t["short"]}{badge}</td><td>{t["conf"]}</td>'
+            f'<tr{cls}><td class="team">{team_link(t["short"])}{badge}</td><td>{t["conf"]}</td>'
             f'<td>{t["winpct_rank"]}位</td><td>{t["mu_rank"]}位</td>'
             f'<td><span class="prob-bar"><i style="width:{pct:.1f}%"></i></span>{pct:.1f}%</td>'
             f'<td>{v["champ_prob"]*100:.1f}%</td><td>{v["exp_final"]:.1f}勝</td></tr>')

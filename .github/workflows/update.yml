@@ -54,6 +54,7 @@ jobs:
           python3 network.py
           python3 make_html.py
           python3 make_methods.py
+          python3 make_teams.py
 
       - name: PRを作成
         if: steps.diff.outputs.changed == 'true'

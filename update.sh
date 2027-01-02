@@ -20,6 +20,7 @@ python3 network.py
 python3 past_seasons.py
 python3 make_html.py
 python3 make_methods.py
+python3 make_teams.py
 echo
 echo "再生成完了。git diff で差分を確認し、考察文の日付・数字を"
 echo "見直してからコミットしてください。"
